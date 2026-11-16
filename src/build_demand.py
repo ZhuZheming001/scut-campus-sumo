@@ -14,6 +14,8 @@ import xml.etree.ElementTree as ET
 from geometry import write_xml, project_on_shape
 from collect_points import proj_batch
 from cycling import Cycling
+from route_choices import RouteChoices
+from datetime import date, timedelta
 
 
 def sec(text):
@@ -30,11 +32,12 @@ def apportion(weights,total):
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('study',type=Path);args=ap.parse_args()
     study=args.study.resolve();out=study/'output';cfg=json.loads((study/'study_config.json').read_text())
-    assert cfg['sample_population']==100 and cfg['days']==7,'This runner is for the user-approved small test only'
+    assert (cfg['sample_population']==100 and cfg['days']==7) or (cfg['sample_population']==18700 and 1<=cfg['days']<=7), 'Only approved test sizes and bounded weekly production chunks'
+    population=cfg['sample_population'];days=cfg['days'];start_weekday=date.fromisoformat(cfg['start_date']).weekday()
     registry=json.loads((out/'campus_registry.json').read_text());points=registry['points']
     pmap={p['id']:p for p in points};names={p['label']:p for p in points if 'access' in p}
     def pid(name):return names[name]['id']
-    rng=random.Random(cfg['seed']);counts=apportion(cfg['population'],100)
+    rng=random.Random(cfg['seed']);counts=apportion(cfg['population'],population)
     roster=[]
     for group,n in counts.items():
         for k in range(n):
@@ -43,24 +46,25 @@ def main():
             elif group=='D_staff':home=pid(f'D{k%5+1}')
             else:home=pid(['教学区东门','教学区南门','教学区西门'][k%3])
             role='student' if 'student' in group else 'lecturer' if group=='D_staff' else 'administrative'
-            roster.append({'id':f'agent{len(roster):03d}','group':group,'role':role,'home':home,'speed':1.1+(len(roster)%5)*.1})
+            roster.append({'id':f'agent{len(roster):03d}','group':group,'role':role,'home':home,'number':len(roster),'speed':1.1+(len(roster)%5)*.1,'preferred_bridge':rng.choice(['307102512','354158222'])})
     students=[a for a in roster if a['role']=='student']
     riders=list(roster);random.Random(cfg['seed']+919).shuffle(riders)
     for i,a in enumerate(riders):
-        a['bicycle_access']='private' if i<15 else 'shared' if i<25 else 'none'
-        a['bike_location']=a['home'] if i<15 else None
+        a['bicycle_access']='private' if i<round(population*.15) else 'shared' if i<round(population*.25) else 'none'
+        a['bike_location']=a['home'] if i<round(population*.15) else None
     shuffled=list(students);rng.shuffle(shuffled)
     for i,a in enumerate(shuffled):a['evening_days']=sorted([i%7,(i+3)%7])
     day_cohorts={}
     late_sets={};early_sets={}
-    for day in range(7):
+    for day in range(days):
+        weekday_index=(start_weekday+day)%7
         order=list(students);random.Random(cfg['seed']+day*37).shuffle(order)
         amounts=apportion(cfg['class_cohorts'],len(order));idx=0;day_cohorts[day]={}
         for typ,n in amounts.items():
             for a in order[idx:idx+n]:day_cohorts[day][a['id']]=typ
             idx+=n
         for block in range(5):
-            eligible=[a for a in students if (day in a['evening_days'] if block==4 else day<5 and (block<2 if day==3 else block!=(int(a['id'][-3:])+day)%4))]
+            eligible=[a for a in students if (weekday_index in a['evening_days'] if block==4 else weekday_index<5 and (block<2 if weekday_index==3 else block!=(a['number']+weekday_index)%4))]
             choose=random.Random(cfg['seed']+day*101+block*7)
             late_sets[(day,block)]={a['id'] for a in choose.sample(eligible,math.floor(len(eligible)*cfg['late_allowance']['share']))}
             if block==1:early_sets[day]={a['id'] for a in choose.sample(eligible,math.floor(len(eligible)*cfg['noon_early_exit']['share']))}
@@ -133,6 +137,8 @@ def main():
                 writer=csv.DictWriter(file,fieldnames=fields);writer.writeheader();writer.writerows(rows)
         print(json.dumps({'access_adjustments':adjusted},ensure_ascii=False),flush=True)
         cycling=Cycling(network,points,traci,rng)
+        choices=RouteChoices(network,points,json.loads((study/'campus-boundary-rings.json').read_text()),traci,route,rng,population)
+        morning_ids={a['id'] for a in rng.sample(students,max(1,round(population*.003)))}
         def duration(a,b,agent):return math.ceil(route(a,b)['length']/(agent['speed']*.82)+90)
         def weighted(options,origin):
             weights=[]
@@ -147,68 +153,106 @@ def main():
         plans=[];lessons=[];meal_choices=[]
         for agent in roster:
             current=agent['home'];release=0;trip_index=0;agent['initial_location']=current
-            def visit(target,desired,kind,until=None,hard=False,allow_late=False,official_start=None,depart_now=False):
+            def visit(target,desired,kind,until=None,hard=False,allow_late=False,official_start=None,depart_now=False,dwell=0,outside=False,follow_previous=False):
                 nonlocal current,release,trip_index
                 if target!=current:
-                    cycle=cycling.offer(agent,current,target,route(current,target)['length'])
-                    travel=math.ceil(cycle['estimated_seconds']*1.22+90) if cycle else duration(current,target,agent)
+                    chosen=choices.choose(current,target,agent,desired,limit_length=max(0,(desired-release-90)*agent['speed']*.82) if hard else None)
+                    cycle=None if kind.startswith('morning') else cycling.offer(agent,current,target,chosen['length'])
+                    travel=math.ceil(cycle['estimated_seconds']*1.22+90) if cycle else math.ceil(chosen['length']/(agent['speed']*.82)+90)
                     if allow_late:
-                        travel=math.ceil(cycle['estimated_seconds']+15) if cycle else math.ceil(route(current,target)['length']/(agent['speed']*.90)+15)
+                        travel=math.ceil(cycle['estimated_seconds']+15) if cycle else math.ceil(chosen['length']/(agent['speed']*.90)+15)
                     depart=release if depart_now else max(release,desired-travel)
                     if hard and depart+travel>desired:
                         raise RuntimeError(f"Infeasible class transfer {agent['id']} {pmap[current]['label']} -> {pmap[target]['label']} {depart+travel-desired}s")
                     plans.append({'id':agent['id']+f'_t{trip_index:03d}','agent':agent['id'],'group':agent['group'],
                                   'depart':int(depart),'origin':current,'destination':target,'kind':kind,
                                   'walks':[[current,target]],'pickup_wait':0,'planned_arrival':int(depart+travel),
-                                  'deadline':int(official_start+(180 if allow_late else 0)) if official_start is not None else None,'cycling':cycle,'approved_late':allow_late})
-                    trip_index+=1;release=depart+travel;current=target
+                                  'deadline':int(official_start+(180 if allow_late else 0)) if official_start is not None else None,'cycling':cycle,'approved_late':allow_late,'chosen_routes':[chosen],
+                                  'stay_until':until,'dwell_after':dwell,'destination_outside':outside,'follow_previous':follow_previous})
+                    trip_index+=1;release=depart+travel+dwell;current=target
                 if until is not None:release=max(release,until)
             def meal(day,which,home,early=False):
                 nonlocal current,release,trip_index
-                weights=cfg['meals'][which];choice=rng.choices(['canteen','delivery','mcdonalds'],[weights[k] for k in ['canteen','delivery','mcdonalds']])[0]
+                weekend=(start_weekday+day)%7>=5
+                weights=cfg['weekend_meals'][which] if weekend else cfg['meals'][which]
+                keys=[k for k in ['canteen','delivery','mcdonalds','offcampus'] if k in weights]
+                choice=rng.choices(keys,[weights[k] for k in keys])[0]
                 meal_choices.append({'agent':agent['id'],'day':day,'meal':which,'choice':choice})
-                base=day*86400;mid=base+sec('12:35' if which=='lunch' else '17:45')
-                end=base+sec('13:05' if which=='lunch' else '18:10')
-                if choice=='canteen':
-                    target=weighted([(pid('第一饭堂'),1),(pid('第二饭堂'),1)],current)
-                    if early:mid=release+duration(current,target,agent)
-                    visit(target,mid,which+'_canteen',until=end,depart_now=early)
-                elif choice=='mcdonalds':
-                    if early:mid=release+duration(current,pid('麦当劳'),agent)
-                    visit(pid('麦当劳'),mid,which+'_mcdonalds',until=end,depart_now=early)
+                base=day*86400
+                # Class leavers go directly; free students can arrive before the peak.
+                start=max(release,base+sec('11:35' if which=='lunch' else '17:03')+rng.randint(0,22*60))
+                if choice in ('canteen','mcdonalds'):
+                    target=weighted([(pid('第一饭堂'),1),(pid('第二饭堂'),1)],current) if choice=='canteen' else pid('麦当劳')
+                    eating=rng.randint(17*60,23*60);arrival=start+duration(current,target,agent)
+                    from dining import dining_dwell
+                    dwell=dining_dwell(arrival,which,eating,agent['number']) if choice=='canteen' else eating+rng.randint(0,300)
+                    if target==current:
+                        # Already at a meal venue: record its dwell on the preceding journey.
+                        if plans and plans[-1]['agent']==agent['id']:plans[-1]['dwell_after']=max(plans[-1].get('dwell_after',0),dwell)
+                        release=max(release,start)+dwell
+                    else:
+                        release=max(release,start)
+                        visit(target,arrival,which+'_'+choice,depart_now=True,dwell=dwell)
+                        plans[-1]['meal_service']={'meal':which,'eating_seconds':eating,'queue_key':agent['number']} if choice=='canteen' else None
+                    visit(home,release+duration(current,home,agent),which+'_return_home',depart_now=True,follow_previous=True)
+                elif choice=='offcampus':
+                    gate=weighted([(g,1) for g in gates],current)
+                    release=max(release,start)
+                    visit(gate,start+duration(current,gate,agent),which+'_offcampus',depart_now=True,dwell=rng.randint(40*60,75*60),outside=True)
+                    visit(home,release+duration(current,home,agent),which+'_return_campus',depart_now=True,follow_previous=True)
                 else:
-                    # Gate is selected for its homeward walking distance, not
-                    # randomly spread across inaccessible/forbidden gates.
                     gate=weighted([(g,math.exp(-route(g,home)['length']/500)) for g in gates],current)
                     wait=rng.randint(*cfg['delivery_wait_seconds'])
-                    start=release if early else max(release,base+sec('12:16' if which=='lunch' else '17:25'))
-                    first=duration(current,gate,agent);second=duration(gate,home,agent)
+                    first_r=choices.choose(current,gate,agent,start);second_r=choices.choose(gate,home,agent,start+wait)
+                    first=math.ceil(first_r['length']/(agent['speed']*.82)+90);second=math.ceil(second_r['length']/(agent['speed']*.82)+90)
                     plans.append({'id':agent['id']+f'_t{trip_index:03d}','agent':agent['id'],'group':agent['group'],
                                   'depart':int(start),'origin':current,'destination':home,'kind':which+'_delivery',
                                   'walks':[[current,gate],[gate,home]],'pickup_gate':gate,'pickup_wait':wait,
-                                  'planned_arrival':int(start+first+wait+second),'deadline':None})
+                                  'chosen_routes':[first_r,second_r],
+                                  'planned_arrival':int(start+first+wait+second),'deadline':None,'dwell_after':0})
                     trip_index+=1;release=start+first+wait+second;current=home
-            for day in range(7):
-                base=day*86400;weekday=day<5
+            def free_window(start,end,kind):
+                nonlocal release
+                # Nearby activities and staggered departures keep some movement during lectures.
+                if release>=end-1200:return
+                options=[(pid('图书馆'),1),(pid('生活区田径场'),.25),(pid('教学区田径场'),.25),
+                         (pid('生活区篮球场'),.25),(pid('教学区篮球场'),.25),(agent['home'],1)]
+                feasible=[(t,w) for t,w in options if duration(current,t,agent)<max(300,(end-max(start,release))/2)]
+                target=weighted(feasible or [(agent['home'],1)],current)
+                desired=max(start,release)+rng.randint(0,600)+duration(current,target,agent)
+                visit(target,desired,kind,dwell=rng.randint(10*60,25*60))
+                if release<end-1200 and rng.random()<.60:
+                    near=[(t,w) for t,w in options if t!=current and duration(current,t,agent)<(end-release)/2]
+                    if near:
+                        target=weighted(near,current)
+                        visit(target,release+duration(current,target,agent)+rng.randint(0,600),kind+'_errand',dwell=rng.randint(5*60,15*60))
+                release=max(release,end-rng.randint(10*60,25*60))
+            for day in range(days):
+                base=day*86400;weekday_index=(start_weekday+day)%7;weekday=weekday_index<5
                 # Keep all agents attached to the same identity and home over
                 # seven days; separate SUMO trip IDs avoid placing indoor
                 # agents on sidewalks throughout classes/overnight stays.
                 release=max(release,base)
                 if agent['role']=='student':
                     early_lunch=False
+                    if agent['id'] in morning_ids and (weekday or rng.random()<.6):
+                        release=max(release,base+sec('06:30')+rng.randint(0,35*60))
+                        field=weighted([(pid('生活区田径场'),1),(pid('教学区田径场'),1)],current)
+                        visit(field,release+duration(current,field,agent),'morning_exercise',depart_now=True,dwell=5*60)
+                        visit(agent['home'],release+duration(current,agent['home'],agent),'morning_return',depart_now=True)
                     breakfast=cfg['meals']['breakfast']
-                    if rng.random()<breakfast['eat_probability']:
+                    if rng.random()<(breakfast['eat_probability'] if weekday else cfg['weekend_meals']['breakfast_probability']):
                         eat_canteen=rng.random()<breakfast['canteen_share_when_eating']
                         meal_choices.append({'agent':agent['id'],'day':day,'meal':'breakfast','choice':'canteen' if eat_canteen else 'home_other'})
                         if eat_canteen:
-                            visit(weighted([(pid('第一饭堂'),1),(pid('第二饭堂'),1)],current),base+sec('07:45')+rng.randint(-600,600),'breakfast',until=base+sec('08:05'))
+                            visit(weighted([(pid('第一饭堂'),1),(pid('第二饭堂'),1)],current),base+sec('07:45' if weekday else '08:15')+rng.randint(-600,600),'breakfast',dwell=rng.randint(8*60,16*60))
                     else:meal_choices.append({'agent':agent['id'],'day':day,'meal':'breakfast','choice':'skip'})
                     cohort=day_cohorts[day][agent['id']]
                     venue=pid(rng.choice(cfg['A_class_buildings'] if cohort.startswith('A') else cfg['B_class_buildings']))
-                    free_block=(int(agent['id'][-3:])+day)%4
+                    free_block=(agent['number']+weekday_index)%4
                     for block,(start,end) in enumerate([('08:50','10:25'),('10:40','12:15'),('14:00','15:35'),('15:45','17:20')]):
                         if block==2:meal(day,'lunch',agent['home'],early=early_lunch)
-                        scheduled=weekday and (block!=free_block if day!=3 else block<2)
+                        scheduled=weekday and (block!=free_block if weekday_index!=3 else block<2)
                         if scheduled:
                             if cohort=='A_change' and block>0:
                                 choices=[pid(n) for n in cfg['A_class_buildings'] if pid(n)!=venue]
@@ -227,10 +271,13 @@ def main():
                                             'venue':venue,'cohort':cohort,'periods':[block*2+1,block*2+2],
                                             'approved_late':approved_late,'approved_early':approved_early,'required_end':actual_end})
                         else:
-                            target=free_place(agent['home'],current)
-                            visit(target,base+sec(start),'free_activity',until=base+sec(end)-20*60)
+                            if not weekday and block==2 and rng.random()<.20:
+                                gate=weighted([(g,1) for g in gates],current)
+                                visit(gate,base+sec('14:10')+rng.randint(0,1200),'weekend_outing',dwell=rng.randint(60*60,100*60),outside=True)
+                                visit(agent['home'],release+duration(current,agent['home'],agent),'weekend_return_campus',depart_now=True,follow_previous=True)
+                            else:free_window(base+sec(start)+(rng.randint(0,40*60) if not weekday else 0),base+sec(end),'free_activity')
                     meal(day,'dinner',agent['home'])
-                    if day in agent['evening_days']:
+                    if weekday_index in agent['evening_days']:
                         # Two small periods form one evening course by default.
                         target=pid(rng.choice(cfg['A_class_buildings'] if cohort.startswith('A') else cfg['B_class_buildings']))
                         approved_late=agent['id'] in late_sets[(day,4)]
@@ -240,8 +287,9 @@ def main():
                                         'end':base+sec('20:40'),'venue':target,'cohort':cohort,'periods':[9,10],
                                         'approved_late':approved_late,'approved_early':False,'required_end':base+sec('20:40')})
                     else:
-                        target=free_place(agent['home'],current)
-                        visit(target,base+sec('19:05'),'evening_free',until=base+sec('21:30'))
+                        free_window(base+sec('19:05'),base+sec('21:10')+rng.randint(-30*60,45*60),'evening_free')
+                    if rng.random()<.35:
+                        free_window(max(release,base+sec('20:45')),base+sec('22:15' if weekday_index not in (4,5) else '22:40')+rng.randint(-900,900),'late_walk')
                     visit(agent['home'],release+duration(current,agent['home'],agent)+rng.randint(0,300),'return_home')
                 else:
                     if weekday:
@@ -276,7 +324,7 @@ def main():
                 ET.SubElement(person,'walk',edges=' '.join(cycle['last']['edges']),arrivalPos=str(pmap[plan['destination']]['access']['pos']))
                 continue
             for index,(origin,dest) in enumerate(plan['walks']):
-                r=route(origin,dest)
+                r=plan.get('chosen_routes',[route(x,y) for x,y in plan['walks']])[index]
                 if not r['edges']:
                     # Same-venue delivery leg still needs a valid physical walk.
                     r={'edges':[pmap[origin]['access']['edge_id']]}
@@ -287,7 +335,7 @@ def main():
         write_xml(out/'demand.rou.xml',routes)
         configuration=ET.Element('configuration')
         inputs=ET.SubElement(configuration,'input');ET.SubElement(inputs,'net-file',value='../scut_campus_ped.net.xml');ET.SubElement(inputs,'route-files',value='demand.rou.xml')
-        time=ET.SubElement(configuration,'time');ET.SubElement(time,'begin',value='0');ET.SubElement(time,'end',value=str(7*86400))
+        time=ET.SubElement(configuration,'time');ET.SubElement(time,'begin',value='0');ET.SubElement(time,'end',value=str(days*86400+1))
         processing=ET.SubElement(configuration,'processing');ET.SubElement(processing,'pedestrian.model',value='striping')
         ET.SubElement(processing,'pedestrian.striping.jamtime',value='-1')
         outputs=ET.SubElement(configuration,'output')
@@ -298,10 +346,10 @@ def main():
         random_section=ET.SubElement(configuration,'random_number');ET.SubElement(random_section,'seed',value=str(cfg['seed']))
         write_xml(out/'study.sumocfg',configuration)
         timetable=Counter(l['day'] for l in lessons if l['block']==4)
-        assert len(roster)==100 and all(len(a['evening_days'])==2 for a in students)
+        assert len(roster)==population and all(len(a['evening_days'])==2 for a in students)
         assert max(timetable.values())-min(timetable.values())<=1
         assert all(pmap[l['venue']]['label']!='A5' and pmap[l['venue']]['label'] not in ['B1','B12','B13'] for l in lessons)
-        assert all(l['block']<2 or l['block']==4 for l in lessons if l['day']==3)
+        assert all(l['block']<2 or l['block']==4 for l in lessons if (start_weekday+l['day'])%7==3)
         payload={'agents':roster,'plans':plans,'lessons':lessons,'meal_choices':meal_choices,'sample_counts':counts,
                  'evening_class_students_per_day':dict(timetable),'route_cache_size':len(route_cache),
                  'assumptions':cfg,'network_reference':str(study/'scut_campus_ped.net.xml')}

@@ -4,36 +4,235 @@
   "days": 7,
   "sample_population": 100,
   "design_population": 18700,
-  "large_run_requires_user_acceptance": true,
-  "population": {"C_student": 11900, "E_student": 6000, "D_staff": 300, "commuter_staff": 500},
-  "class_periods": [["08:50","09:35"],["09:40","10:25"],["10:40","11:25"],["11:30","12:15"],["14:00","14:45"],["14:50","15:35"],["15:45","16:30"],["16:35","17:20"],["19:00","19:45"],["19:55","20:40"],["20:50","21:35"]],
-  "day_class_blocks": [[0,1],[2,3],[4,5],[6,7]],
+  "large_run_requires_user_acceptance": false,
+  "population": {
+    "C_student": 11900,
+    "E_student": 6000,
+    "D_staff": 300,
+    "commuter_staff": 500
+  },
+  "class_periods": [
+    [
+      "08:50",
+      "09:35"
+    ],
+    [
+      "09:40",
+      "10:25"
+    ],
+    [
+      "10:40",
+      "11:25"
+    ],
+    [
+      "11:30",
+      "12:15"
+    ],
+    [
+      "14:00",
+      "14:45"
+    ],
+    [
+      "14:50",
+      "15:35"
+    ],
+    [
+      "15:45",
+      "16:30"
+    ],
+    [
+      "16:35",
+      "17:20"
+    ],
+    [
+      "19:00",
+      "19:45"
+    ],
+    [
+      "19:55",
+      "20:40"
+    ],
+    [
+      "20:50",
+      "21:35"
+    ]
+  ],
+  "day_class_blocks": [
+    [
+      0,
+      1
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      6,
+      7
+    ]
+  ],
   "weekday_free_blocks": 1,
   "thursday_afternoon_no_classes": true,
   "evening_classes_per_student_per_week": 2,
-  "evening_days": [0,1,2,3,4,5,6],
-  "evening_block_periods": [8,9],
+  "evening_days": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "evening_block_periods": [
+    8,
+    9
+  ],
   "evening_block_note": "测试默认第9–10小节为一门大课；第11小节保留为可配置时段，默认不排。",
-  "class_cohorts": {"A_change": 0.5, "A_stay": 0.2, "B_stay": 0.3},
-  "late_allowance": {"share":0.2,"max_seconds":180,"target_seconds":[30,90],"note":"每个大课时段随机选不超过20%学生，空间上不移动的同栋连续课不强制制造迟到"},
-  "noon_early_exit": {"share":0.2,"seconds":120},
-  "cycling": {"private_owner_share":0.15,"habitual_rider_share":0.25,"vehicle_max_speed_mps":4.2,"note":"15名私家车主+10名共享单车常用者；只在原路网允许自行车且连通的道路骑行，短途、跨不连通区域或私家车不在当前位置时步行；共享供给暂按充足，不模拟实测车队库存"},
-  "A_class_buildings": ["A1","A2","A3","A4"],
-  "B_class_buildings": ["B2","B3","B4","B5","B6","B7","B8","B9","B10","B11"],
-  "office_hours": [["08:50","12:00"],["14:00","17:00"]],
-  "library_hours": ["07:30","23:00"],
+  "class_cohorts": {
+    "A_change": 0.5,
+    "A_stay": 0.2,
+    "B_stay": 0.3
+  },
+  "late_allowance": {
+    "share": 0.2,
+    "max_seconds": 180,
+    "target_seconds": [
+      30,
+      90
+    ],
+    "note": "每个大课时段随机选不超过20%学生，空间上不移动的同栋连续课不强制制造迟到"
+  },
+  "noon_early_exit": {
+    "share": 0.2,
+    "seconds": 120
+  },
+  "cycling": {
+    "private_owner_share": 0.15,
+    "habitual_rider_share": 0.25,
+    "vehicle_max_speed_mps": 4.2,
+    "note": "15%私家自行车、25%常骑者（含私家）；只在合法连通路网骑行，共享供给暂按充足"
+  },
+  "A_class_buildings": [
+    "A1",
+    "A2",
+    "A3",
+    "A4"
+  ],
+  "B_class_buildings": [
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "B8",
+    "B9",
+    "B10",
+    "B11"
+  ],
+  "office_hours": [
+    [
+      "08:50",
+      "12:00"
+    ],
+    [
+      "14:00",
+      "17:00"
+    ]
+  ],
+  "library_hours": [
+    "07:30",
+    "23:00"
+  ],
   "library_source": "https://www.lib.scut.edu.cn/2023/0830/c8738a517122/page.htm",
   "meals": {
-    "breakfast": {"eat_probability": 0.6, "canteen_share_when_eating": 0.6, "source": "测试假设；用户仅确认不是人人吃或人人去食堂"},
-    "lunch": {"canteen": 0.7, "delivery": 0.2, "mcdonalds": 0.1, "source": "用户确认约30%外卖或麦当劳；两者内部比例为测试假设"},
-    "dinner": {"canteen": 0.7, "delivery": 0.24, "mcdonalds": 0.06, "source": "保持约30%非食堂，提高外卖占比；具体拆分为测试假设"}
+    "breakfast": {
+      "eat_probability": 0.6,
+      "canteen_share_when_eating": 0.6,
+      "source": "测试假设；用户仅确认不是人人吃或人人去食堂"
+    },
+    "lunch": {
+      "canteen": 0.7,
+      "delivery": 0.2,
+      "mcdonalds": 0.1,
+      "source": "用户确认约30%外卖或麦当劳；两者内部比例为测试假设"
+    },
+    "dinner": {
+      "canteen": 0.7,
+      "delivery": 0.24,
+      "mcdonalds": 0.06,
+      "source": "保持约30%非食堂，提高外卖占比；具体拆分为测试假设"
+    }
   },
-  "delivery_wait_seconds": [180,600],
-  "delivery_gate_scope": ["教学区北门","生活区北一门","生活区东一门","生活区东二门","生活区西一门","生活区西二门","生活区西三门","生活区西四门"],
-  "canteen_windows": {"breakfast_end": "09:00", "lunch": ["11:30","13:00"], "dinner": ["17:00","19:00"], "canteen2_floor3_end": "21:00"},
-  "dorm_soft_curfew": {"ordinary": "23:00", "friday_saturday": "23:30", "source": "用户提供的常见说法，待核实；测试安排在此之前返寝"},
-  "attraction_weights": {"library": 1.0, "athletics": 0.7, "basketball": 0.6, "home": 0.7, "quiet_academic": 0.3},
+  "delivery_wait_seconds": [
+    180,
+    600
+  ],
+  "delivery_gate_scope": [
+    "教学区北门",
+    "生活区北一门",
+    "生活区东一门",
+    "生活区东二门",
+    "生活区西一门",
+    "生活区西二门",
+    "生活区西三门",
+    "生活区西四门"
+  ],
+  "canteen_windows": {
+    "breakfast_end": "09:00",
+    "lunch": [
+      "11:30",
+      "13:00"
+    ],
+    "dinner": [
+      "17:00",
+      "19:00"
+    ],
+    "canteen2_floor3_end": "21:00"
+  },
+  "dorm_soft_curfew": {
+    "ordinary": "23:00",
+    "friday_saturday": "23:30",
+    "source": "用户提供的常见说法，待核实；测试安排在此之前返寝"
+  },
+  "attraction_weights": {
+    "library": 1.0,
+    "athletics": 0.7,
+    "basketball": 0.6,
+    "home": 0.7,
+    "quiet_academic": 0.3
+  },
   "attraction_status": "仅测试权重；课程、住宿与办公是固定安排，自主活动才按权重和距离选择",
-  "sources": {"population_and_behaviour": "用户于2026-11-16提供", "unprovided_capacity": null},
-  "physical_coordinate_accuracy_m": null
+  "sources": {
+    "population_and_behaviour": "用户于2026-11-16提供",
+    "unprovided_capacity": null
+  },
+  "physical_coordinate_accuracy_m": null,
+  "model_version": "0.2",
+  "weekend_meals": {
+    "breakfast_probability": 0.35,
+    "lunch": {
+      "canteen": 0.5,
+      "delivery": 0.33,
+      "mcdonalds": 0.07,
+      "offcampus": 0.1
+    },
+    "dinner": {
+      "canteen": 0.5,
+      "delivery": 0.38,
+      "mcdonalds": 0.04,
+      "offcampus": 0.08
+    },
+    "source": "用户确认方向；具体比例是待校准的测试假设"
+  },
+  "background_activities": {
+    "morning_exercise_population_share": 0.003,
+    "start": "06:30",
+    "source": "人数和活动时长为测试假设；100人样本至少一人以覆盖此行为"
+  },
+  "production_authorization": "用户授权：18700人先跑1天，通过重要校验后两台各跑14天；备份核验后关闭两台仿真服务器"
 }

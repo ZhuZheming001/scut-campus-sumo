@@ -90,3 +90,9 @@ python3 src/analyze_run.py . --replicate 1
 手机位置校准的坐标转换参考 `src/third_party/coordtransform-index.js`，保留原 MIT 许可。手机坐标系由已知饭堂位置推断为 GCJ-02，转换结果仍未实测，详见 `calibration_provenance.json`。
 
 仓库不包含服务器密码、模型 API 密钥或登录凭证。
+
+## 在线回放与新一轮运行
+
+已部署只读回放：https://huayuan.zheming.cloud/twin/ 。`src/deploy_gui.py` 保留版本目录并校验 Caddy 配置后切换发布，不影响 App API。
+
+V0.2 正在加入实际到达驱动的串行人员调度、有限绕行的随机路线、早晚自由活动、按到达时刻变化的排队，以及周末早餐/外卖/出校差异。所有新增概率为待校准假设。用户最新授权为先单日大规模校验，再双机各连续14天（不同种子），备份后关闭仿真服务器；不再跑两个月。

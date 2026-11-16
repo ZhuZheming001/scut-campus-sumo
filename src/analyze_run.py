@@ -14,8 +14,12 @@ def main():
     args=ap.parse_args();study=args.study.resolve();out=study/'output';run=out/f'run_{args.replicate:02d}'
     registry=json.loads((out/'campus_registry.json').read_text());point_map={p['id']:p for p in registry['points']}
     activity=json.loads((out/'activity_plan.json').read_text());plans={p['id']:p for p in activity['plans']}
+    days=activity['assumptions']['days'];bins=days*96
     agents={a['id']:a for a in activity['agents']};by_agent=defaultdict(list);walks=[];events=[];trip_samples=defaultdict(list)
-    pickup=[];meal_hours=[];ride_periods={}
+    pickup=[];meal_hours=[];ride_periods={};walks_by_trip=defaultdict(list)
+    sampled_ids=set(list(agents)[:0]) if False else set()
+    import random
+    sampled_ids=set(random.Random(991).sample(sorted(agents),min(300,len(agents))))
     with gzip.open(run/'tripinfo.xml.gz','rb') as file:trips=ET.parse(file).getroot().findall('personinfo')
     for person in trips:
         plan=plans[person.get('id')];stages=person.findall('walk')
@@ -30,7 +34,7 @@ def main():
             walk={'trip':plan['id'],'index':i,'agent':plan['agent'],'group':plan['group'],'from':a,'to':b,
                   'depart':start,'arrival':end,'length':float(stage.get('routeLength')),'kind':plan['kind'],
                   'mode':'bicycle' if plan.get('cycling') else 'walk'}
-            walks.append(walk);by_agent[plan['agent']].append(walk)
+            walks.append(walk);walks_by_trip[plan['id']].append(walk);by_agent[plan['agent']].append(walk)
             events.extend([(start,a,'departure',plan['agent'],plan['id']),(end,b,'arrival',plan['agent'],plan['id'])])
             if 'canteen' in plan['kind'] and i==0:
                 clock=end%86400;valid=True
@@ -43,15 +47,15 @@ def main():
                            'start':float(stages[0].get('arrival')),'end':float(stages[1].get('depart')),
                            'seconds':float(stages[1].get('depart'))-float(stages[0].get('arrival'))})
 
-    stays=defaultdict(list);overlaps=[]
+    stays=defaultdict(list);overlaps=[];outside_trips={p['id'] for p in activity['plans'] if p.get('destination_outside')}
     for aid,agent in agents.items():
-        ordered=sorted(by_agent[aid],key=lambda w:w['depart']);time=0;place=agent['home']
+        ordered=sorted(by_agent[aid],key=lambda w:w['depart']);time=0;place=agent['home'];outside=agent['group']=='commuter_staff'
         for walk in ordered:
             if walk['depart']<time-1e-6:overlaps.append({'agent':aid,'trip':walk['trip'],'overlap_seconds':time-walk['depart']})
-            if walk['depart']>time:stays[aid].append({'from':time,'until':walk['depart'],'venue':place})
+            if walk['depart']>time:stays[aid].append({'from':time,'until':walk['depart'],'venue':place,'outside':outside})
             if walk['from']!=place:raise ValueError('Unconnected activity chain '+aid)
-            time=walk['arrival'];place=walk['to']
-        stays[aid].append({'from':time,'until':7*86400,'venue':place})
+            time=walk['arrival'];place=walk['to'];outside=walk['trip'] in outside_trips or (agent['group']=='commuter_staff' and place==agent['home'])
+        stays[aid].append({'from':time,'until':days*86400,'venue':place,'outside':outside})
     late=[];early_leave=[];approved_late=[];approved_early=[];late_over_limit=[]
     for lesson in activity['lessons']:
         matching=[s for s in stays[lesson['agent']] if s['venue']==lesson['venue'] and s['from']<lesson['end'] and s['until']>lesson['start']]
@@ -70,11 +74,11 @@ def main():
             else:early_leave.append(lesson)
     # Building/gate occupancy comes from actual arrivals and next departures;
     # never equate a map reference coordinate with an installed sensor.
-    occupancy=[[0]*672 for _ in registry['points']];point_index={p['id']:i for i,p in enumerate(registry['points'])}
+    occupancy=[[0]*bins for _ in registry['points']];point_index={p['id']:i for i,p in enumerate(registry['points'])}
     for aid,items in stays.items():
         for stay in items:
-            if agents[aid]['group']=='commuter_staff' and stay['venue']==agents[aid]['home']:continue
-            begin=max(0,int(stay['from']//900));end=min(671,int(stay['until']//900))
+            if stay.get('outside'):continue
+            begin=max(0,int(stay['from']//900));end=min(bins-1,int(stay['until']//900))
             for b in range(begin,end+1):
                 instant=b*900+899
                 if stay['from']<=instant<stay['until']:occupancy[point_index[stay['venue']]][b]+=1
@@ -96,9 +100,9 @@ def main():
                 tid=person.get('id');plan=plans.get(tid)
                 if plan is None:raise ValueError('Unexpected trajectory id '+str(tid))
                 positions+=1;edge_id=person.get('edge');x=float(person.get('x'));y=float(person.get('y'))
-                samples=trip_samples[tid]
+                samples=trip_samples[tid] if plan['agent'] in sampled_ids else None
                 previous=state.get(tid,{})
-                if not samples or t-samples[-1][0]>=10 or edge_id!=previous.get('edge'):
+                if samples is not None and (not samples or t-samples[-1][0]>=10 or edge_id!=previous.get('edge')):
                     samples.append([int(t),round(x*10),round(y*10)])
                 else:previous['last_sample']=[int(t),round(x*10),round(y*10)]
                 node=internal.get(edge_id)
@@ -121,12 +125,12 @@ def main():
             element.clear();xml_root.clear()
     for tid,previous in state.items():
         last=previous.get('last_sample')
-        if last and last!=trip_samples[tid][-1]:trip_samples[tid].append(last)
-    assert set(trip_samples)==set(plans),'Missing FCD trips'
+        if tid in trip_samples and trip_samples[tid] and last and last!=trip_samples[tid][-1]:trip_samples[tid].append(last)
+    assert set(trip_samples)=={p['id'] for p in plans.values() if p['agent'] in sampled_ids},'Missing sampled FCD trips'
     counts=defaultdict(lambda:[0,0,0]);totals=defaultdict(Counter)
     for t,pid,kind,agent,tid in events:
         b=int(t//900)
-        if not 0<=b<672:continue
+        if not 0<=b<bins:continue
         idx={'arrival':0,'departure':1,'pass':2}[kind]
         counts[(pid,b)][idx]+=1;totals[pid][kind]+=1
     with gzip.open(run/'point_events.csv.gz','wt',newline='',encoding='utf-8') as file:
@@ -135,12 +139,13 @@ def main():
     with gzip.open(run/'point_counts_15min.csv.gz','wt',newline='',encoding='utf-8-sig') as file:
         writer=csv.writer(file);writer.writerow(['bin_start_s','day','clock','point_id','label','latitude','longitude','arrivals','departures','passes','occupancy_at_bin_end'])
         for p in registry['points']:
-            for b in range(672):
+            for b in range(bins):
                 t=b*900;v=counts[(p['id'],b)]
                 writer.writerow([t,t//86400+1,f'{int(t%86400//3600):02d}:{int(t%3600//60):02d}',p['id'],p['label'],p['lat'],p['lon'],*v,occupancy[point_index[p['id']]][b]])
     tracks=[]
     for plan in activity['plans']:
-        actual=[w for w in walks if w['trip']==plan['id']]
+        if plan['agent'] not in sampled_ids:continue
+        actual=walks_by_trip[plan['id']]
         tracks.append({'id':plan['id'],'agent':plan['agent'],'group':plan['group'],'kind':plan['kind'],'mode':'bicycle' if plan.get('cycling') else 'walk',
                        'origin':plan['origin'],'destination':plan['destination'],
                        'depart':actual[0]['depart'],'arrival':actual[-1]['arrival'],
@@ -161,10 +166,10 @@ def main():
     report['actual_bicycle_riders']=len({p['agent'] for p in activity['plans'] if p.get('cycling')})
     (run/'validation_details.json').write_text(json.dumps({'overlaps':overlaps,'late_classes':late,'early_leaves':early_leave,'meal_window_violations':meal_hours,'approved_late':approved_late,'approved_early':approved_early},ensure_ascii=False,indent=2)+'\n')
     (run/'run_report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
-    data={'report':report,'agents':activity['agents'],'tracks':tracks,'stays':stays,'pickup':pickup,
-          'lessons':activity['lessons'],'meal_choices':activity['meal_choices'],'point_totals':totals,
-          'point_bins':{p['id']:[[*(counts[(p['id'],b)]),occupancy[point_index[p['id']]][b]] for b in range(672)] for p in registry['points']},
-          'assumptions':activity['assumptions']}
+    data={'report':report,'agents':[a for a in activity['agents'] if a['id'] in sampled_ids],'tracks':tracks,'stays':{k:v for k,v in stays.items() if k in sampled_ids},'pickup':pickup,
+          'lessons':[x for x in activity['lessons'] if x['agent'] in sampled_ids],'meal_choices':[x for x in activity['meal_choices'] if x['agent'] in sampled_ids],'point_totals':totals,
+          'point_bins':{p['id']:[[*(counts[(p['id'],b)]),occupancy[point_index[p['id']]][b]] for b in range(bins)] for p in registry['points']},
+          'assumptions':activity['assumptions'],'sampled_trajectories':len(sampled_ids)<len(agents),'trajectory_sample_size':len(sampled_ids),'total_population':len(agents)}
     with gzip.open(run/'replay_data.json.gz','wt',encoding='utf-8') as file:json.dump(data,file,ensure_ascii=False,separators=(',',':'))
     print(json.dumps(report,ensure_ascii=False,indent=2),flush=True)
     if not report['ready_for_user_review']:raise SystemExit('Actual-stage validation failed; inspect validation_details.json')
