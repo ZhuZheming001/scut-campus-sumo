@@ -17,7 +17,6 @@ def main():
     days=activity['assumptions']['days'];bins=days*96
     agents={a['id']:a for a in activity['agents']};by_agent=defaultdict(list);walks=[];events=[];trip_samples=defaultdict(list)
     pickup=[];meal_hours=[];ride_periods={};walks_by_trip=defaultdict(list)
-    sampled_ids=set(list(agents)[:0]) if False else set()
     import random
     sampled_ids=set(random.Random(991).sample(sorted(agents),min(300,len(agents))))
     with gzip.open(run/'tripinfo.xml.gz','rb') as file:trips=ET.parse(file).getroot().findall('personinfo')
@@ -113,7 +112,7 @@ def main():
                         common=set([a.get('from'),a.get('to')])&set([b.get('from'),b.get('to')])
                         node=next((v for v in common if v in junction_to_point),None)
                     previous['normal_edge']=edge_id
-                if node and node!=previous.get('last_counted_node'):
+                if not (run/'junction_events.csv.gz').exists() and node and node!=previous.get('last_counted_node'):
                     events.append((t,junction_to_point[node],'pass',plan['agent'],tid));previous['last_counted_node']=node
                 # A new normal road away from the last junction permits a
                 # genuine later revisit, without repeated counts while waiting.
@@ -127,6 +126,11 @@ def main():
         last=previous.get('last_sample')
         if tid in trip_samples and trip_samples[tid] and last and last!=trip_samples[tid][-1]:trip_samples[tid].append(last)
     assert set(trip_samples)=={p['id'] for p in plans.values() if p['agent'] in sampled_ids},'Missing sampled FCD trips'
+    if (run/'junction_events.csv.gz').exists():
+        with gzip.open(run/'junction_events.csv.gz','rt') as f:
+            for row in csv.DictReader(f):events.append((float(row['time_s']),row['point_id'],'pass',row['agent'],row['trip']))
+        stream_report=json.loads((run/'fcd_stream_report.json').read_text())
+        positions=stream_report['full_population_fcd_positions_processed'];fcd_times=stream_report['full_population_fcd_timesteps']
     counts=defaultdict(lambda:[0,0,0]);totals=defaultdict(Counter)
     for t,pid,kind,agent,tid in events:
         b=int(t//900)

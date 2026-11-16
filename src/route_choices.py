@@ -36,6 +36,16 @@ class RouteChoices:
         if not first or not last:return None
         if not first['edges'] or not last['edges'] or first['edges'][-1]!=last['edges'][0]:return None
         edges=first['edges'][:-1]+last['edges']
+        # Joining routes at a midpoint must traverse that edge continuously.
+        # A reversal at the midpoint requires an explicit stage boundary and
+        # cannot be represented by simply concatenating normal edge IDs.
+        if len(first['edges'])<2 or len(last['edges'])<2:return None
+        portal_edge=self.edges[first['edges'][-1]]
+        before=self.edges[first['edges'][-2]];after=self.edges[last['edges'][1]]
+        endpoints={portal_edge.get('from'),portal_edge.get('to')}
+        entry=endpoints & {before.get('from'),before.get('to')}
+        exit=endpoints & {after.get('from'),after.get('to')}
+        if entry & exit:return None
         if len(set(edges))!=len(edges):return None
         return {'edges':edges,'length':first['length']+last['length']}
 

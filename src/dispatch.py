@@ -7,7 +7,7 @@ from dining import dining_dwell
 from geometry import write_xml
 
 def run_dispatch(study, folder, command, plan):
-    sys.path.append('/usr/share/sumo/tools');import traci
+    os.environ['SUMO_HOME']='/usr/share/sumo';sys.path.append('/usr/share/sumo/tools');import traci
     all_routes=ET.parse(study/'output/demand.rou.xml').getroot()
     people={p.get('id'):p for p in all_routes.findall('person')}
     static=ET.Element('routes')
@@ -43,7 +43,7 @@ def run_dispatch(study, folder, command, plan):
                     if delay>5:delayed+=1;max_delay=max(max_delay,delay)
                 target=min(end,now+5)
                 if not active and pending:target=min(end,max(target,pending[0][0]))
-                traci.simulationStep(target);now=traci.simulation.getTime()
+                traci.simulationStep(float(target));now=traci.simulation.getTime()
                 present=set(traci.person.getIDList())
                 finished=set(active)-present
                 for tid in finished:

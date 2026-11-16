@@ -23,14 +23,24 @@ def main():
     assert len(plan['agents'])==cfg['sample_population']
     folder=study/'output'/f'run_{args.replicate:02d}';folder.mkdir(exist_ok=False)
     paths={'tripinfo-output':'tripinfo.xml.gz','personroute-output':'person_routes.xml.gz',
-           'person-summary-output':'person_summary.xml.gz','fcd-output':'trajectories.xml.gz','statistic-output':'statistics.xml'}
+           'person-summary-output':'person_summary.xml.gz','fcd-output':'trajectories.pipe' if cfg.get('stream_fcd') else 'trajectories.xml.gz','statistic-output':'statistics.xml'}
     command=['sumo','-c',str(study/'output/study.sumocfg'),'--precision','3','--precision.geo','8',
              '--person-device.fcd.period',str(cfg.get('fcd_period_seconds',1)),'--seed',str(cfg['seed'])]
     for option,name in paths.items():command.extend(['--'+option,str(folder/name)])
     (folder/'running.json').write_text(json.dumps({'started_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'seed':cfg['seed'],'agents':cfg['sample_population'],'days':cfg['days'],'command':command},indent=2)+'\n')
     print('Starting replicate',args.replicate,'agents',cfg['sample_population'],'days',cfg['days'],'seed',cfg['seed'],flush=True)
     start=time.monotonic()
-    run_dispatch(study,folder,command,plan)
+    worker=None
+    if cfg.get('stream_fcd'):
+        os.mkfifo(folder/'trajectories.pipe')
+        worker=subprocess.Popen(['python3','-B',str(study/'src/stream_fcd.py'),str(study),str(folder)],stderr=(folder/'fcd_stream.log').open('w'))
+    try:run_dispatch(study,folder,command,plan)
+    finally:
+        if worker:
+            try:worker.wait(timeout=60)
+            except subprocess.TimeoutExpired:worker.terminate();worker.wait();raise
+    if worker and worker.returncode:raise RuntimeError('FCD stream processor failed')
+    if worker:(folder/'trajectories.pipe').unlink()
     elapsed=time.monotonic()-start
     text=(folder/'sumo.log').read_text()
     plan_map={p['id']:p for p in plan['plans']}
