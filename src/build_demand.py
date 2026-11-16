@@ -70,7 +70,7 @@ def main():
             late_sets[(day,block)]={a['id'] for a in choose.sample(eligible,math.floor(len(eligible)*cfg['late_allowance']['share']))}
             if block==1:early_sets[day]={a['id'] for a in choose.sample(eligible,math.floor(len(eligible)*cfg['noon_early_exit']['share']))}
 
-    os.environ['SUMO_HOME']='/usr/share/sumo';sys.path.append('/usr/share/sumo/tools')
+    os.environ.setdefault('SUMO_HOME','/usr/share/sumo');sys.path.append(os.environ['SUMO_HOME']+'/tools')
     import traci
     planner_log=open(out/'route_planner.log','w')
     planner_types=ET.Element('routes');ET.SubElement(planner_types,'vType',id='study_bicycle',vClass='bicycle',maxSpeed='4.2')
@@ -152,7 +152,7 @@ def main():
                              (pid('生活区篮球场'),.25),(pid('教学区篮球场'),.25),(home,.8)],origin)
         gates=[p['id'] for p in points if p.get('pickup_allowed')]
         plans=[];lessons=[];meal_choices=[]
-        for agent in roster:
+        def build_agent(agent):
             current=agent['home'];release=0;trip_index=0;agent['initial_location']=current
             def visit(target,desired,kind,until=None,hard=False,allow_late=False,official_start=None,depart_now=False,dwell=0,outside=False,follow_previous=False):
                 nonlocal current,release,trip_index
@@ -163,7 +163,9 @@ def main():
                     if allow_late:
                         travel=math.ceil(cycle['estimated_seconds']+15) if cycle else math.ceil(chosen['length']/(agent['speed']*.90)+15)
                     depart=release if depart_now else max(release,desired-travel)
-                    if hard and depart+travel>desired:
+                    hard_deadline=official_start+(160 if allow_late else -10) if official_start is not None else desired
+                    minimum_travel=cycle['estimated_seconds'] if cycle else chosen['length']/agent['speed']
+                    if hard and depart+minimum_travel>hard_deadline:
                         (out/'infeasible_debug.json').write_text(json.dumps({'agent':agent,'plans':[p for p in plans if p['agent']==agent['id']][-16:]},ensure_ascii=False,indent=2))
                         raise RuntimeError(f"Infeasible class transfer {agent['id']} {pmap[current]['label']} -> {pmap[target]['label']} {depart+travel-desired}s release={release%86400} desired={desired%86400} travel={travel}")
                     plans.append({'id':agent['id']+f'_t{trip_index:03d}','agent':agent['id'],'group':agent['group'],
@@ -205,9 +207,11 @@ def main():
                     if which!='dinner' or weekday_index not in agent['evening_days']:
                         visit(home,release+duration(current,home,agent),which+'_return_campus',depart_now=True,follow_previous=True)
                 else:
-                    gate=weighted([(g,math.exp(-route(g,home)['length']/500)) for g in gates],current)
+                    distances={g:route(current,g)['length']+route(g,home)['length'] for g in gates}
+                    reasonable=[g for g in gates if distances[g]<=min(distances.values())*1.25+100]
+                    gate=weighted([(g,math.exp(-route(g,home)['length']/500)) for g in reasonable],current)
                     wait=rng.randint(*cfg['delivery_wait_seconds'])
-                    first_r=route_choices.choose(current,gate,agent,start);second_r=route_choices.choose(gate,home,agent,start+wait)
+                    first_r=route_choices.choose(current,gate,agent,start,limit_length=route(current,gate)['length']*1.15);second_r=route_choices.choose(gate,home,agent,start+wait,limit_length=route(gate,home)['length']*1.15)
                     first=math.ceil(first_r['length']/(agent['speed']*.82)+90);second=math.ceil(second_r['length']/(agent['speed']*.82)+90)
                     plans.append({'id':agent['id']+f'_t{trip_index:03d}','agent':agent['id'],'group':agent['group'],
                                   'depart':int(start),'origin':current,'destination':home,'kind':which+'_delivery',
@@ -267,7 +271,7 @@ def main():
                             approved_late=agent['id'] in late_sets[(day,block)]
                             approved_early=block==1 and agent['id'] in early_sets[day]
                             actual_end=end_t-120 if approved_early else end_t
-                            target_time=start_t+rng.randint(*cfg['late_allowance']['target_seconds']) if approved_late else start_t-60
+                            target_time=start_t+rng.randint(*cfg['late_allowance']['target_seconds']) if approved_late else min(start_t-60,max(start_t-rng.randint(180,600),release+duration(current,venue,agent)))
                             visit(venue,target_time,'class',until=actual_end,hard=True,allow_late=approved_late,official_start=start_t)
                             if approved_early:early_lunch=True
                             lessons.append({'agent':agent['id'],'day':day,'block':block,'start':start_t,'end':end_t,
@@ -284,7 +288,7 @@ def main():
                         # Two small periods form one evening course by default.
                         target=pid(rng.choice(cfg['A_class_buildings'] if cohort.startswith('A') else cfg['B_class_buildings']))
                         approved_late=agent['id'] in late_sets[(day,4)]
-                        target_time=base+sec('19:00')+rng.randint(*cfg['late_allowance']['target_seconds']) if approved_late else base+sec('18:58')
+                        target_time=base+sec('19:00')+rng.randint(*cfg['late_allowance']['target_seconds']) if approved_late else min(base+sec('18:59'),max(base+sec('19:00')-rng.randint(180,600),release+duration(current,target,agent)))
                         visit(target,target_time,'evening_class',until=base+sec('20:40'),hard=True,allow_late=approved_late,official_start=base+sec('19:00'))
                         lessons.append({'agent':agent['id'],'day':day,'block':4,'start':base+sec('19:00'),
                                         'end':base+sec('20:40'),'venue':target,'cohort':cohort,'periods':[9,10],
@@ -298,7 +302,7 @@ def main():
                     if weekday:
                         staff_no=[a['id'] for a in roster if a['role']!='student'].index(agent['id'])
                         office=pid(['B13','B12','B1','A5'][staff_no%4])
-                        visit(office,base+sec('08:45'),'office',until=base+sec('12:00'),hard=True)
+                        visit(office,base+sec('08:45')-rng.randint(0,600),'office',until=base+sec('12:00'),hard=True)
                         visit(weighted([(pid('第一饭堂'),1),(pid('第二饭堂'),1)],current),base+sec('12:25'),'staff_lunch',until=base+sec('13:10'))
                         visit(office,base+sec('13:55'),'office',until=base+sec('17:00'),hard=True)
                         visit(agent['home'],release+duration(current,agent['home'],agent)+rng.randint(0,600),'commute_home' if agent['group']=='commuter_staff' else 'return_home')
@@ -306,6 +310,22 @@ def main():
                         visit(pid('图书馆'),base+sec('10:00'),'weekend_library',until=base+sec('11:45'))
                         visit(agent['home'],base+sec('12:20'),'return_home')
             agent['final_location']=current
+        retry_counts={}
+        for agent in roster:
+            initial_bike=agent['bike_location']
+            for attempt in range(64):
+                lengths=(len(plans),len(lessons),len(meal_choices))
+                rng.seed(cfg['seed']+agent['number']*1000003+attempt*32452843)
+                try:
+                    build_agent(agent)
+                    if attempt:retry_counts[agent['id']]=attempt
+                    break
+                except RuntimeError as exc:
+                    if 'Infeasible class transfer' not in str(exc) or attempt==63:raise
+                    # Reject only optional daily choices that cannot fit the
+                    # timetable; compulsory lessons and late permissions remain.
+                    del plans[lengths[0]:];del lessons[lengths[1]:];del meal_choices[lengths[2]:]
+                    agent['bike_location']=initial_bike
         plans.sort(key=lambda p:(p['depart'],p['id']))
         routes=ET.Element('routes')
         for i in range(5):ET.SubElement(routes,'vType',id=f'walk_{i}',vClass='pedestrian',maxSpeed=str(1.1+i*.1),speedFactor='1',speedDev='0')
@@ -355,7 +375,7 @@ def main():
         assert all(l['block']<2 or l['block']==4 for l in lessons if (start_weekday+l['day'])%7==3)
         payload={'agents':roster,'plans':plans,'lessons':lessons,'meal_choices':meal_choices,'sample_counts':counts,
                  'evening_class_students_per_day':dict(timetable),'route_cache_size':len(route_cache),
-                 'assumptions':cfg,'network_reference':str(study/'scut_campus_ped.net.xml')}
+                 'agent_activity_retries':retry_counts,'assumptions':cfg,'network_reference':str(study/'scut_campus_ped.net.xml')}
         (out/'activity_plan.json').write_text(json.dumps(payload,ensure_ascii=False,separators=(',',':'))+'\n')
         print(json.dumps({'agents':len(roster),'sample_counts':counts,'trips':len(plans),'walk_stages':sum(len(p['walks']) for p in plans),
                           'cycling_trips':sum(bool(p.get('cycling')) for p in plans),

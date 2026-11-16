@@ -7,7 +7,7 @@ from dining import dining_dwell
 from geometry import write_xml
 
 def run_dispatch(study, folder, command, plan):
-    os.environ['SUMO_HOME']='/usr/share/sumo';sys.path.append('/usr/share/sumo/tools');import traci
+    os.environ.setdefault('SUMO_HOME','/usr/share/sumo');sys.path.append(os.environ['SUMO_HOME']+'/tools');import traci
     all_routes=ET.parse(study/'output/demand.rou.xml').getroot()
     people={p.get('id'):p for p in all_routes.findall('person')}
     static=ET.Element('routes')

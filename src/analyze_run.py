@@ -146,6 +146,26 @@ def main():
             for b in range(bins):
                 t=b*900;v=counts[(p['id'],b)]
                 writer.writerow([t,t//86400+1,f'{int(t%86400//3600):02d}:{int(t%3600//60):02d}',p['id'],p['label'],p['lat'],p['lon'],*v,occupancy[point_index[p['id']]][b]])
+    # Training export uses all people, five-minute bins and true calendar dates.
+    from datetime import date,timedelta
+    training_bins=days*288;five_counts=defaultdict(lambda:[0,0,0]);five_occupancy=defaultdict(lambda:[0]*training_bins)
+    for t,pid,kind,aid,tid in events:
+        b=int(t//300)
+        if 0<=b<training_bins:five_counts[(pid,b)][{'arrival':0,'departure':1,'pass':2}[kind]]+=1
+    for aid,items in stays.items():
+        for stay in items:
+            if stay.get('outside'):continue
+            for b in range(max(0,int(stay['from']//300)),min(training_bins-1,int(stay['until']//300))+1):
+                if stay['from']<=b*300+299<stay['until']:five_occupancy[stay['venue']][b]+=1
+    start_date=date.fromisoformat(activity['assumptions']['start_date'])
+    with gzip.open(run/'training_points_5min.csv.gz','wt',encoding='utf-8-sig',newline='') as f:
+        writer=csv.writer(f);writer.writerow(['date','weekday','minute_of_day','point_id','latitude','longitude','arrivals','departures','passes','occupancy_at_bin_end','population','synthetic'])
+        for p in registry['points']:
+            for b in range(training_bins):
+                day=start_date+timedelta(days=b//288);writer.writerow([day.isoformat(),day.weekday(),b%288*5,p['id'],p['lat'],p['lon'],*five_counts[(p['id'],b)],five_occupancy[p['id']][b],len(agents),1])
+    with gzip.open(run/'journey_ledger.csv.gz','wt',encoding='utf-8',newline='') as f:
+        writer=csv.writer(f);writer.writerow(['agent','group','trip','stage','origin','destination','depart_s','arrival_s','route_length_m','kind','mode'])
+        writer.writerows([w['agent'],w['group'],w['trip'],w['index'],w['from'],w['to'],w['depart'],w['arrival'],w['length'],w['kind'],w['mode']] for w in walks)
     tracks=[]
     for plan in activity['plans']:
         if plan['agent'] not in sampled_ids:continue
@@ -160,7 +180,7 @@ def main():
                    'approved_late_arrivals':len(approved_late),'max_approved_late_seconds':max([x['late_seconds'] for x in approved_late]+[0]),
                    'approved_noon_early_exits':len(approved_early),'max_noon_early_seconds':max([x['early_seconds'] for x in approved_early]+[0]),
                    'class_early_leaves':len(early_leave),'meal_window_violations':len(meal_hours),
-                   'coordinate_points':len(registry['points']),'fcd_position_records':positions,'fcd_timesteps':fcd_times,
+                   'training_bins_minutes':5,'trajectory_sample_size':len(sampled_ids),'coordinate_points':len(registry['points']),'fcd_position_records':positions,'fcd_timesteps':fcd_times,
                    'junction_pass_events':sum(1 for e in events if e[2]=='pass'),
                    'ready_for_user_review':not overlaps and not late and not early_leave and not late_over_limit and not meal_hours and not report['warnings']})
     report['total_student_courses']=len(activity['lessons'])
