@@ -1,0 +1,13 @@
+{
+  "day": 10,
+  "date": "2026-11-25",
+  "seed": 20270197,
+  "population": 18700,
+  "archive": "day_10.tar.gz",
+  "archive_bytes": 66085923,
+  "archive_sha256": "573f47b5de1ae7cf861326339d21ef25e5938bccccfbb0b71c93cf0d9d7a4315",
+  "activity_plan_sha256": "1b345c706818da976eb4fe141ab5d5e375ef3b421961930a3db5607914955d06",
+  "generator_sha256": "a8bc741adae9acb7e2e9a47c0d93571a895af458ae941a2a17d1cc49b745317f",
+  "network_sha256": "3207314c8e987eef5f873ad7488c178bbfdd30f69074502c4013f36773c539d1",
+  "ready": true
+}

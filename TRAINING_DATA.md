@@ -26,3 +26,18 @@ SUMO 1.28.0。生产行人模式为 `nonInteracting`，保留实际路网上的�
 ## 备份与关机
 
 `src/run_days.py` 逐日生成压缩包和SHA-256清单。Mac端 `src/backup_campaign.py` 下载并逐包核验，确认14天均通过且每天计划不重复，再执行该仿真服务器 `shutdown -h +1`。不操作华园问问App服务器，不删除云盘或释放实例。SSH关机是否停止计费取决于云平台。
+
+## Linux运行环境复现
+
+生产测试使用隔离安装的SUMO1.28，保留系统自带1.18。Ubuntu24.04可在工程目录中安装：
+
+```sh
+TWIN_RUNTIME="$PWD/.local/runtime"
+python3 -m pip install --target "$TWIN_RUNTIME" eclipse-sumo==1.28.0 traci==1.28.0
+export PYTHONPATH="$TWIN_RUNTIME"
+export SUMO_HOME="$TWIN_RUNTIME/sumo"
+export PATH="$SUMO_HOME/bin:$PATH"
+sumo --version
+```
+
+安装方式参考[SUMO官方说明](https://eclipse.dev/sumo/docs/Downloads.html)。GUI本身只需Python标准库：`python3 launch_gui.py --study /path/to/twin-14d-preview`；完整回放目录包含data.js和按日加载的days文件夹，两者需要一起保留。

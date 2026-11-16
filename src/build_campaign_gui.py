@@ -36,9 +36,14 @@ def main():
             relative=f'days/rep{rep:02d}-day{day:02d}.js';run['day_files'].append(relative);(gui/'days').mkdir(exist_ok=True)
             (gui/relative).write_text(f'window.CAMPUS_DAY_DATA({rep-1},{day-1},'+encode({k:data[k] for k in ['tracks','stays','pickup']})+');\n')
         report={**reports[0],'days':14,'daily_trip_counts':[r['sumo_person_trips'] for r in reports],'ready_for_user_review':True,'actual_bicycle_riders':audit['distinct_planned_bicycle_riders'],'wall_seconds':sum(r['wall_seconds'] for r in reports),'daily_reports':reports}
-        sums=['sumo_person_trips','walk_stages','bicycle_ride_stages','pickup_events','approved_late_arrivals','approved_noon_early_exits','overlapping_agent_trips','unapproved_or_excess_late_arrivals','class_early_leaves','meal_window_violations','total_student_courses','noon_course_attendances','fcd_position_records','junction_pass_events']
+        sums=['sumo_person_trips','walk_stages','class_late_arrivals','fcd_timesteps','bicycle_ride_stages','pickup_events','approved_late_arrivals','approved_noon_early_exits','overlapping_agent_trips','unapproved_or_excess_late_arrivals','class_early_leaves','meal_window_violations','total_student_courses','noon_course_attendances','fcd_position_records','junction_pass_events']
         for field in sums:report[field]=sum(r.get(field,0) for r in reports)
         for field in ['max_approved_late_seconds','max_noon_early_seconds','peak_memory_mb']:report[field]=max(r.get(field,0) for r in reports)
+        report['replicate']=rep;report['ended_utc']=max(r['ended_utc'] for r in reports)
+        report['pickup_wait_min_s']=min(r['pickup_wait_min_s'] for r in reports);report['pickup_wait_max_s']=max(r['pickup_wait_max_s'] for r in reports)
+        report['actual_late_share']=report['approved_late_arrivals']/max(1,report['total_student_courses'])
+        report['actual_noon_early_share']=report['approved_noon_early_exits']/max(1,report['noon_course_attendances'])
+        report['evening_class_counts']={str(index):sum(r['evening_class_counts'].values()) for index,r in enumerate(reports)}
         run.update(report=report,point_totals=totals);run['assumptions']={**run['assumptions'],'days':14};runs.append(run)
     (gui/'data.js').write_text('window.STUDY_DATA='+encode({'registry':registry,'runs':runs})+';\n')
     print(json.dumps({'gui':str(gui),'initial_payload_bytes':(gui/'data.js').stat().st_size,'replay_day_files':28},ensure_ascii=False))
