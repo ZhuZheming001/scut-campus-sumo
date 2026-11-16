@@ -9,7 +9,8 @@ def main():
     release=base/'releases'/stamp;release.mkdir(parents=True,exist_ok=False)
     with tarfile.open(archive) as tar:tar.extractall(release,filter='data')
     for name in ['index.html','app.css','app.js','data.js']:assert (release/name).is_file(),name
-    with (release/'data.js').open('rb') as source,gzip.open(release/'data.js.gz','wb',compresslevel=6) as target:shutil.copyfileobj(source,target)
+    for asset in release.rglob('*.js'):
+        with asset.open('rb') as source,gzip.open(str(asset)+'.gz','wb',compresslevel=6) as target:shutil.copyfileobj(source,target)
     cfg=Path('/opt/sincero/deploy/personal-site.caddy');old=cfg.read_text()
     begin='# BEGIN HUAYUAN TWIN';end='# END HUAYUAN TWIN'
     snippet='''# BEGIN HUAYUAN TWIN

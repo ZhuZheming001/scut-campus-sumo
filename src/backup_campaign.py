@@ -4,14 +4,15 @@ Run this on the user's Mac; no passwords or API keys are stored here.
 """
 import argparse,concurrent.futures,hashlib,json,os,subprocess,time
 from pathlib import Path
-SERVERS=[('110.41.43.200','/private/tmp/huayuan-twin-study-ssh',1),('110.41.22.26','/private/tmp/huayuan-twin-study2b-ssh',2)]
+KNOWN_HOSTS={'110.41.43.200':'/private/tmp/huayuan-twin-known-hosts','110.41.22.26':'/private/tmp/huayuan-twin-study2-known-hosts'}
+SERVERS=[('110.41.43.200','/private/tmp/huayuan-twin-study-recovered-ssh',1),('110.41.22.26','/private/tmp/huayuan-twin-study2-recovered-ssh',2)]
 def sha(p):
     h=hashlib.sha256()
     with p.open('rb') as f:
         for b in iter(lambda:f.read(1048576),b''):h.update(b)
     return h.hexdigest()
 def ssh(host,socket,code):
-    r=subprocess.run(['ssh','-S',socket,'-o','BatchMode=yes','-o','ConnectTimeout=15','root@'+host,'python3 -B -'],input=code,text=True,capture_output=True,timeout=45)
+    r=subprocess.run(['ssh','-S',socket,'-o','BatchMode=yes','-o','UserKnownHostsFile='+KNOWN_HOSTS[host],'-o','ConnectTimeout=15','root@'+host,'python3 -B -'],input=code,text=True,capture_output=True,timeout=45)
     if r.returncode:raise RuntimeError(host+': '+r.stderr[-500:])
     return r.stdout
 
@@ -26,7 +27,7 @@ def watch(server,destination):
             if day in verified:continue
             target=local/m['archive'];partial=target.with_suffix('.partial')
             if not target.exists() or sha(target)!=m['archive_sha256']:
-                subprocess.run(['scp','-o','ControlPath='+socket,'-o','BatchMode=yes','root@'+host+':'+remote+'/artifacts/'+m['archive'],str(partial)],check=True,timeout=900)
+                subprocess.run(['scp','-o','ControlPath='+socket,'-o','BatchMode=yes','-o','UserKnownHostsFile='+KNOWN_HOSTS[host],'-o','ConnectTimeout=15','root@'+host+':'+remote+'/artifacts/'+m['archive'],str(partial)],check=True,timeout=900)
                 assert partial.stat().st_size==m['archive_bytes'] and sha(partial)==m['archive_sha256'],'Backup checksum mismatch'
                 os.replace(partial,target)
             verified[day]=m;(local/f'day_{day:02d}.json').write_text(json.dumps(m,indent=2)+'\n')

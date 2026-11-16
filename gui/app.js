@@ -46,6 +46,27 @@
     const x=a[idx],next=a[Math.min(idx+1,a.length-1)],k=next[0]===x[0]?0:Math.max(0,Math.min(1,(t-x[0])/(next[0]-x[0])));
     return [(x[1]+(next[1]-x[1])*k)/10,(x[2]+(next[2]-x[2])*k)/10];
   }
+  function applyReplayDay(run,day,payload){
+    run.tracks=payload.tracks;run.stays=payload.stays;run.pickup=payload.pickup;
+    run.byAgent={};run.pickupMap=Object.fromEntries(run.pickup.map(p=>[p.trip,p]));
+    for(const track of run.tracks)(run.byAgent[track.agent]||=[]).push(track);
+    for(const tracks of Object.values(run.byAgent))tracks.sort((a,b)=>a.depart-b.depart);
+    run.appliedDay=day;run.loading=false;
+  }
+  window.CAMPUS_DAY_DATA=(runIndex,day,payload)=>{
+    const run=runs[runIndex];(run.dayCache||={})[day]=payload;
+    if(state.run===runIndex&&state.day===day){applyReplayDay(run,day,payload);render(true);}
+  };
+  function ensureReplayDay(){
+    const run=runs[state.run];if(!run.lazyReplay||run.appliedDay===state.day)return;
+    run.dayCache||={};run.requestedDays||={};
+    if(run.dayCache[state.day]){applyReplayDay(run,state.day,run.dayCache[state.day]);return;}
+    if(run.requestedDays[state.day])return;
+    run.requestedDays[state.day]=true;run.loading=true;
+    const script=document.createElement('script');script.src=run.day_files[state.day];
+    script.onerror=()=>{run.loading=false;run.loadError=true;delete run.requestedDays[state.day];$('live-status').textContent='轨迹文件暂未载入，采集点统计仍可查看。';};
+    document.head.append(script);
+  }
   function snapshot(){const run=runs[state.run],t=totalTime(),actors=[],occupancy={};let outside=0;
     for(const agent of run.agents){const tracks=run.byAgent[agent.id]||[],i=lastBefore(tracks,t,v=>v.depart),track=tracks[i];
       if(track&&t<track.arrival){const pos=samplePosition(track,t);if(!pos)continue;const pick=run.pickupMap[track.id];
@@ -124,18 +145,18 @@
   function updateText(shot){const counts={walk:0,bicycle:0,pickup:0};for(const actor of shot.actors)counts[actor.mode]++;
     $('clock').textContent=formatTime(state.clock);$('time').value=Math.floor(state.clock);$('day-select').value=state.day;
     $('occupancy-label').textContent=runs[state.run].sampled_trajectories?'最近15分钟末在场':'当前在场';
-    $('live-status').textContent=(runs[state.run].sampled_trajectories?'300 人抽样 · ':'')+`步行 ${counts.walk} · 骑行 ${counts.bicycle} · 取餐停留 ${counts.pickup} · 校外 ${shot.outside}`;
+    $('live-status').textContent=(runs[state.run].loading?'载入当日轨迹 · ':runs[state.run].sampled_trajectories?'300 人抽样 · ':'')+`步行 ${counts.walk} · 骑行 ${counts.bicycle} · 取餐停留 ${counts.pickup} · 校外 ${shot.outside}`;
     $('trip-total').textContent=runs[state.run].report.sumo_person_trips.toLocaleString('zh-CN');$('occupancy').textContent=shot.occupancy[state.point]||0;
     $('moving-total').textContent=`${shot.actors.length} 人在出行 / 取餐阶段${runs[state.run].sampled_trajectories?'（抽样）':''}`;
     const body=$('activity-table'),fragment=document.createDocumentFragment();
     for(const actor of shot.actors.slice(0,12)){const tr=document.createElement('tr');for(const text of [actor.agent.id.replace('agent','人员 '),actor.mode==='bicycle'?'骑行':actor.mode==='pickup'?'取餐等待':'步行',pointName(actor.track.origin),pointName(actor.track.destination)]){const td=document.createElement('td');td.textContent=text;tr.append(td);}fragment.append(tr);}
     if(!shot.actors.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=4;td.textContent='此时没有在途人员，可切换到上课、换课或用餐时段。';tr.append(td);fragment.append(tr);}body.replaceChildren(fragment);
   }
-  function render(force=false){const shot=snapshot();lastActors=shot.actors;currentOccupancy=shot.occupancy;drawMap(shot);
+  function render(force=false){ensureReplayDay();const shot=snapshot();lastActors=shot.actors;currentOccupancy=shot.occupancy;drawMap(shot);
     const now=performance.now();if(force||now-lastTextUpdate>300){updateText(shot);lastTextUpdate=now;}
     const key=[state.run,state.day,state.point,Math.floor(state.clock/900),width].join(':');if(force||key!==lastChartKey){selectedPoint();pointChart();lastChartKey=key;}
   }
-  function animate(now){if(!state.playing)return;if(lastFrame){let t=Math.min(maxTime,totalTime()+(now-lastFrame)/1000*state.speed);state.day=Math.floor(t/86400);state.clock=t%86400;if(t>=maxTime){state.playing=false;$('play').textContent='▶ 播放';}}
+  function animate(now){if(!state.playing)return;if(lastFrame&&!runs[state.run].loading){let t=Math.min(maxTime,totalTime()+(now-lastFrame)/1000*state.speed);state.day=Math.floor(t/86400);state.clock=t%86400;if(t>=maxTime){state.playing=false;$('play').textContent='▶ 播放';}}
     lastFrame=now;render();if(state.playing)requestAnimationFrame(animate);}
   $('play').addEventListener('click',()=>{state.playing=!state.playing;$('play').textContent=state.playing?'Ⅱ 暂停':'▶ 播放';lastFrame=0;if(state.playing)requestAnimationFrame(animate);else render(true);});
   $('run-select').addEventListener('change',event=>{state.run=Number(event.target.value);lastChartKey='';render(true);});

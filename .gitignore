@@ -16,3 +16,5 @@ output/run_*/*
 !output/run_*/replay_data.json.gz
 !output/run_*/point_counts_15min.csv.gz
 
+
+gui/days/

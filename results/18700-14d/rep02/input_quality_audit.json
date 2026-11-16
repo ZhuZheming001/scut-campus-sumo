@@ -1,0 +1,488 @@
+{
+  "population_and_residence_stable": true,
+  "bicycle_ownership_stable": true,
+  "two_evening_classes_each_week": true,
+  "unique_daily_schedules_checked_beyond_metadata": true,
+  "same_weekday_behavior_comparisons": [
+    {
+      "weekday": 0,
+      "identical_whole_day_agent_schedules": 0,
+      "share": 0.0
+    },
+    {
+      "weekday": 1,
+      "identical_whole_day_agent_schedules": 0,
+      "share": 0.0
+    },
+    {
+      "weekday": 2,
+      "identical_whole_day_agent_schedules": 0,
+      "share": 0.0
+    },
+    {
+      "weekday": 3,
+      "identical_whole_day_agent_schedules": 0,
+      "share": 0.0
+    },
+    {
+      "weekday": 4,
+      "identical_whole_day_agent_schedules": 0,
+      "share": 0.0
+    },
+    {
+      "weekday": 5,
+      "identical_whole_day_agent_schedules": 800,
+      "share": 0.0427807486631016
+    },
+    {
+      "weekday": 6,
+      "identical_whole_day_agent_schedules": 800,
+      "share": 0.0427807486631016
+    }
+  ],
+  "daily": [
+    {
+      "day": 1,
+      "date": "2026-11-16",
+      "trip_count": 179970,
+      "meal_choices": {
+        "breakfast": {
+          "skip": 7120,
+          "home_other": 4298,
+          "canteen": 6482
+        },
+        "lunch": {
+          "canteen": 12465,
+          "mcdonalds": 1768,
+          "delivery": 3667
+        },
+        "dinner": {
+          "delivery": 4332,
+          "canteen": 12421,
+          "mcdonalds": 1147
+        }
+      },
+      "bridge_choices": {
+        "354158222": 52426,
+        "307102512": 55073
+      },
+      "E_to_first_canteen_bridges": {
+        "307102512": 645,
+        "354158222": 586
+      },
+      "optional_activity_retries": 0
+    },
+    {
+      "day": 2,
+      "date": "2026-11-17",
+      "trip_count": 179681,
+      "meal_choices": {
+        "breakfast": {
+          "canteen": 6376,
+          "skip": 7214,
+          "home_other": 4310
+        },
+        "lunch": {
+          "canteen": 12445,
+          "delivery": 3630,
+          "mcdonalds": 1825
+        },
+        "dinner": {
+          "canteen": 12544,
+          "delivery": 4291,
+          "mcdonalds": 1065
+        }
+      },
+      "bridge_choices": {
+        "354158222": 52542,
+        "307102512": 55214
+      },
+      "E_to_first_canteen_bridges": {
+        "307102512": 654,
+        "354158222": 556
+      },
+      "optional_activity_retries": 0
+    },
+    {
+      "day": 3,
+      "date": "2026-11-18",
+      "trip_count": 179782,
+      "meal_choices": {
+        "breakfast": {
+          "skip": 7208,
+          "canteen": 6445,
+          "home_other": 4247
+        },
+        "lunch": {
+          "canteen": 12462,
+          "delivery": 3632,
+          "mcdonalds": 1806
+        },
+        "dinner": {
+          "canteen": 12495,
+          "delivery": 4257,
+          "mcdonalds": 1148
+        }
+      },
+      "bridge_choices": {
+        "354158222": 52576,
+        "307102512": 54811
+      },
+      "E_to_first_canteen_bridges": {
+        "307102512": 601,
+        "354158222": 564
+      },
+      "optional_activity_retries": 0
+    },
+    {
+      "day": 4,
+      "date": "2026-11-19",
+      "trip_count": 200532,
+      "meal_choices": {
+        "breakfast": {
+          "skip": 7117,
+          "canteen": 6488,
+          "home_other": 4295
+        },
+        "lunch": {
+          "canteen": 12589,
+          "delivery": 3574,
+          "mcdonalds": 1737
+        },
+        "dinner": {
+          "canteen": 12500,
+          "delivery": 4307,
+          "mcdonalds": 1093
+        }
+      },
+      "bridge_choices": {
+        "354158222": 53008,
+        "307102512": 58151
+      },
+      "E_to_first_canteen_bridges": {
+        "307102512": 776,
+        "354158222": 761
+      },
+      "optional_activity_retries": 0
+    },
+    {
+      "day": 5,
+      "date": "2026-11-20",
+      "trip_count": 181231,
+      "meal_choices": {
+        "breakfast": {
+          "skip": 7285,
+          "home_other": 4326,
+          "canteen": 6289
+        },
+        "lunch": {
+          "canteen": 12507,
+          "delivery": 3600,
+          "mcdonalds": 1793
+        },
+        "dinner": {
+          "delivery": 4204,
+          "canteen": 12637,
+          "mcdonalds": 1059
+        }
+      },
+      "bridge_choices": {
+        "354158222": 53056,
+        "307102512": 55635
+      },
+      "E_to_first_canteen_bridges": {
+        "307102512": 630,
+        "354158222": 531
+      },
+      "optional_activity_retries": 0
+    },
+    {
+      "day": 6,
+      "date": "2026-11-21",
+      "trip_count": 192544,
+      "meal_choices": {
+        "breakfast": {
+          "skip": 11682,
+          "canteen": 3754,
+          "home_other": 2464
+        },
+        "lunch": {
+          "canteen": 9111,
+          "mcdonalds": 1257,
+          "delivery": 5784,
+          "offcampus": 1748
+        },
+        "dinner": {
+          "canteen": 8930,
+          "delivery": 6862,
+          "offcampus": 1441,
+          "mcdonalds": 667
+        }
+      },
+      "bridge_choices": {
+        "354158222": 43604,
+        "307102512": 52978
+      },
+      "E_to_first_canteen_bridges": {
+        "354158222": 687,
+        "307102512": 588
+      },
+      "optional_activity_retries": 0
+    },
+    {
+      "day": 7,
+      "date": "2026-11-22",
+      "trip_count": 190981,
+      "meal_choices": {
+        "breakfast": {
+          "skip": 11734,
+          "canteen": 3716,
+          "home_other": 2450
+        },
+        "lunch": {
+          "mcdonalds": 1272,
+          "canteen": 8973,
+          "delivery": 5940,
+          "offcampus": 1715
+        },
+        "dinner": {
+          "delivery": 6825,
+          "canteen": 9010,
+          "mcdonalds": 698,
+          "offcampus": 1367
+        }
+      },
+      "bridge_choices": {
+        "354158222": 43178,
+        "307102512": 52445
+      },
+      "E_to_first_canteen_bridges": {
+        "354158222": 642,
+        "307102512": 536
+      },
+      "optional_activity_retries": 0
+    },
+    {
+      "day": 8,
+      "date": "2026-11-23",
+      "trip_count": 179753,
+      "meal_choices": {
+        "breakfast": {
+          "home_other": 4253,
+          "canteen": 6434,
+          "skip": 7213
+        },
+        "lunch": {
+          "mcdonalds": 1785,
+          "delivery": 3578,
+          "canteen": 12537
+        },
+        "dinner": {
+          "canteen": 12521,
+          "delivery": 4293,
+          "mcdonalds": 1086
+        }
+      },
+      "bridge_choices": {
+        "354158222": 52678,
+        "307102512": 55209
+      },
+      "E_to_first_canteen_bridges": {
+        "307102512": 643,
+        "354158222": 584
+      },
+      "optional_activity_retries": 0
+    },
+    {
+      "day": 9,
+      "date": "2026-11-24",
+      "trip_count": 179605,
+      "meal_choices": {
+        "breakfast": {
+          "skip": 7178,
+          "canteen": 6421,
+          "home_other": 4301
+        },
+        "lunch": {
+          "delivery": 3587,
+          "canteen": 12524,
+          "mcdonalds": 1789
+        },
+        "dinner": {
+          "canteen": 12506,
+          "mcdonalds": 1094,
+          "delivery": 4300
+        }
+      },
+      "bridge_choices": {
+        "307102512": 54819,
+        "354158222": 52573
+      },
+      "E_to_first_canteen_bridges": {
+        "307102512": 632,
+        "354158222": 563
+      },
+      "optional_activity_retries": 0
+    },
+    {
+      "day": 10,
+      "date": "2026-11-25",
+      "trip_count": 179788,
+      "meal_choices": {
+        "breakfast": {
+          "home_other": 4325,
+          "skip": 7143,
+          "canteen": 6432
+        },
+        "lunch": {
+          "canteen": 12578,
+          "mcdonalds": 1776,
+          "delivery": 3546
+        },
+        "dinner": {
+          "delivery": 4238,
+          "canteen": 12596,
+          "mcdonalds": 1066
+        }
+      },
+      "bridge_choices": {
+        "354158222": 52600,
+        "307102512": 55099
+      },
+      "E_to_first_canteen_bridges": {
+        "307102512": 608,
+        "354158222": 584
+      },
+      "optional_activity_retries": 0
+    },
+    {
+      "day": 11,
+      "date": "2026-11-26",
+      "trip_count": 200410,
+      "meal_choices": {
+        "breakfast": {
+          "canteen": 6426,
+          "skip": 7199,
+          "home_other": 4275
+        },
+        "lunch": {
+          "canteen": 12518,
+          "mcdonalds": 1751,
+          "delivery": 3631
+        },
+        "dinner": {
+          "canteen": 12492,
+          "delivery": 4298,
+          "mcdonalds": 1110
+        }
+      },
+      "bridge_choices": {
+        "354158222": 52801,
+        "307102512": 57976
+      },
+      "E_to_first_canteen_bridges": {
+        "307102512": 767,
+        "354158222": 806
+      },
+      "optional_activity_retries": 0
+    },
+    {
+      "day": 12,
+      "date": "2026-11-27",
+      "trip_count": 181286,
+      "meal_choices": {
+        "breakfast": {
+          "canteen": 6432,
+          "skip": 7158,
+          "home_other": 4310
+        },
+        "lunch": {
+          "canteen": 12554,
+          "mcdonalds": 1795,
+          "delivery": 3551
+        },
+        "dinner": {
+          "delivery": 4311,
+          "canteen": 12501,
+          "mcdonalds": 1088
+        }
+      },
+      "bridge_choices": {
+        "354158222": 53012,
+        "307102512": 55710
+      },
+      "E_to_first_canteen_bridges": {
+        "307102512": 645,
+        "354158222": 534
+      },
+      "optional_activity_retries": 0
+    },
+    {
+      "day": 13,
+      "date": "2026-11-28",
+      "trip_count": 192636,
+      "meal_choices": {
+        "breakfast": {
+          "skip": 11701,
+          "home_other": 2433,
+          "canteen": 3766
+        },
+        "lunch": {
+          "canteen": 8938,
+          "delivery": 5910,
+          "offcampus": 1811,
+          "mcdonalds": 1241
+        },
+        "dinner": {
+          "canteen": 8882,
+          "delivery": 6827,
+          "offcampus": 1437,
+          "mcdonalds": 754
+        }
+      },
+      "bridge_choices": {
+        "354158222": 43722,
+        "307102512": 53616
+      },
+      "E_to_first_canteen_bridges": {
+        "307102512": 575,
+        "354158222": 679
+      },
+      "optional_activity_retries": 0
+    },
+    {
+      "day": 14,
+      "date": "2026-11-29",
+      "trip_count": 191095,
+      "meal_choices": {
+        "breakfast": {
+          "canteen": 3772,
+          "skip": 11629,
+          "home_other": 2499
+        },
+        "lunch": {
+          "canteen": 8896,
+          "mcdonalds": 1301,
+          "delivery": 5880,
+          "offcampus": 1823
+        },
+        "dinner": {
+          "canteen": 8916,
+          "delivery": 6765,
+          "offcampus": 1491,
+          "mcdonalds": 728
+        }
+      },
+      "bridge_choices": {
+        "354158222": 43071,
+        "307102512": 52719
+      },
+      "E_to_first_canteen_bridges": {
+        "307102512": 587,
+        "354158222": 658
+      },
+      "optional_activity_retries": 0
+    }
+  ],
+  "distinct_planned_bicycle_riders": 4519
+}

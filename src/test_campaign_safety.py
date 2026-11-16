@@ -27,7 +27,7 @@ class BackupGuards(unittest.TestCase):
             def remote(host,socket,code):
                 calls.append(code);return json.dumps({'status':{'state':'running'},'artifacts':[item]})
             def corrupt(command,**kwargs):Path(command[-1]).write_bytes(b'wrong')
-            with patch.object(backup_campaign,'ssh',side_effect=remote),patch.object(backup_campaign.subprocess,'run',side_effect=corrupt),self.assertRaises(AssertionError):
+            with patch.dict(backup_campaign.KNOWN_HOSTS,{'example.invalid':'unused'}),patch.object(backup_campaign,'ssh',side_effect=remote),patch.object(backup_campaign.subprocess,'run',side_effect=corrupt),self.assertRaises(AssertionError):
                 backup_campaign.watch(('example.invalid','unused',1),Path(tmp))
             self.assertFalse(any('shutdown' in c for c in calls))
 if __name__=='__main__':unittest.main()
