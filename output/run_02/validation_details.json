@@ -1,0 +1,5025 @@
+{
+  "overlaps": [],
+  "late_classes": [],
+  "early_leaves": [],
+  "meal_window_violations": [],
+  "approved_late": [
+    {
+      "agent": "agent000",
+      "day": 0,
+      "block": 1,
+      "start": 38400,
+      "end": 44100,
+      "venue": "B028",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": true,
+      "required_end": 43980,
+      "late_seconds": 32.0
+    },
+    {
+      "agent": "agent000",
+      "day": 2,
+      "block": 1,
+      "start": 211200,
+      "end": 216900,
+      "venue": "B027",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 216900,
+      "late_seconds": 27.0
+    },
+    {
+      "agent": "agent000",
+      "day": 3,
+      "block": 0,
+      "start": 291000,
+      "end": 296700,
+      "venue": "B029",
+      "cohort": "A_change",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 296700,
+      "late_seconds": 29.0
+    },
+    {
+      "agent": "agent000",
+      "day": 3,
+      "block": 1,
+      "start": 297600,
+      "end": 303300,
+      "venue": "B027",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": true,
+      "required_end": 303180,
+      "late_seconds": 60.0
+    },
+    {
+      "agent": "agent001",
+      "day": 0,
+      "block": 0,
+      "start": 31800,
+      "end": 37500,
+      "venue": "B037",
+      "cohort": "B_stay",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 37500,
+      "late_seconds": 42.0
+    },
+    {
+      "agent": "agent001",
+      "day": 1,
+      "block": 0,
+      "start": 118200,
+      "end": 123900,
+      "venue": "B026",
+      "cohort": "A_stay",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 123900,
+      "late_seconds": 38.0
+    },
+    {
+      "agent": "agent001",
+      "day": 1,
+      "block": 3,
+      "start": 143100,
+      "end": 148800,
+      "venue": "B026",
+      "cohort": "A_stay",
+      "periods": [
+        7,
+        8
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 148800,
+      "late_seconds": 43.0
+    },
+    {
+      "agent": "agent003",
+      "day": 2,
+      "block": 0,
+      "start": 204600,
+      "end": 210300,
+      "venue": "B027",
+      "cohort": "A_stay",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 210300,
+      "late_seconds": 48.0
+    },
+    {
+      "agent": "agent003",
+      "day": 4,
+      "block": 2,
+      "start": 396000,
+      "end": 401700,
+      "venue": "B046",
+      "cohort": "B_stay",
+      "periods": [
+        5,
+        6
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 401700,
+      "late_seconds": 25.0
+    },
+    {
+      "agent": "agent004",
+      "day": 1,
+      "block": 4,
+      "start": 154800,
+      "end": 160800,
+      "venue": "B028",
+      "cohort": "A_change",
+      "periods": [
+        9,
+        10
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 160800,
+      "late_seconds": 59.0
+    },
+    {
+      "agent": "agent004",
+      "day": 2,
+      "block": 3,
+      "start": 229500,
+      "end": 235200,
+      "venue": "B029",
+      "cohort": "A_change",
+      "periods": [
+        7,
+        8
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 235200,
+      "late_seconds": 6.0
+    },
+    {
+      "agent": "agent005",
+      "day": 0,
+      "block": 0,
+      "start": 31800,
+      "end": 37500,
+      "venue": "B026",
+      "cohort": "A_stay",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 37500,
+      "late_seconds": 47.0
+    },
+    {
+      "agent": "agent005",
+      "day": 1,
+      "block": 0,
+      "start": 118200,
+      "end": 123900,
+      "venue": "B041",
+      "cohort": "B_stay",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 123900,
+      "late_seconds": 22.0
+    },
+    {
+      "agent": "agent005",
+      "day": 3,
+      "block": 0,
+      "start": 291000,
+      "end": 296700,
+      "venue": "B041",
+      "cohort": "B_stay",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 296700,
+      "late_seconds": 34.0
+    },
+    {
+      "agent": "agent006",
+      "day": 0,
+      "block": 1,
+      "start": 38400,
+      "end": 44100,
+      "venue": "B027",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": true,
+      "required_end": 43980,
+      "late_seconds": 57.0
+    },
+    {
+      "agent": "agent006",
+      "day": 2,
+      "block": 4,
+      "start": 241200,
+      "end": 247200,
+      "venue": "B027",
+      "cohort": "A_change",
+      "periods": [
+        9,
+        10
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 247200,
+      "late_seconds": 51.0
+    },
+    {
+      "agent": "agent007",
+      "day": 3,
+      "block": 0,
+      "start": 291000,
+      "end": 296700,
+      "venue": "B026",
+      "cohort": "A_change",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 296700,
+      "late_seconds": 42.0
+    },
+    {
+      "agent": "agent008",
+      "day": 0,
+      "block": 2,
+      "start": 50400,
+      "end": 56100,
+      "venue": "B029",
+      "cohort": "A_stay",
+      "periods": [
+        5,
+        6
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 56100,
+      "late_seconds": 16.0
+    },
+    {
+      "agent": "agent008",
+      "day": 3,
+      "block": 0,
+      "start": 291000,
+      "end": 296700,
+      "venue": "B028",
+      "cohort": "A_stay",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 296700,
+      "late_seconds": 72.0
+    },
+    {
+      "agent": "agent009",
+      "day": 1,
+      "block": 3,
+      "start": 143100,
+      "end": 148800,
+      "venue": "B029",
+      "cohort": "A_change",
+      "periods": [
+        7,
+        8
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 148800,
+      "late_seconds": 3.0
+    },
+    {
+      "agent": "agent009",
+      "day": 2,
+      "block": 1,
+      "start": 211200,
+      "end": 216900,
+      "venue": "B027",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 216900,
+      "late_seconds": 30.0
+    },
+    {
+      "agent": "agent009",
+      "day": 3,
+      "block": 0,
+      "start": 291000,
+      "end": 296700,
+      "venue": "B029",
+      "cohort": "A_stay",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 296700,
+      "late_seconds": 2.0
+    },
+    {
+      "agent": "agent010",
+      "day": 2,
+      "block": 3,
+      "start": 229500,
+      "end": 235200,
+      "venue": "B028",
+      "cohort": "A_change",
+      "periods": [
+        7,
+        8
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 235200,
+      "late_seconds": 28.0
+    },
+    {
+      "agent": "agent013",
+      "day": 0,
+      "block": 3,
+      "start": 56700,
+      "end": 62400,
+      "venue": "B027",
+      "cohort": "A_change",
+      "periods": [
+        7,
+        8
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 62400,
+      "late_seconds": 49.0
+    },
+    {
+      "agent": "agent013",
+      "day": 0,
+      "block": 4,
+      "start": 68400,
+      "end": 74400,
+      "venue": "B027",
+      "cohort": "A_change",
+      "periods": [
+        9,
+        10
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 74400,
+      "late_seconds": 14.0
+    },
+    {
+      "agent": "agent013",
+      "day": 2,
+      "block": 0,
+      "start": 204600,
+      "end": 210300,
+      "venue": "B026",
+      "cohort": "A_stay",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 210300,
+      "late_seconds": 28.0
+    },
+    {
+      "agent": "agent014",
+      "day": 1,
+      "block": 2,
+      "start": 136800,
+      "end": 142500,
+      "venue": "B044",
+      "cohort": "B_stay",
+      "periods": [
+        5,
+        6
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 142500,
+      "late_seconds": 36.0
+    },
+    {
+      "agent": "agent015",
+      "day": 1,
+      "block": 1,
+      "start": 124800,
+      "end": 130500,
+      "venue": "B027",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": true,
+      "required_end": 130380,
+      "late_seconds": 13.0
+    },
+    {
+      "agent": "agent015",
+      "day": 3,
+      "block": 1,
+      "start": 297600,
+      "end": 303300,
+      "venue": "B027",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 303300,
+      "late_seconds": 28.0
+    },
+    {
+      "agent": "agent016",
+      "day": 4,
+      "block": 1,
+      "start": 384000,
+      "end": 389700,
+      "venue": "B027",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 389700,
+      "late_seconds": 64.0
+    },
+    {
+      "agent": "agent016",
+      "day": 4,
+      "block": 4,
+      "start": 414000,
+      "end": 420000,
+      "venue": "B027",
+      "cohort": "A_change",
+      "periods": [
+        9,
+        10
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 420000,
+      "late_seconds": 40.0
+    },
+    {
+      "agent": "agent017",
+      "day": 0,
+      "block": 4,
+      "start": 68400,
+      "end": 74400,
+      "venue": "B036",
+      "cohort": "B_stay",
+      "periods": [
+        9,
+        10
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 74400,
+      "late_seconds": 34.0
+    },
+    {
+      "agent": "agent017",
+      "day": 2,
+      "block": 1,
+      "start": 211200,
+      "end": 216900,
+      "venue": "B027",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 216900,
+      "late_seconds": 61.0
+    },
+    {
+      "agent": "agent017",
+      "day": 3,
+      "block": 0,
+      "start": 291000,
+      "end": 296700,
+      "venue": "B045",
+      "cohort": "B_stay",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 296700,
+      "late_seconds": 40.0
+    },
+    {
+      "agent": "agent017",
+      "day": 3,
+      "block": 4,
+      "start": 327600,
+      "end": 333600,
+      "venue": "B043",
+      "cohort": "B_stay",
+      "periods": [
+        9,
+        10
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 333600,
+      "late_seconds": 17.0
+    },
+    {
+      "agent": "agent017",
+      "day": 4,
+      "block": 0,
+      "start": 377400,
+      "end": 383100,
+      "venue": "B027",
+      "cohort": "A_change",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 383100,
+      "late_seconds": 29.0
+    },
+    {
+      "agent": "agent018",
+      "day": 4,
+      "block": 4,
+      "start": 414000,
+      "end": 420000,
+      "venue": "B029",
+      "cohort": "A_change",
+      "periods": [
+        9,
+        10
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 420000,
+      "late_seconds": 55.0
+    },
+    {
+      "agent": "agent019",
+      "day": 4,
+      "block": 2,
+      "start": 396000,
+      "end": 401700,
+      "venue": "B044",
+      "cohort": "B_stay",
+      "periods": [
+        5,
+        6
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 401700,
+      "late_seconds": 7.0
+    },
+    {
+      "agent": "agent020",
+      "day": 0,
+      "block": 1,
+      "start": 38400,
+      "end": 44100,
+      "venue": "B029",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 44100,
+      "late_seconds": 14.0
+    },
+    {
+      "agent": "agent021",
+      "day": 1,
+      "block": 0,
+      "start": 118200,
+      "end": 123900,
+      "venue": "B026",
+      "cohort": "A_change",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 123900,
+      "late_seconds": 34.0
+    },
+    {
+      "agent": "agent021",
+      "day": 2,
+      "block": 0,
+      "start": 204600,
+      "end": 210300,
+      "venue": "B026",
+      "cohort": "A_change",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 210300,
+      "late_seconds": 66.0
+    },
+    {
+      "agent": "agent021",
+      "day": 2,
+      "block": 2,
+      "start": 223200,
+      "end": 228900,
+      "venue": "B028",
+      "cohort": "A_change",
+      "periods": [
+        5,
+        6
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 228900,
+      "late_seconds": 18.0
+    },
+    {
+      "agent": "agent021",
+      "day": 4,
+      "block": 0,
+      "start": 377400,
+      "end": 383100,
+      "venue": "B026",
+      "cohort": "A_change",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 383100,
+      "late_seconds": 40.0
+    },
+    {
+      "agent": "agent022",
+      "day": 4,
+      "block": 3,
+      "start": 402300,
+      "end": 408000,
+      "venue": "B037",
+      "cohort": "B_stay",
+      "periods": [
+        7,
+        8
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 408000,
+      "late_seconds": 45.0
+    },
+    {
+      "agent": "agent023",
+      "day": 0,
+      "block": 1,
+      "start": 38400,
+      "end": 44100,
+      "venue": "B028",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 44100,
+      "late_seconds": 50.0
+    },
+    {
+      "agent": "agent023",
+      "day": 2,
+      "block": 2,
+      "start": 223200,
+      "end": 228900,
+      "venue": "B028",
+      "cohort": "A_change",
+      "periods": [
+        5,
+        6
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 228900,
+      "late_seconds": 23.0
+    },
+    {
+      "agent": "agent024",
+      "day": 0,
+      "block": 2,
+      "start": 50400,
+      "end": 56100,
+      "venue": "B046",
+      "cohort": "B_stay",
+      "periods": [
+        5,
+        6
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 56100,
+      "late_seconds": 56.0
+    },
+    {
+      "agent": "agent024",
+      "day": 2,
+      "block": 0,
+      "start": 204600,
+      "end": 210300,
+      "venue": "B026",
+      "cohort": "A_change",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 210300,
+      "late_seconds": 31.0
+    },
+    {
+      "agent": "agent024",
+      "day": 4,
+      "block": 1,
+      "start": 384000,
+      "end": 389700,
+      "venue": "B029",
+      "cohort": "A_stay",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 389700,
+      "late_seconds": 39.0
+    },
+    {
+      "agent": "agent025",
+      "day": 0,
+      "block": 0,
+      "start": 31800,
+      "end": 37500,
+      "venue": "B047",
+      "cohort": "B_stay",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 37500,
+      "late_seconds": 44.0
+    },
+    {
+      "agent": "agent025",
+      "day": 2,
+      "block": 0,
+      "start": 204600,
+      "end": 210300,
+      "venue": "B029",
+      "cohort": "A_change",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 210300,
+      "late_seconds": 8.0
+    },
+    {
+      "agent": "agent025",
+      "day": 2,
+      "block": 1,
+      "start": 211200,
+      "end": 216900,
+      "venue": "B027",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": true,
+      "required_end": 216780,
+      "late_seconds": 31.0
+    },
+    {
+      "agent": "agent025",
+      "day": 2,
+      "block": 2,
+      "start": 223200,
+      "end": 228900,
+      "venue": "B028",
+      "cohort": "A_change",
+      "periods": [
+        5,
+        6
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 228900,
+      "late_seconds": 71.0
+    },
+    {
+      "agent": "agent026",
+      "day": 1,
+      "block": 2,
+      "start": 136800,
+      "end": 142500,
+      "venue": "B028",
+      "cohort": "A_change",
+      "periods": [
+        5,
+        6
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 142500,
+      "late_seconds": 40.0
+    },
+    {
+      "agent": "agent026",
+      "day": 2,
+      "block": 2,
+      "start": 223200,
+      "end": 228900,
+      "venue": "B028",
+      "cohort": "A_change",
+      "periods": [
+        5,
+        6
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 228900,
+      "late_seconds": 43.0
+    },
+    {
+      "agent": "agent026",
+      "day": 2,
+      "block": 4,
+      "start": 241200,
+      "end": 247200,
+      "venue": "B026",
+      "cohort": "A_change",
+      "periods": [
+        9,
+        10
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 247200,
+      "late_seconds": 62.0
+    },
+    {
+      "agent": "agent026",
+      "day": 3,
+      "block": 1,
+      "start": 297600,
+      "end": 303300,
+      "venue": "B029",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 303300,
+      "late_seconds": 34.0
+    },
+    {
+      "agent": "agent027",
+      "day": 0,
+      "block": 2,
+      "start": 50400,
+      "end": 56100,
+      "venue": "B036",
+      "cohort": "B_stay",
+      "periods": [
+        5,
+        6
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 56100,
+      "late_seconds": 17.0
+    },
+    {
+      "agent": "agent027",
+      "day": 4,
+      "block": 2,
+      "start": 396000,
+      "end": 401700,
+      "venue": "B026",
+      "cohort": "A_change",
+      "periods": [
+        5,
+        6
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 401700,
+      "late_seconds": 25.0
+    },
+    {
+      "agent": "agent028",
+      "day": 0,
+      "block": 3,
+      "start": 56700,
+      "end": 62400,
+      "venue": "B027",
+      "cohort": "A_change",
+      "periods": [
+        7,
+        8
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 62400,
+      "late_seconds": 33.0
+    },
+    {
+      "agent": "agent029",
+      "day": 1,
+      "block": 1,
+      "start": 124800,
+      "end": 130500,
+      "venue": "B026",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 130500,
+      "late_seconds": 49.0
+    },
+    {
+      "agent": "agent029",
+      "day": 4,
+      "block": 0,
+      "start": 377400,
+      "end": 383100,
+      "venue": "B027",
+      "cohort": "A_change",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 383100,
+      "late_seconds": 29.0
+    },
+    {
+      "agent": "agent030",
+      "day": 2,
+      "block": 4,
+      "start": 241200,
+      "end": 247200,
+      "venue": "B027",
+      "cohort": "A_change",
+      "periods": [
+        9,
+        10
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 247200,
+      "late_seconds": 23.0
+    },
+    {
+      "agent": "agent030",
+      "day": 6,
+      "block": 4,
+      "start": 586800,
+      "end": 592800,
+      "venue": "B026",
+      "cohort": "A_change",
+      "periods": [
+        9,
+        10
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 592800,
+      "late_seconds": 54.0
+    },
+    {
+      "agent": "agent032",
+      "day": 1,
+      "block": 0,
+      "start": 118200,
+      "end": 123900,
+      "venue": "B029",
+      "cohort": "A_change",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 123900,
+      "late_seconds": 76.0
+    },
+    {
+      "agent": "agent032",
+      "day": 4,
+      "block": 2,
+      "start": 396000,
+      "end": 401700,
+      "venue": "B029",
+      "cohort": "A_change",
+      "periods": [
+        5,
+        6
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 401700,
+      "late_seconds": 23.0
+    },
+    {
+      "agent": "agent032",
+      "day": 4,
+      "block": 3,
+      "start": 402300,
+      "end": 408000,
+      "venue": "B027",
+      "cohort": "A_change",
+      "periods": [
+        7,
+        8
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 408000,
+      "late_seconds": 12.0
+    },
+    {
+      "agent": "agent032",
+      "day": 6,
+      "block": 4,
+      "start": 586800,
+      "end": 592800,
+      "venue": "B041",
+      "cohort": "B_stay",
+      "periods": [
+        9,
+        10
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 592800,
+      "late_seconds": 78.0
+    },
+    {
+      "agent": "agent033",
+      "day": 0,
+      "block": 2,
+      "start": 50400,
+      "end": 56100,
+      "venue": "B026",
+      "cohort": "A_change",
+      "periods": [
+        5,
+        6
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 56100,
+      "late_seconds": 82.0
+    },
+    {
+      "agent": "agent033",
+      "day": 4,
+      "block": 4,
+      "start": 414000,
+      "end": 420000,
+      "venue": "B027",
+      "cohort": "A_stay",
+      "periods": [
+        9,
+        10
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 420000,
+      "late_seconds": 45.0
+    },
+    {
+      "agent": "agent034",
+      "day": 0,
+      "block": 0,
+      "start": 31800,
+      "end": 37500,
+      "venue": "B028",
+      "cohort": "A_change",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 37500,
+      "late_seconds": 43.0
+    },
+    {
+      "agent": "agent034",
+      "day": 1,
+      "block": 2,
+      "start": 136800,
+      "end": 142500,
+      "venue": "B045",
+      "cohort": "B_stay",
+      "periods": [
+        5,
+        6
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 142500,
+      "late_seconds": 47.0
+    },
+    {
+      "agent": "agent034",
+      "day": 4,
+      "block": 3,
+      "start": 402300,
+      "end": 408000,
+      "venue": "B029",
+      "cohort": "A_change",
+      "periods": [
+        7,
+        8
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 408000,
+      "late_seconds": 31.0
+    },
+    {
+      "agent": "agent035",
+      "day": 1,
+      "block": 1,
+      "start": 124800,
+      "end": 130500,
+      "venue": "B027",
+      "cohort": "A_stay",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 130500,
+      "late_seconds": 25.0
+    },
+    {
+      "agent": "agent035",
+      "day": 2,
+      "block": 0,
+      "start": 204600,
+      "end": 210300,
+      "venue": "B026",
+      "cohort": "A_change",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 210300,
+      "late_seconds": 22.0
+    },
+    {
+      "agent": "agent035",
+      "day": 6,
+      "block": 4,
+      "start": 586800,
+      "end": 592800,
+      "venue": "B027",
+      "cohort": "A_change",
+      "periods": [
+        9,
+        10
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 592800,
+      "late_seconds": 24.0
+    },
+    {
+      "agent": "agent036",
+      "day": 0,
+      "block": 2,
+      "start": 50400,
+      "end": 56100,
+      "venue": "B046",
+      "cohort": "B_stay",
+      "periods": [
+        5,
+        6
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 56100,
+      "late_seconds": 29.0
+    },
+    {
+      "agent": "agent036",
+      "day": 0,
+      "block": 4,
+      "start": 68400,
+      "end": 74400,
+      "venue": "B037",
+      "cohort": "B_stay",
+      "periods": [
+        9,
+        10
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 74400,
+      "late_seconds": 37.0
+    },
+    {
+      "agent": "agent036",
+      "day": 2,
+      "block": 3,
+      "start": 229500,
+      "end": 235200,
+      "venue": "B028",
+      "cohort": "A_stay",
+      "periods": [
+        7,
+        8
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 235200,
+      "late_seconds": 33.0
+    },
+    {
+      "agent": "agent036",
+      "day": 3,
+      "block": 0,
+      "start": 291000,
+      "end": 296700,
+      "venue": "B027",
+      "cohort": "A_change",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 296700,
+      "late_seconds": 25.0
+    },
+    {
+      "agent": "agent036",
+      "day": 3,
+      "block": 1,
+      "start": 297600,
+      "end": 303300,
+      "venue": "B028",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 303300,
+      "late_seconds": 35.0
+    },
+    {
+      "agent": "agent037",
+      "day": 0,
+      "block": 0,
+      "start": 31800,
+      "end": 37500,
+      "venue": "B037",
+      "cohort": "B_stay",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 37500,
+      "late_seconds": 60.0
+    },
+    {
+      "agent": "agent037",
+      "day": 2,
+      "block": 0,
+      "start": 204600,
+      "end": 210300,
+      "venue": "B048",
+      "cohort": "B_stay",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 210300,
+      "late_seconds": 18.0
+    },
+    {
+      "agent": "agent037",
+      "day": 2,
+      "block": 2,
+      "start": 223200,
+      "end": 228900,
+      "venue": "B048",
+      "cohort": "B_stay",
+      "periods": [
+        5,
+        6
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 228900,
+      "late_seconds": 22.0
+    },
+    {
+      "agent": "agent037",
+      "day": 4,
+      "block": 0,
+      "start": 377400,
+      "end": 383100,
+      "venue": "B027",
+      "cohort": "A_change",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 383100,
+      "late_seconds": 59.0
+    },
+    {
+      "agent": "agent038",
+      "day": 1,
+      "block": 1,
+      "start": 124800,
+      "end": 130500,
+      "venue": "B026",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 130500,
+      "late_seconds": 56.0
+    },
+    {
+      "agent": "agent038",
+      "day": 1,
+      "block": 4,
+      "start": 154800,
+      "end": 160800,
+      "venue": "B029",
+      "cohort": "A_change",
+      "periods": [
+        9,
+        10
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 160800,
+      "late_seconds": 22.0
+    },
+    {
+      "agent": "agent038",
+      "day": 2,
+      "block": 2,
+      "start": 223200,
+      "end": 228900,
+      "venue": "B037",
+      "cohort": "B_stay",
+      "periods": [
+        5,
+        6
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 228900,
+      "late_seconds": 52.0
+    },
+    {
+      "agent": "agent039",
+      "day": 0,
+      "block": 0,
+      "start": 31800,
+      "end": 37500,
+      "venue": "B028",
+      "cohort": "A_change",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 37500,
+      "late_seconds": 38.0
+    },
+    {
+      "agent": "agent039",
+      "day": 2,
+      "block": 2,
+      "start": 223200,
+      "end": 228900,
+      "venue": "B045",
+      "cohort": "B_stay",
+      "periods": [
+        5,
+        6
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 228900,
+      "late_seconds": 52.0
+    },
+    {
+      "agent": "agent040",
+      "day": 4,
+      "block": 2,
+      "start": 396000,
+      "end": 401700,
+      "venue": "B029",
+      "cohort": "A_change",
+      "periods": [
+        5,
+        6
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 401700,
+      "late_seconds": 31.0
+    },
+    {
+      "agent": "agent041",
+      "day": 0,
+      "block": 2,
+      "start": 50400,
+      "end": 56100,
+      "venue": "B029",
+      "cohort": "A_change",
+      "periods": [
+        5,
+        6
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 56100,
+      "late_seconds": 22.0
+    },
+    {
+      "agent": "agent041",
+      "day": 1,
+      "block": 0,
+      "start": 118200,
+      "end": 123900,
+      "venue": "B047",
+      "cohort": "B_stay",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 123900,
+      "late_seconds": 50.0
+    },
+    {
+      "agent": "agent041",
+      "day": 1,
+      "block": 3,
+      "start": 143100,
+      "end": 148800,
+      "venue": "B047",
+      "cohort": "B_stay",
+      "periods": [
+        7,
+        8
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 148800,
+      "late_seconds": 16.0
+    },
+    {
+      "agent": "agent041",
+      "day": 3,
+      "block": 0,
+      "start": 291000,
+      "end": 296700,
+      "venue": "B026",
+      "cohort": "A_change",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 296700,
+      "late_seconds": 66.0
+    },
+    {
+      "agent": "agent041",
+      "day": 4,
+      "block": 0,
+      "start": 377400,
+      "end": 383100,
+      "venue": "B028",
+      "cohort": "A_stay",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 383100,
+      "late_seconds": 68.0
+    },
+    {
+      "agent": "agent042",
+      "day": 2,
+      "block": 1,
+      "start": 211200,
+      "end": 216900,
+      "venue": "B027",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": true,
+      "required_end": 216780,
+      "late_seconds": 71.0
+    },
+    {
+      "agent": "agent043",
+      "day": 1,
+      "block": 1,
+      "start": 124800,
+      "end": 130500,
+      "venue": "B027",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 130500,
+      "late_seconds": 20.0
+    },
+    {
+      "agent": "agent044",
+      "day": 1,
+      "block": 2,
+      "start": 136800,
+      "end": 142500,
+      "venue": "B028",
+      "cohort": "A_change",
+      "periods": [
+        5,
+        6
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 142500,
+      "late_seconds": 55.0
+    },
+    {
+      "agent": "agent044",
+      "day": 3,
+      "block": 0,
+      "start": 291000,
+      "end": 296700,
+      "venue": "B027",
+      "cohort": "A_change",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 296700,
+      "late_seconds": 37.0
+    },
+    {
+      "agent": "agent045",
+      "day": 0,
+      "block": 2,
+      "start": 50400,
+      "end": 56100,
+      "venue": "B041",
+      "cohort": "B_stay",
+      "periods": [
+        5,
+        6
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 56100,
+      "late_seconds": 47.0
+    },
+    {
+      "agent": "agent045",
+      "day": 1,
+      "block": 0,
+      "start": 118200,
+      "end": 123900,
+      "venue": "B026",
+      "cohort": "A_change",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 123900,
+      "late_seconds": 68.0
+    },
+    {
+      "agent": "agent045",
+      "day": 1,
+      "block": 1,
+      "start": 124800,
+      "end": 130500,
+      "venue": "B029",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 130500,
+      "late_seconds": 26.0
+    },
+    {
+      "agent": "agent045",
+      "day": 2,
+      "block": 2,
+      "start": 223200,
+      "end": 228900,
+      "venue": "B028",
+      "cohort": "A_change",
+      "periods": [
+        5,
+        6
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 228900,
+      "late_seconds": 55.0
+    },
+    {
+      "agent": "agent046",
+      "day": 0,
+      "block": 4,
+      "start": 68400,
+      "end": 74400,
+      "venue": "B026",
+      "cohort": "A_change",
+      "periods": [
+        9,
+        10
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 74400,
+      "late_seconds": 72.0
+    },
+    {
+      "agent": "agent046",
+      "day": 1,
+      "block": 0,
+      "start": 118200,
+      "end": 123900,
+      "venue": "B043",
+      "cohort": "B_stay",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 123900,
+      "late_seconds": 6.0
+    },
+    {
+      "agent": "agent046",
+      "day": 3,
+      "block": 1,
+      "start": 297600,
+      "end": 303300,
+      "venue": "B026",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 303300,
+      "late_seconds": 31.0
+    },
+    {
+      "agent": "agent046",
+      "day": 3,
+      "block": 4,
+      "start": 327600,
+      "end": 333600,
+      "venue": "B026",
+      "cohort": "A_change",
+      "periods": [
+        9,
+        10
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 333600,
+      "late_seconds": 53.0
+    },
+    {
+      "agent": "agent046",
+      "day": 4,
+      "block": 0,
+      "start": 377400,
+      "end": 383100,
+      "venue": "B037",
+      "cohort": "B_stay",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 383100,
+      "late_seconds": 53.0
+    },
+    {
+      "agent": "agent047",
+      "day": 1,
+      "block": 2,
+      "start": 136800,
+      "end": 142500,
+      "venue": "B026",
+      "cohort": "A_stay",
+      "periods": [
+        5,
+        6
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 142500,
+      "late_seconds": 53.0
+    },
+    {
+      "agent": "agent047",
+      "day": 2,
+      "block": 2,
+      "start": 223200,
+      "end": 228900,
+      "venue": "B041",
+      "cohort": "B_stay",
+      "periods": [
+        5,
+        6
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 228900,
+      "late_seconds": 62.0
+    },
+    {
+      "agent": "agent048",
+      "day": 0,
+      "block": 1,
+      "start": 38400,
+      "end": 44100,
+      "venue": "B029",
+      "cohort": "A_stay",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 44100,
+      "late_seconds": 9.0
+    },
+    {
+      "agent": "agent048",
+      "day": 1,
+      "block": 0,
+      "start": 118200,
+      "end": 123900,
+      "venue": "B027",
+      "cohort": "A_stay",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 123900,
+      "late_seconds": 34.0
+    },
+    {
+      "agent": "agent048",
+      "day": 4,
+      "block": 4,
+      "start": 414000,
+      "end": 420000,
+      "venue": "B026",
+      "cohort": "A_stay",
+      "periods": [
+        9,
+        10
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 420000,
+      "late_seconds": 51.0
+    },
+    {
+      "agent": "agent049",
+      "day": 0,
+      "block": 3,
+      "start": 56700,
+      "end": 62400,
+      "venue": "B027",
+      "cohort": "A_change",
+      "periods": [
+        7,
+        8
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 62400,
+      "late_seconds": 15.0
+    },
+    {
+      "agent": "agent049",
+      "day": 4,
+      "block": 2,
+      "start": 396000,
+      "end": 401700,
+      "venue": "B036",
+      "cohort": "B_stay",
+      "periods": [
+        5,
+        6
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 401700,
+      "late_seconds": 8.0
+    },
+    {
+      "agent": "agent051",
+      "day": 0,
+      "block": 0,
+      "start": 31800,
+      "end": 37500,
+      "venue": "B036",
+      "cohort": "B_stay",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 37500,
+      "late_seconds": 26.0
+    },
+    {
+      "agent": "agent051",
+      "day": 2,
+      "block": 3,
+      "start": 229500,
+      "end": 235200,
+      "venue": "B026",
+      "cohort": "A_change",
+      "periods": [
+        7,
+        8
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 235200,
+      "late_seconds": 71.0
+    },
+    {
+      "agent": "agent052",
+      "day": 1,
+      "block": 4,
+      "start": 154800,
+      "end": 160800,
+      "venue": "B029",
+      "cohort": "A_stay",
+      "periods": [
+        9,
+        10
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 160800,
+      "late_seconds": 42.0
+    },
+    {
+      "agent": "agent052",
+      "day": 2,
+      "block": 3,
+      "start": 229500,
+      "end": 235200,
+      "venue": "B028",
+      "cohort": "A_stay",
+      "periods": [
+        7,
+        8
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 235200,
+      "late_seconds": 19.0
+    },
+    {
+      "agent": "agent052",
+      "day": 3,
+      "block": 0,
+      "start": 291000,
+      "end": 296700,
+      "venue": "B037",
+      "cohort": "B_stay",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 296700,
+      "late_seconds": 46.0
+    },
+    {
+      "agent": "agent053",
+      "day": 1,
+      "block": 1,
+      "start": 124800,
+      "end": 130500,
+      "venue": "B027",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 130500,
+      "late_seconds": 46.0
+    },
+    {
+      "agent": "agent054",
+      "day": 1,
+      "block": 1,
+      "start": 124800,
+      "end": 130500,
+      "venue": "B028",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 130500,
+      "late_seconds": 40.0
+    },
+    {
+      "agent": "agent054",
+      "day": 3,
+      "block": 0,
+      "start": 291000,
+      "end": 296700,
+      "venue": "B046",
+      "cohort": "B_stay",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 296700,
+      "late_seconds": 56.0
+    },
+    {
+      "agent": "agent055",
+      "day": 1,
+      "block": 3,
+      "start": 143100,
+      "end": 148800,
+      "venue": "B028",
+      "cohort": "A_change",
+      "periods": [
+        7,
+        8
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 148800,
+      "late_seconds": 30.0
+    },
+    {
+      "agent": "agent055",
+      "day": 1,
+      "block": 4,
+      "start": 154800,
+      "end": 160800,
+      "venue": "B027",
+      "cohort": "A_change",
+      "periods": [
+        9,
+        10
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 160800,
+      "late_seconds": 62.0
+    },
+    {
+      "agent": "agent055",
+      "day": 5,
+      "block": 4,
+      "start": 500400,
+      "end": 506400,
+      "venue": "B027",
+      "cohort": "A_change",
+      "periods": [
+        9,
+        10
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 506400,
+      "late_seconds": 64.0
+    },
+    {
+      "agent": "agent056",
+      "day": 1,
+      "block": 2,
+      "start": 136800,
+      "end": 142500,
+      "venue": "B026",
+      "cohort": "A_change",
+      "periods": [
+        5,
+        6
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 142500,
+      "late_seconds": 65.0
+    },
+    {
+      "agent": "agent056",
+      "day": 3,
+      "block": 4,
+      "start": 327600,
+      "end": 333600,
+      "venue": "B026",
+      "cohort": "A_stay",
+      "periods": [
+        9,
+        10
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 333600,
+      "late_seconds": 51.0
+    },
+    {
+      "agent": "agent057",
+      "day": 4,
+      "block": 4,
+      "start": 414000,
+      "end": 420000,
+      "venue": "B026",
+      "cohort": "A_change",
+      "periods": [
+        9,
+        10
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 420000,
+      "late_seconds": 69.0
+    },
+    {
+      "agent": "agent058",
+      "day": 0,
+      "block": 0,
+      "start": 31800,
+      "end": 37500,
+      "venue": "B028",
+      "cohort": "A_change",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 37500,
+      "late_seconds": 73.0
+    },
+    {
+      "agent": "agent059",
+      "day": 0,
+      "block": 2,
+      "start": 50400,
+      "end": 56100,
+      "venue": "B048",
+      "cohort": "B_stay",
+      "periods": [
+        5,
+        6
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 56100,
+      "late_seconds": 40.0
+    },
+    {
+      "agent": "agent059",
+      "day": 3,
+      "block": 1,
+      "start": 297600,
+      "end": 303300,
+      "venue": "B028",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": true,
+      "required_end": 303180,
+      "late_seconds": 55.0
+    },
+    {
+      "agent": "agent060",
+      "day": 2,
+      "block": 4,
+      "start": 241200,
+      "end": 247200,
+      "venue": "B037",
+      "cohort": "B_stay",
+      "periods": [
+        9,
+        10
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 247200,
+      "late_seconds": 24.0
+    },
+    {
+      "agent": "agent061",
+      "day": 2,
+      "block": 1,
+      "start": 211200,
+      "end": 216900,
+      "venue": "B028",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": true,
+      "required_end": 216780,
+      "late_seconds": 32.0
+    },
+    {
+      "agent": "agent062",
+      "day": 0,
+      "block": 3,
+      "start": 56700,
+      "end": 62400,
+      "venue": "B029",
+      "cohort": "A_change",
+      "periods": [
+        7,
+        8
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 62400,
+      "late_seconds": 23.0
+    },
+    {
+      "agent": "agent062",
+      "day": 2,
+      "block": 3,
+      "start": 229500,
+      "end": 235200,
+      "venue": "B029",
+      "cohort": "A_change",
+      "periods": [
+        7,
+        8
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 235200,
+      "late_seconds": 33.0
+    },
+    {
+      "agent": "agent063",
+      "day": 0,
+      "block": 0,
+      "start": 31800,
+      "end": 37500,
+      "venue": "B029",
+      "cohort": "A_change",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 37500,
+      "late_seconds": 7.0
+    },
+    {
+      "agent": "agent063",
+      "day": 1,
+      "block": 4,
+      "start": 154800,
+      "end": 160800,
+      "venue": "B029",
+      "cohort": "A_change",
+      "periods": [
+        9,
+        10
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 160800,
+      "late_seconds": 6.0
+    },
+    {
+      "agent": "agent065",
+      "day": 3,
+      "block": 0,
+      "start": 291000,
+      "end": 296700,
+      "venue": "B026",
+      "cohort": "A_change",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 296700,
+      "late_seconds": 3.0
+    },
+    {
+      "agent": "agent065",
+      "day": 4,
+      "block": 3,
+      "start": 402300,
+      "end": 408000,
+      "venue": "B027",
+      "cohort": "A_change",
+      "periods": [
+        7,
+        8
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 408000,
+      "late_seconds": 20.0
+    },
+    {
+      "agent": "agent066",
+      "day": 0,
+      "block": 1,
+      "start": 38400,
+      "end": 44100,
+      "venue": "B028",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 44100,
+      "late_seconds": 45.0
+    },
+    {
+      "agent": "agent066",
+      "day": 0,
+      "block": 3,
+      "start": 56700,
+      "end": 62400,
+      "venue": "B027",
+      "cohort": "A_change",
+      "periods": [
+        7,
+        8
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 62400,
+      "late_seconds": 35.0
+    },
+    {
+      "agent": "agent066",
+      "day": 2,
+      "block": 1,
+      "start": 211200,
+      "end": 216900,
+      "venue": "B029",
+      "cohort": "A_stay",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 216900,
+      "late_seconds": 10.0
+    },
+    {
+      "agent": "agent067",
+      "day": 1,
+      "block": 1,
+      "start": 124800,
+      "end": 130500,
+      "venue": "B029",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": true,
+      "required_end": 130380,
+      "late_seconds": 59.0
+    },
+    {
+      "agent": "agent067",
+      "day": 1,
+      "block": 2,
+      "start": 136800,
+      "end": 142500,
+      "venue": "B028",
+      "cohort": "A_change",
+      "periods": [
+        5,
+        6
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 142500,
+      "late_seconds": 33.0
+    },
+    {
+      "agent": "agent067",
+      "day": 2,
+      "block": 0,
+      "start": 204600,
+      "end": 210300,
+      "venue": "B028",
+      "cohort": "A_change",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 210300,
+      "late_seconds": 43.0
+    },
+    {
+      "agent": "agent068",
+      "day": 1,
+      "block": 2,
+      "start": 136800,
+      "end": 142500,
+      "venue": "B029",
+      "cohort": "A_change",
+      "periods": [
+        5,
+        6
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 142500,
+      "late_seconds": 25.0
+    },
+    {
+      "agent": "agent070",
+      "day": 0,
+      "block": 3,
+      "start": 56700,
+      "end": 62400,
+      "venue": "B026",
+      "cohort": "A_change",
+      "periods": [
+        7,
+        8
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 62400,
+      "late_seconds": 108.0
+    },
+    {
+      "agent": "agent070",
+      "day": 2,
+      "block": 3,
+      "start": 229500,
+      "end": 235200,
+      "venue": "B028",
+      "cohort": "A_change",
+      "periods": [
+        7,
+        8
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 235200,
+      "late_seconds": 44.0
+    },
+    {
+      "agent": "agent070",
+      "day": 4,
+      "block": 0,
+      "start": 377400,
+      "end": 383100,
+      "venue": "B029",
+      "cohort": "A_stay",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 383100,
+      "late_seconds": 18.0
+    },
+    {
+      "agent": "agent072",
+      "day": 0,
+      "block": 1,
+      "start": 38400,
+      "end": 44100,
+      "venue": "B028",
+      "cohort": "A_stay",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 44100,
+      "late_seconds": 54.0
+    },
+    {
+      "agent": "agent072",
+      "day": 1,
+      "block": 3,
+      "start": 143100,
+      "end": 148800,
+      "venue": "B028",
+      "cohort": "A_change",
+      "periods": [
+        7,
+        8
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 148800,
+      "late_seconds": 17.0
+    },
+    {
+      "agent": "agent073",
+      "day": 0,
+      "block": 3,
+      "start": 56700,
+      "end": 62400,
+      "venue": "B026",
+      "cohort": "A_change",
+      "periods": [
+        7,
+        8
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 62400,
+      "late_seconds": 66.0
+    },
+    {
+      "agent": "agent073",
+      "day": 2,
+      "block": 2,
+      "start": 223200,
+      "end": 228900,
+      "venue": "B029",
+      "cohort": "A_change",
+      "periods": [
+        5,
+        6
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 228900,
+      "late_seconds": 37.0
+    },
+    {
+      "agent": "agent073",
+      "day": 3,
+      "block": 0,
+      "start": 291000,
+      "end": 296700,
+      "venue": "B041",
+      "cohort": "B_stay",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 296700,
+      "late_seconds": 131.0
+    },
+    {
+      "agent": "agent073",
+      "day": 3,
+      "block": 4,
+      "start": 327600,
+      "end": 333600,
+      "venue": "B036",
+      "cohort": "B_stay",
+      "periods": [
+        9,
+        10
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 333600,
+      "late_seconds": 40.0
+    },
+    {
+      "agent": "agent073",
+      "day": 4,
+      "block": 3,
+      "start": 402300,
+      "end": 408000,
+      "venue": "B028",
+      "cohort": "A_change",
+      "periods": [
+        7,
+        8
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 408000,
+      "late_seconds": 60.0
+    },
+    {
+      "agent": "agent074",
+      "day": 0,
+      "block": 3,
+      "start": 56700,
+      "end": 62400,
+      "venue": "B027",
+      "cohort": "A_stay",
+      "periods": [
+        7,
+        8
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 62400,
+      "late_seconds": 40.0
+    },
+    {
+      "agent": "agent074",
+      "day": 1,
+      "block": 0,
+      "start": 118200,
+      "end": 123900,
+      "venue": "B037",
+      "cohort": "B_stay",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 123900,
+      "late_seconds": 74.0
+    },
+    {
+      "agent": "agent074",
+      "day": 1,
+      "block": 2,
+      "start": 136800,
+      "end": 142500,
+      "venue": "B037",
+      "cohort": "B_stay",
+      "periods": [
+        5,
+        6
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 142500,
+      "late_seconds": 50.0
+    },
+    {
+      "agent": "agent074",
+      "day": 3,
+      "block": 0,
+      "start": 291000,
+      "end": 296700,
+      "venue": "B027",
+      "cohort": "A_change",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 296700,
+      "late_seconds": 57.0
+    },
+    {
+      "agent": "agent075",
+      "day": 0,
+      "block": 1,
+      "start": 38400,
+      "end": 44100,
+      "venue": "B027",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 44100,
+      "late_seconds": 34.0
+    },
+    {
+      "agent": "agent075",
+      "day": 0,
+      "block": 2,
+      "start": 50400,
+      "end": 56100,
+      "venue": "B029",
+      "cohort": "A_change",
+      "periods": [
+        5,
+        6
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 56100,
+      "late_seconds": 19.0
+    },
+    {
+      "agent": "agent075",
+      "day": 1,
+      "block": 2,
+      "start": 136800,
+      "end": 142500,
+      "venue": "B036",
+      "cohort": "B_stay",
+      "periods": [
+        5,
+        6
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 142500,
+      "late_seconds": 10.0
+    },
+    {
+      "agent": "agent075",
+      "day": 2,
+      "block": 0,
+      "start": 204600,
+      "end": 210300,
+      "venue": "B043",
+      "cohort": "B_stay",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 210300,
+      "late_seconds": 35.0
+    },
+    {
+      "agent": "agent075",
+      "day": 4,
+      "block": 0,
+      "start": 377400,
+      "end": 383100,
+      "venue": "B029",
+      "cohort": "A_stay",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 383100,
+      "late_seconds": 16.0
+    },
+    {
+      "agent": "agent075",
+      "day": 4,
+      "block": 2,
+      "start": 396000,
+      "end": 401700,
+      "venue": "B029",
+      "cohort": "A_stay",
+      "periods": [
+        5,
+        6
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 401700,
+      "late_seconds": 4.0
+    },
+    {
+      "agent": "agent076",
+      "day": 1,
+      "block": 0,
+      "start": 118200,
+      "end": 123900,
+      "venue": "B027",
+      "cohort": "A_change",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 123900,
+      "late_seconds": 34.0
+    },
+    {
+      "agent": "agent076",
+      "day": 2,
+      "block": 0,
+      "start": 204600,
+      "end": 210300,
+      "venue": "B045",
+      "cohort": "B_stay",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 210300,
+      "late_seconds": 49.0
+    },
+    {
+      "agent": "agent076",
+      "day": 5,
+      "block": 4,
+      "start": 500400,
+      "end": 506400,
+      "venue": "B026",
+      "cohort": "A_change",
+      "periods": [
+        9,
+        10
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 506400,
+      "late_seconds": 35.0
+    },
+    {
+      "agent": "agent077",
+      "day": 0,
+      "block": 0,
+      "start": 31800,
+      "end": 37500,
+      "venue": "B027",
+      "cohort": "A_change",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 37500,
+      "late_seconds": 73.0
+    },
+    {
+      "agent": "agent077",
+      "day": 2,
+      "block": 0,
+      "start": 204600,
+      "end": 210300,
+      "venue": "B037",
+      "cohort": "B_stay",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 210300,
+      "late_seconds": 75.0
+    },
+    {
+      "agent": "agent077",
+      "day": 3,
+      "block": 4,
+      "start": 327600,
+      "end": 333600,
+      "venue": "B026",
+      "cohort": "A_change",
+      "periods": [
+        9,
+        10
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 333600,
+      "late_seconds": 38.0
+    },
+    {
+      "agent": "agent077",
+      "day": 4,
+      "block": 0,
+      "start": 377400,
+      "end": 383100,
+      "venue": "B028",
+      "cohort": "A_change",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 383100,
+      "late_seconds": 33.0
+    },
+    {
+      "agent": "agent077",
+      "day": 4,
+      "block": 2,
+      "start": 396000,
+      "end": 401700,
+      "venue": "B029",
+      "cohort": "A_change",
+      "periods": [
+        5,
+        6
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 401700,
+      "late_seconds": 25.0
+    },
+    {
+      "agent": "agent078",
+      "day": 1,
+      "block": 0,
+      "start": 118200,
+      "end": 123900,
+      "venue": "B029",
+      "cohort": "A_change",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 123900,
+      "late_seconds": 42.0
+    },
+    {
+      "agent": "agent078",
+      "day": 2,
+      "block": 2,
+      "start": 223200,
+      "end": 228900,
+      "venue": "B026",
+      "cohort": "A_stay",
+      "periods": [
+        5,
+        6
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 228900,
+      "late_seconds": 43.0
+    },
+    {
+      "agent": "agent078",
+      "day": 3,
+      "block": 0,
+      "start": 291000,
+      "end": 296700,
+      "venue": "B045",
+      "cohort": "B_stay",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 296700,
+      "late_seconds": 53.0
+    },
+    {
+      "agent": "agent078",
+      "day": 4,
+      "block": 3,
+      "start": 402300,
+      "end": 408000,
+      "venue": "B028",
+      "cohort": "A_change",
+      "periods": [
+        7,
+        8
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 408000,
+      "late_seconds": 29.0
+    },
+    {
+      "agent": "agent079",
+      "day": 0,
+      "block": 1,
+      "start": 38400,
+      "end": 44100,
+      "venue": "B026",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 44100,
+      "late_seconds": 56.0
+    },
+    {
+      "agent": "agent079",
+      "day": 0,
+      "block": 2,
+      "start": 50400,
+      "end": 56100,
+      "venue": "B028",
+      "cohort": "A_change",
+      "periods": [
+        5,
+        6
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 56100,
+      "late_seconds": 55.0
+    },
+    {
+      "agent": "agent079",
+      "day": 1,
+      "block": 3,
+      "start": 143100,
+      "end": 148800,
+      "venue": "B026",
+      "cohort": "A_change",
+      "periods": [
+        7,
+        8
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 148800,
+      "late_seconds": 43.0
+    },
+    {
+      "agent": "agent079",
+      "day": 2,
+      "block": 0,
+      "start": 204600,
+      "end": 210300,
+      "venue": "B026",
+      "cohort": "A_change",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 210300,
+      "late_seconds": 66.0
+    },
+    {
+      "agent": "agent079",
+      "day": 4,
+      "block": 2,
+      "start": 396000,
+      "end": 401700,
+      "venue": "B026",
+      "cohort": "A_stay",
+      "periods": [
+        5,
+        6
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 401700,
+      "late_seconds": 72.0
+    },
+    {
+      "agent": "agent079",
+      "day": 6,
+      "block": 4,
+      "start": 586800,
+      "end": 592800,
+      "venue": "B026",
+      "cohort": "A_change",
+      "periods": [
+        9,
+        10
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 592800,
+      "late_seconds": 76.0
+    },
+    {
+      "agent": "agent081",
+      "day": 0,
+      "block": 2,
+      "start": 50400,
+      "end": 56100,
+      "venue": "B029",
+      "cohort": "A_stay",
+      "periods": [
+        5,
+        6
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 56100,
+      "late_seconds": 29.0
+    },
+    {
+      "agent": "agent081",
+      "day": 4,
+      "block": 2,
+      "start": 396000,
+      "end": 401700,
+      "venue": "B027",
+      "cohort": "A_change",
+      "periods": [
+        5,
+        6
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 401700,
+      "late_seconds": 47.0
+    },
+    {
+      "agent": "agent082",
+      "day": 3,
+      "block": 0,
+      "start": 291000,
+      "end": 296700,
+      "venue": "B037",
+      "cohort": "B_stay",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 296700,
+      "late_seconds": 54.0
+    },
+    {
+      "agent": "agent082",
+      "day": 5,
+      "block": 4,
+      "start": 500400,
+      "end": 506400,
+      "venue": "B026",
+      "cohort": "A_change",
+      "periods": [
+        9,
+        10
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 506400,
+      "late_seconds": 58.0
+    },
+    {
+      "agent": "agent083",
+      "day": 0,
+      "block": 2,
+      "start": 50400,
+      "end": 56100,
+      "venue": "B026",
+      "cohort": "A_stay",
+      "periods": [
+        5,
+        6
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 56100,
+      "late_seconds": 73.0
+    },
+    {
+      "agent": "agent083",
+      "day": 1,
+      "block": 3,
+      "start": 143100,
+      "end": 148800,
+      "venue": "B028",
+      "cohort": "A_change",
+      "periods": [
+        7,
+        8
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 148800,
+      "late_seconds": 59.0
+    },
+    {
+      "agent": "agent083",
+      "day": 2,
+      "block": 0,
+      "start": 204600,
+      "end": 210300,
+      "venue": "B029",
+      "cohort": "A_stay",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 210300,
+      "late_seconds": 9.0
+    },
+    {
+      "agent": "agent084",
+      "day": 0,
+      "block": 4,
+      "start": 68400,
+      "end": 74400,
+      "venue": "B029",
+      "cohort": "A_change",
+      "periods": [
+        9,
+        10
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 74400,
+      "late_seconds": 35.0
+    },
+    {
+      "agent": "agent084",
+      "day": 2,
+      "block": 3,
+      "start": 229500,
+      "end": 235200,
+      "venue": "B045",
+      "cohort": "B_stay",
+      "periods": [
+        7,
+        8
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 235200,
+      "late_seconds": 27.0
+    },
+    {
+      "agent": "agent086",
+      "day": 1,
+      "block": 0,
+      "start": 118200,
+      "end": 123900,
+      "venue": "B026",
+      "cohort": "A_change",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 123900,
+      "late_seconds": 67.0
+    },
+    {
+      "agent": "agent086",
+      "day": 1,
+      "block": 2,
+      "start": 136800,
+      "end": 142500,
+      "venue": "B029",
+      "cohort": "A_change",
+      "periods": [
+        5,
+        6
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 142500,
+      "late_seconds": 26.0
+    },
+    {
+      "agent": "agent086",
+      "day": 2,
+      "block": 1,
+      "start": 211200,
+      "end": 216900,
+      "venue": "B026",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 216900,
+      "late_seconds": 81.0
+    },
+    {
+      "agent": "agent087",
+      "day": 2,
+      "block": 4,
+      "start": 241200,
+      "end": 247200,
+      "venue": "B044",
+      "cohort": "B_stay",
+      "periods": [
+        9,
+        10
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 247200,
+      "late_seconds": 11.0
+    },
+    {
+      "agent": "agent087",
+      "day": 5,
+      "block": 4,
+      "start": 500400,
+      "end": 506400,
+      "venue": "B036",
+      "cohort": "B_stay",
+      "periods": [
+        9,
+        10
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 506400,
+      "late_seconds": 19.0
+    },
+    {
+      "agent": "agent088",
+      "day": 2,
+      "block": 3,
+      "start": 229500,
+      "end": 235200,
+      "venue": "B036",
+      "cohort": "B_stay",
+      "periods": [
+        7,
+        8
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 235200,
+      "late_seconds": 7.0
+    },
+    {
+      "agent": "agent088",
+      "day": 4,
+      "block": 1,
+      "start": 384000,
+      "end": 389700,
+      "venue": "B026",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 389700,
+      "late_seconds": 47.0
+    },
+    {
+      "agent": "agent088",
+      "day": 4,
+      "block": 2,
+      "start": 396000,
+      "end": 401700,
+      "venue": "B027",
+      "cohort": "A_change",
+      "periods": [
+        5,
+        6
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 401700,
+      "late_seconds": 81.0
+    },
+    {
+      "agent": "agent089",
+      "day": 1,
+      "block": 3,
+      "start": 143100,
+      "end": 148800,
+      "venue": "B045",
+      "cohort": "B_stay",
+      "periods": [
+        7,
+        8
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 148800,
+      "late_seconds": 37.0
+    },
+    {
+      "agent": "agent089",
+      "day": 3,
+      "block": 0,
+      "start": 291000,
+      "end": 296700,
+      "venue": "B027",
+      "cohort": "A_stay",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 296700,
+      "late_seconds": 84.0
+    },
+    {
+      "agent": "agent089",
+      "day": 4,
+      "block": 0,
+      "start": 377400,
+      "end": 383100,
+      "venue": "B026",
+      "cohort": "A_change",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 383100,
+      "late_seconds": 101.0
+    },
+    {
+      "agent": "agent090",
+      "day": 0,
+      "block": 0,
+      "start": 31800,
+      "end": 37500,
+      "venue": "B027",
+      "cohort": "A_change",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 37500,
+      "late_seconds": 33.0
+    },
+    {
+      "agent": "agent091",
+      "day": 1,
+      "block": 1,
+      "start": 124800,
+      "end": 130500,
+      "venue": "B029",
+      "cohort": "A_stay",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": true,
+      "required_end": 130380,
+      "late_seconds": 4.0
+    },
+    {
+      "agent": "agent091",
+      "day": 2,
+      "block": 2,
+      "start": 223200,
+      "end": 228900,
+      "venue": "B027",
+      "cohort": "A_stay",
+      "periods": [
+        5,
+        6
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 228900,
+      "late_seconds": 46.0
+    },
+    {
+      "agent": "agent092",
+      "day": 0,
+      "block": 3,
+      "start": 56700,
+      "end": 62400,
+      "venue": "B028",
+      "cohort": "A_change",
+      "periods": [
+        7,
+        8
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 62400,
+      "late_seconds": 56.0
+    },
+    {
+      "agent": "agent093",
+      "day": 0,
+      "block": 0,
+      "start": 31800,
+      "end": 37500,
+      "venue": "B029",
+      "cohort": "A_change",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 37500,
+      "late_seconds": 10.0
+    },
+    {
+      "agent": "agent093",
+      "day": 2,
+      "block": 1,
+      "start": 211200,
+      "end": 216900,
+      "venue": "B028",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 216900,
+      "late_seconds": 70.0
+    },
+    {
+      "agent": "agent093",
+      "day": 4,
+      "block": 0,
+      "start": 377400,
+      "end": 383100,
+      "venue": "B029",
+      "cohort": "A_change",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 383100,
+      "late_seconds": 3.0
+    },
+    {
+      "agent": "agent094",
+      "day": 0,
+      "block": 0,
+      "start": 31800,
+      "end": 37500,
+      "venue": "B029",
+      "cohort": "A_change",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 37500,
+      "late_seconds": 30.0
+    },
+    {
+      "agent": "agent094",
+      "day": 1,
+      "block": 2,
+      "start": 136800,
+      "end": 142500,
+      "venue": "B026",
+      "cohort": "A_change",
+      "periods": [
+        5,
+        6
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 142500,
+      "late_seconds": 73.0
+    },
+    {
+      "agent": "agent094",
+      "day": 4,
+      "block": 0,
+      "start": 377400,
+      "end": 383100,
+      "venue": "B041",
+      "cohort": "B_stay",
+      "periods": [
+        1,
+        2
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 383100,
+      "late_seconds": 73.0
+    },
+    {
+      "agent": "agent095",
+      "day": 0,
+      "block": 2,
+      "start": 50400,
+      "end": 56100,
+      "venue": "B028",
+      "cohort": "A_stay",
+      "periods": [
+        5,
+        6
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 56100,
+      "late_seconds": 22.0
+    },
+    {
+      "agent": "agent095",
+      "day": 1,
+      "block": 1,
+      "start": 124800,
+      "end": 130500,
+      "venue": "B028",
+      "cohort": "A_stay",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 130500,
+      "late_seconds": 33.0
+    },
+    {
+      "agent": "agent095",
+      "day": 3,
+      "block": 1,
+      "start": 297600,
+      "end": 303300,
+      "venue": "B026",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 303300,
+      "late_seconds": 38.0
+    },
+    {
+      "agent": "agent095",
+      "day": 4,
+      "block": 2,
+      "start": 396000,
+      "end": 401700,
+      "venue": "B026",
+      "cohort": "A_change",
+      "periods": [
+        5,
+        6
+      ],
+      "approved_late": true,
+      "approved_early": false,
+      "required_end": 401700,
+      "late_seconds": 57.0
+    }
+  ],
+  "approved_early": [
+    {
+      "agent": "agent000",
+      "day": 0,
+      "block": 1,
+      "start": 38400,
+      "end": 44100,
+      "venue": "B028",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": true,
+      "required_end": 43980,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent000",
+      "day": 3,
+      "block": 1,
+      "start": 297600,
+      "end": 303300,
+      "venue": "B027",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": true,
+      "required_end": 303180,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent001",
+      "day": 1,
+      "block": 1,
+      "start": 124800,
+      "end": 130500,
+      "venue": "B026",
+      "cohort": "A_stay",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": true,
+      "required_end": 130380,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent002",
+      "day": 2,
+      "block": 1,
+      "start": 211200,
+      "end": 216900,
+      "venue": "B028",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 216780,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent003",
+      "day": 3,
+      "block": 1,
+      "start": 297600,
+      "end": 303300,
+      "venue": "B045",
+      "cohort": "B_stay",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 303180,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent004",
+      "day": 0,
+      "block": 1,
+      "start": 38400,
+      "end": 44100,
+      "venue": "B026",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 43980,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent006",
+      "day": 0,
+      "block": 1,
+      "start": 38400,
+      "end": 44100,
+      "venue": "B027",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": true,
+      "required_end": 43980,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent006",
+      "day": 3,
+      "block": 1,
+      "start": 297600,
+      "end": 303300,
+      "venue": "B026",
+      "cohort": "A_stay",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 303180,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent007",
+      "day": 3,
+      "block": 1,
+      "start": 297600,
+      "end": 303300,
+      "venue": "B028",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 303180,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent008",
+      "day": 4,
+      "block": 1,
+      "start": 384000,
+      "end": 389700,
+      "venue": "B026",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 389580,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent010",
+      "day": 0,
+      "block": 1,
+      "start": 38400,
+      "end": 44100,
+      "venue": "B029",
+      "cohort": "A_stay",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 43980,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent012",
+      "day": 0,
+      "block": 1,
+      "start": 38400,
+      "end": 44100,
+      "venue": "B026",
+      "cohort": "A_stay",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 43980,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent013",
+      "day": 2,
+      "block": 1,
+      "start": 211200,
+      "end": 216900,
+      "venue": "B026",
+      "cohort": "A_stay",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 216780,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent013",
+      "day": 3,
+      "block": 1,
+      "start": 297600,
+      "end": 303300,
+      "venue": "B026",
+      "cohort": "A_stay",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": true,
+      "required_end": 303180,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent015",
+      "day": 1,
+      "block": 1,
+      "start": 124800,
+      "end": 130500,
+      "venue": "B027",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": true,
+      "required_end": 130380,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent015",
+      "day": 4,
+      "block": 1,
+      "start": 384000,
+      "end": 389700,
+      "venue": "B046",
+      "cohort": "B_stay",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 389580,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent017",
+      "day": 1,
+      "block": 1,
+      "start": 124800,
+      "end": 130500,
+      "venue": "B041",
+      "cohort": "B_stay",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 130380,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent020",
+      "day": 3,
+      "block": 1,
+      "start": 297600,
+      "end": 303300,
+      "venue": "B026",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 303180,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent022",
+      "day": 0,
+      "block": 1,
+      "start": 38400,
+      "end": 44100,
+      "venue": "B041",
+      "cohort": "B_stay",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 43980,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent022",
+      "day": 3,
+      "block": 1,
+      "start": 297600,
+      "end": 303300,
+      "venue": "B026",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 303180,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent022",
+      "day": 4,
+      "block": 1,
+      "start": 384000,
+      "end": 389700,
+      "venue": "B037",
+      "cohort": "B_stay",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 389580,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent024",
+      "day": 0,
+      "block": 1,
+      "start": 38400,
+      "end": 44100,
+      "venue": "B046",
+      "cohort": "B_stay",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 43980,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent025",
+      "day": 2,
+      "block": 1,
+      "start": 211200,
+      "end": 216900,
+      "venue": "B027",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": true,
+      "required_end": 216780,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent026",
+      "day": 4,
+      "block": 1,
+      "start": 384000,
+      "end": 389700,
+      "venue": "B028",
+      "cohort": "A_stay",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": true,
+      "required_end": 389580,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent028",
+      "day": 3,
+      "block": 1,
+      "start": 297600,
+      "end": 303300,
+      "venue": "B043",
+      "cohort": "B_stay",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 303180,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent029",
+      "day": 3,
+      "block": 1,
+      "start": 297600,
+      "end": 303300,
+      "venue": "B027",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 303180,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent033",
+      "day": 3,
+      "block": 1,
+      "start": 297600,
+      "end": 303300,
+      "venue": "B029",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 303180,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent034",
+      "day": 1,
+      "block": 1,
+      "start": 124800,
+      "end": 130500,
+      "venue": "B045",
+      "cohort": "B_stay",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 130380,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent034",
+      "day": 4,
+      "block": 1,
+      "start": 384000,
+      "end": 389700,
+      "venue": "B028",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 389580,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent035",
+      "day": 4,
+      "block": 1,
+      "start": 384000,
+      "end": 389700,
+      "venue": "B048",
+      "cohort": "B_stay",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": true,
+      "required_end": 389580,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent039",
+      "day": 1,
+      "block": 1,
+      "start": 124800,
+      "end": 130500,
+      "venue": "B027",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 130380,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent040",
+      "day": 4,
+      "block": 1,
+      "start": 384000,
+      "end": 389700,
+      "venue": "B028",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 389580,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent042",
+      "day": 1,
+      "block": 1,
+      "start": 124800,
+      "end": 130500,
+      "venue": "B026",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 130380,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent042",
+      "day": 2,
+      "block": 1,
+      "start": 211200,
+      "end": 216900,
+      "venue": "B027",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": true,
+      "required_end": 216780,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent043",
+      "day": 0,
+      "block": 1,
+      "start": 38400,
+      "end": 44100,
+      "venue": "B043",
+      "cohort": "B_stay",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 43980,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent044",
+      "day": 0,
+      "block": 1,
+      "start": 38400,
+      "end": 44100,
+      "venue": "B037",
+      "cohort": "B_stay",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 43980,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent044",
+      "day": 2,
+      "block": 1,
+      "start": 211200,
+      "end": 216900,
+      "venue": "B044",
+      "cohort": "B_stay",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 216780,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent045",
+      "day": 2,
+      "block": 1,
+      "start": 211200,
+      "end": 216900,
+      "venue": "B029",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 216780,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent046",
+      "day": 2,
+      "block": 1,
+      "start": 211200,
+      "end": 216900,
+      "venue": "B029",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 216780,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent047",
+      "day": 1,
+      "block": 1,
+      "start": 124800,
+      "end": 130500,
+      "venue": "B026",
+      "cohort": "A_stay",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 130380,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent050",
+      "day": 0,
+      "block": 1,
+      "start": 38400,
+      "end": 44100,
+      "venue": "B027",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 43980,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent050",
+      "day": 3,
+      "block": 1,
+      "start": 297600,
+      "end": 303300,
+      "venue": "B026",
+      "cohort": "A_stay",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": true,
+      "required_end": 303180,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent052",
+      "day": 2,
+      "block": 1,
+      "start": 211200,
+      "end": 216900,
+      "venue": "B028",
+      "cohort": "A_stay",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 216780,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent055",
+      "day": 0,
+      "block": 1,
+      "start": 38400,
+      "end": 44100,
+      "venue": "B027",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 43980,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent055",
+      "day": 3,
+      "block": 1,
+      "start": 297600,
+      "end": 303300,
+      "venue": "B029",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 303180,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent056",
+      "day": 3,
+      "block": 1,
+      "start": 297600,
+      "end": 303300,
+      "venue": "B027",
+      "cohort": "A_stay",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 303180,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent059",
+      "day": 1,
+      "block": 1,
+      "start": 124800,
+      "end": 130500,
+      "venue": "B046",
+      "cohort": "B_stay",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": true,
+      "required_end": 130380,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent059",
+      "day": 3,
+      "block": 1,
+      "start": 297600,
+      "end": 303300,
+      "venue": "B028",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": true,
+      "required_end": 303180,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent059",
+      "day": 4,
+      "block": 1,
+      "start": 384000,
+      "end": 389700,
+      "venue": "B028",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 389580,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent060",
+      "day": 0,
+      "block": 1,
+      "start": 38400,
+      "end": 44100,
+      "venue": "B043",
+      "cohort": "B_stay",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 43980,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent061",
+      "day": 2,
+      "block": 1,
+      "start": 211200,
+      "end": 216900,
+      "venue": "B028",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": true,
+      "required_end": 216780,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent062",
+      "day": 2,
+      "block": 1,
+      "start": 211200,
+      "end": 216900,
+      "venue": "B029",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 216780,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent064",
+      "day": 2,
+      "block": 1,
+      "start": 211200,
+      "end": 216900,
+      "venue": "B040",
+      "cohort": "B_stay",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 216780,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent064",
+      "day": 4,
+      "block": 1,
+      "start": 384000,
+      "end": 389700,
+      "venue": "B029",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 389580,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent065",
+      "day": 3,
+      "block": 1,
+      "start": 297600,
+      "end": 303300,
+      "venue": "B029",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 303180,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent066",
+      "day": 1,
+      "block": 1,
+      "start": 124800,
+      "end": 130500,
+      "venue": "B027",
+      "cohort": "A_stay",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 130380,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent067",
+      "day": 1,
+      "block": 1,
+      "start": 124800,
+      "end": 130500,
+      "venue": "B029",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": true,
+      "required_end": 130380,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent068",
+      "day": 3,
+      "block": 1,
+      "start": 297600,
+      "end": 303300,
+      "venue": "B026",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 303180,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent070",
+      "day": 1,
+      "block": 1,
+      "start": 124800,
+      "end": 130500,
+      "venue": "B027",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 130380,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent070",
+      "day": 2,
+      "block": 1,
+      "start": 211200,
+      "end": 216900,
+      "venue": "B027",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 216780,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent071",
+      "day": 0,
+      "block": 1,
+      "start": 38400,
+      "end": 44100,
+      "venue": "B029",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": true,
+      "required_end": 43980,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent072",
+      "day": 4,
+      "block": 1,
+      "start": 384000,
+      "end": 389700,
+      "venue": "B027",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 389580,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent073",
+      "day": 3,
+      "block": 1,
+      "start": 297600,
+      "end": 303300,
+      "venue": "B041",
+      "cohort": "B_stay",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 303180,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent074",
+      "day": 4,
+      "block": 1,
+      "start": 384000,
+      "end": 389700,
+      "venue": "B036",
+      "cohort": "B_stay",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 389580,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent075",
+      "day": 1,
+      "block": 1,
+      "start": 124800,
+      "end": 130500,
+      "venue": "B036",
+      "cohort": "B_stay",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 130380,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent075",
+      "day": 4,
+      "block": 1,
+      "start": 384000,
+      "end": 389700,
+      "venue": "B029",
+      "cohort": "A_stay",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 389580,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent076",
+      "day": 0,
+      "block": 1,
+      "start": 38400,
+      "end": 44100,
+      "venue": "B028",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 43980,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent076",
+      "day": 4,
+      "block": 1,
+      "start": 384000,
+      "end": 389700,
+      "venue": "B029",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 389580,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent080",
+      "day": 2,
+      "block": 1,
+      "start": 211200,
+      "end": 216900,
+      "venue": "B040",
+      "cohort": "B_stay",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": true,
+      "required_end": 216780,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent081",
+      "day": 3,
+      "block": 1,
+      "start": 297600,
+      "end": 303300,
+      "venue": "B028",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 303180,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent085",
+      "day": 1,
+      "block": 1,
+      "start": 124800,
+      "end": 130500,
+      "venue": "B029",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 130380,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent089",
+      "day": 2,
+      "block": 1,
+      "start": 211200,
+      "end": 216900,
+      "venue": "B041",
+      "cohort": "B_stay",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 216780,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent091",
+      "day": 1,
+      "block": 1,
+      "start": 124800,
+      "end": 130500,
+      "venue": "B029",
+      "cohort": "A_stay",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": true,
+      "approved_early": true,
+      "required_end": 130380,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent094",
+      "day": 3,
+      "block": 1,
+      "start": 297600,
+      "end": 303300,
+      "venue": "B029",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 303180,
+      "early_seconds": 120.0
+    },
+    {
+      "agent": "agent095",
+      "day": 4,
+      "block": 1,
+      "start": 384000,
+      "end": 389700,
+      "venue": "B029",
+      "cohort": "A_change",
+      "periods": [
+        3,
+        4
+      ],
+      "approved_late": false,
+      "approved_early": true,
+      "required_end": 389580,
+      "early_seconds": 120.0
+    }
+  ]
+}

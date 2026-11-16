@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "features": {
+    "relation/20370429": {
+      "label": "B13",
+      "feature_type": "building",
+      "confirmation_status": "user_confirmed",
+      "confirmed_date": "2026-11-16",
+      "confirmation_source": "用户确认 B12 北侧此前未命名的建筑就是 B13",
+      "upstream_osm_name": null,
+      "entrance_status": "not_surveyed",
+      "note": "本地名称对应；保留原始 OSM 文件，不据此生成精确入口或向公共 OSM 提交修改。"
+    },
+    "way/307102526": {
+      "label": "B1",
+      "display_name": "B1（行政楼）",
+      "feature_type": "building",
+      "function": "administration",
+      "classroom_use": false,
+      "attraction_profile": "low_administrative_visits",
+      "confirmation_status": "user_confirmed",
+      "confirmed_date": "2026-11-16",
+      "confirmation_source": "用户确认B1是行政楼，平常人很少",
+      "upstream_osm_name": "B1国际教育学院",
+      "entrance_status": "not_surveyed"
+    }
+  }
+}

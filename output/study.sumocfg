@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<configuration>
+    <input>
+        <net-file value="../scut_campus_ped.net.xml" />
+        <route-files value="demand.rou.xml" />
+    </input>
+    <time>
+        <begin value="0" />
+        <end value="604800" />
+    </time>
+    <processing>
+        <pedestrian.model value="striping" />
+        <pedestrian.striping.jamtime value="-1" />
+    </processing>
+    <output>
+        <tripinfo-output value="tripinfo.xml.gz" />
+        <tripinfo-output.write-unfinished value="true" />
+        <personroute-output value="person_routes.xml.gz" />
+        <person-summary-output value="person_summary.xml.gz" />
+        <fcd-output value="trajectories.xml.gz" />
+        <statistic-output value="statistics.xml" />
+    </output>
+    <report>
+        <no-step-log value="true" />
+        <duration-log.statistics value="true" />
+    </report>
+    <random_number>
+        <seed value="20261116" />
+    </random_number>
+</configuration>

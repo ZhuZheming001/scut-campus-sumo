@@ -1,0 +1,50 @@
+{
+  "E1": {
+    "osm_way": "1580084574",
+    "node_id": "e_main_stairs_upper",
+    "edge_id": "e_main_steps",
+    "arrive_pos": "max",
+    "alternative_access_edges": [
+      "e_E1_n_access"
+    ],
+    "building_reference_lon": 113.40296146,
+    "building_reference_lat": 23.05602656,
+    "building_reference_method": "unique_OSM_footprint_vertex_mean",
+    "access_lon": 113.4029,
+    "access_lat": 23.05588,
+    "geometry_status": "approximate",
+    "topology_source": "user_field_description_2026_11_16"
+  },
+  "E2": {
+    "osm_way": "1580084575",
+    "node_id": "e_entry_E2_s",
+    "edge_id": "e_E2_s_access",
+    "arrive_pos": "max",
+    "alternative_access_edges": [
+      "e_E2_n_access"
+    ],
+    "building_reference_lon": 113.403615325,
+    "building_reference_lat": 23.0561284,
+    "building_reference_method": "unique_OSM_footprint_vertex_mean",
+    "access_lon": 113.40363,
+    "access_lat": 23.05598,
+    "geometry_status": "approximate",
+    "topology_source": "user_field_description_2026_11_16"
+  },
+  "E3": {
+    "osm_way": "1580084576",
+    "node_id": "e_entry_E3_s",
+    "edge_id": "e_E3_s_access",
+    "arrive_pos": "max",
+    "alternative_access_edges": [
+      "e_E3_n_access"
+    ],
+    "building_reference_lon": 113.40432787499999,
+    "building_reference_lat": 23.056101675,
+    "building_reference_method": "unique_OSM_footprint_vertex_mean",
+    "access_lon": 113.40433,
+    "access_lat": 23.05593,
+    "geometry_status": "approximate",
+    "topology_source": "user_field_description_2026_11_16"
+  }
+}

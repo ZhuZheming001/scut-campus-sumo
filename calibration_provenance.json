@@ -1,0 +1,30 @@
+{
+  "source": "User-saved App calibration, read-only from account zheming",
+  "source_crs": "GCJ-02 inferred from two canteen anchors; not independently surveyed",
+  "destination_crs": "WGS84",
+  "algorithm": "coordtransform + iterative forward residual correction",
+  "coordinate_records": [
+    {
+      "id": "ut-canteen-1",
+      "lon": 113.40271864280575,
+      "lat": 23.04860405255437,
+      "wgs_lon": 113.39719913845198,
+      "wgs_lat": 23.0511312982646
+    },
+    {
+      "id": "ut-canteen-2",
+      "lon": 113.40353371794704,
+      "lat": 23.05164070496959,
+      "wgs_lon": 113.39801391424997,
+      "wgs_lat": 23.054166488641638
+    },
+    {
+      "id": "ut-mcdonalds",
+      "lon": 113.40230706091292,
+      "lat": 23.050994181857707,
+      "wgs_lon": 113.39678745125725,
+      "wgs_lat": 23.053520498240125
+    }
+  ],
+  "physical_accuracy_m": null
+}

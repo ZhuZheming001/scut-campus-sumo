@@ -1,0 +1,79 @@
+{
+  "sites": [
+    {
+      "id": "G001",
+      "label": "教学区北门",
+      "network_node": "2540493307",
+      "pickup_allowed": true
+    },
+    {
+      "id": "G002",
+      "label": "生活区北一门",
+      "network_node": "2540493453",
+      "pickup_allowed": true
+    },
+    {
+      "id": "G003",
+      "label": "生活区东一门",
+      "network_node": "3121668829",
+      "pickup_allowed": true
+    },
+    {
+      "id": "G004",
+      "label": "生活区东二门",
+      "network_node": "9610342950",
+      "pickup_allowed": true
+    },
+    {
+      "id": "G005",
+      "label": "生活区西一门",
+      "network_node": "13484043199",
+      "pickup_allowed": true
+    },
+    {
+      "id": "G006",
+      "label": "生活区西二门",
+      "network_node": "2618115701",
+      "pickup_allowed": true
+    },
+    {
+      "id": "G007",
+      "label": "生活区西三门",
+      "network_node": "3135285469",
+      "pickup_allowed": true
+    },
+    {
+      "id": "G008",
+      "label": "生活区西四门",
+      "network_node": "2540493356",
+      "pickup_allowed": true
+    },
+    {
+      "id": "G009",
+      "label": "教学区东门",
+      "osm_node": "13676756579",
+      "pickup_allowed": false
+    },
+    {
+      "id": "G010",
+      "label": "教学区南门",
+      "osm_node": "3121668840",
+      "pickup_allowed": false
+    },
+    {
+      "id": "G011",
+      "label": "教学区西门",
+      "osm_node": "13675081769",
+      "pickup_allowed": false
+    },
+    {
+      "id": "S001",
+      "label": "麦当劳",
+      "lon": 113.39678745125725,
+      "lat": 23.053520498240125,
+      "source_id": "user-calibration/ut-mcdonalds",
+      "geometry_status": "user_calibrated_crs_inferred_not_surveyed"
+    }
+  ],
+  "note": "校门名称和取餐范围按用户及官网图确认；network_node 仅为近门路网接入代理，不是精确实测门柱坐标。OSM 门禁点也未实测。"
+}

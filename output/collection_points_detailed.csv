@@ -1,0 +1,222 @@
+﻿id,label,category,source_id,lat,lon,x_m,y_m,node_id,access_lat,access_lon,access_edge,access_pos_m,access_offset_m,sampling_method,geometry_status,horizontal_accuracy_m,coordinate_system
+B026,A1,building,relation/4116316,23.05023526,113.40011017,569.5863,675.6884,,23.05022682,113.39976949,1580084581,7.59,34.939,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B027,A2,building,relation/4116317,23.05102413,113.40012203,569.3677,763.0902,,23.05102033,113.40046782,1580084583,0.2,35.453,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B028,A3,building,relation/4116318,23.05183154,113.40013084,568.8034,852.5404,,23.05178750,113.39979092,1580084579,9.620000000000001,35.188,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B029,A4,building,way/308238852,23.05259426,113.40062434,618.0026,937.8553,,23.05259435,113.40066850,1580084577,23.40489395050856,4.527,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B034,A4（独立楼体 308238913）,building,way/308238913,23.05275756,113.40015821,569.9247,955.1594,,23.05301865,113.40001617,-255393065#5,15.050707704472114,32.383,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B030,A5,building,way/308238854,23.05277911,113.40123312,680.0695,959.3559,,23.05262620,113.40129354,398815413#3,2.55,18.037,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B035,B1,building,way/307102526,23.04787605,113.40434515,1007.9949,421.4925,,23.04808658,113.40397452,1492275856#12,143.2435041804892,44.585,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B036,B10,building,relation/4116320,23.05142599,113.40199754,760.8873,810.7597,,23.05141169,113.40173274,398813241,48.339999999999996,27.193,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B037,B11,building,relation/4116322,23.05259466,113.40243153,803.2467,940.9417,,23.05246590,113.40205153,398815412,18.66,41.485,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B038,B12,building,relation/4116321,23.04455562,113.40169789,742.6681,49.2361,,23.04415507,113.40169835,-1492468464#0,69.49100026964621,44.375,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B039,B13,building,relation/20370429,23.04531381,113.40098258,667.9624,132.0152,,23.04531345,113.40053584,-1492468464#0,274.7795966228614,45.802,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B040,B2,building,way/266786064,23.04601359,113.40315873,889.7669,213.1925,,23.04624425,113.40275265,1492275856#11,71.61302156377911,48.849,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B041,B3,building,way/308238908,23.04782827,113.40324074,894.8703,414.3398,,23.04787365,113.40329031,255393080#0,0.2,7.149,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B042,B3计算机学院后座,building,way/307100068,23.04850338,113.40351674,921.9342,489.5851,,23.04847507,113.40377677,-255393080#1,87.88690892546852,26.843,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B043,B4,building,way/308238909,23.04701457,113.40272720,843.7098,323.3421,,23.04717774,113.40282948,307102521#5,28.640241502475742,20.897,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B044,B5,building,way/307102531,23.04822500,113.40252685,820.9693,457.0823,,23.04803845,113.40239868,307102520#3,24.775921039651156,24.49,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B045,B6,building,way/307102530,23.04739390,113.40198915,767.3626,364.1174,,23.04756975,113.40209937,307102521#3,23.03734804930655,22.521,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B046,B7,building,way/307102533,23.04860030,113.40187575,753.5436,497.5574,,23.04841930,113.40175144,307102520#1,20.077422335493033,23.759,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B047,B8,building,way/307102528,23.04775420,113.40132325,698.4469,402.9064,,23.04792792,113.40143217,307102521#1,20.07418389207939,22.25,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B048,B9,building,relation/4116319,23.05032085,113.40190842,753.7628,688.1943,,23.05044760,113.40190528,398813240,72.36999999999999,14.047,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B001,C1,building,way/308238891,23.04936148,113.39639131,189.9660,572.6500,,23.04928131,113.39631384,398813217,2.5391858704453916,11.915,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B010,C10,building,way/308238899,23.05339212,113.39616628,159.5838,1018.7378,,23.05372785,113.39616015,256116015#2,49.150701790130945,37.199,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B011,C11,building,way/308238903,23.05336285,113.39511776,52.1594,1013.7347,,23.05301437,113.39511581,398813226#0,39.4413329826034,38.606,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B012,C12,building,way/308238876,23.05424013,113.39473250,11.0771,1110.2632,,23.05414579,113.39490344,398813225,0.2,20.404,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B013,C13,building,way/308238881,23.05473011,113.39551701,90.6031,1165.8546,,23.05442456,113.39564269,256116016#3,26.37,36.219,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B014,C14,building,way/308238884,23.05508169,113.39647223,187.8774,1206.4030,,23.05477578,113.39660259,308238866#1,38.62413272360502,36.43,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B015,C15,building,way/308238877,23.05538846,113.39746005,288.5743,1242.0431,,23.05505309,113.39746743,308238866#2,66.34563038063322,37.161,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B016,C16,building,way/308238901,23.05468832,113.39728636,272.0422,1164.1980,,23.05502421,113.39715059,308238866#2,33.372667839511614,39.728,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B017,C17,building,way/308238895,23.05408515,113.39640253,182.5414,1095.9009,,23.05432701,113.39640200,398813221#2,4.88844634769276,26.794,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B002,C2,building,way/308238886,23.04980475,113.39556511,104.4706,620.3626,,23.04961558,113.39582223,398813218#1,12.24,33.675,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B003,C3,building,way/308238896,23.05008040,113.39632225,181.5819,652.1673,,23.05035752,113.39634170,398813215#1,38.27674590025826,30.764,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B004,C4,building,way/308238904,23.05059784,113.39501850,47.0006,707.2934,,23.05085145,113.39501377,256116012#0,9.471151575154364,28.101,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B005,C5,building,way/308238893,23.05063973,113.39602754,150.3568,713.6277,,23.05086245,113.39602593,256116012#1,51.0108077797326,24.674,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B006,C6,building,way/308238906,23.05145960,113.39605782,151.9733,804.4940,,23.05151307,113.39654183,1470277558#8,73.59505873306207,49.973,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B007,C7,building,way/308238919,23.05141772,113.39480427,23.5543,797.7506,,23.05092584,113.39492001,-256116012#0,56.629999999999995,55.769,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B008,C8,building,way/308238879,23.05209196,113.39553941,97.6865,873.6696,,23.05209143,113.39555162,970349452,5.945936458385634,1.253,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B009,C9,building,way/308238878,23.05269445,113.39567200,110.1837,940.6287,,23.05269530,113.39557274,970349454,6.714323786805727,10.176,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B018,D1,building,way/308238917,23.04905253,113.39681523,233.9812,539.1405,,23.04913307,113.39667481,-1470277557,12.128668107625302,16.937,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B019,D2,building,way/308238914,23.04958133,113.39700868,252.8512,598.0396,,23.04957166,113.39683950,-256116013#3,16.454803500978073,17.378,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B020,D3,building,way/308238910,23.05009443,113.39719643,271.1653,655.1902,,23.05004339,113.39700846,-256116013#2,41.888859737875805,20.083,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B021,D4,building,way/308238915,23.05040383,113.39693298,243.5984,689.0190,,23.05053273,113.39689278,1470277555,27.06135189521083,14.862,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B022,D5,building,way/308238911,23.05071343,113.39665244,214.2797,722.8413,,23.05085170,113.39665803,256116012#2,20.516395053067477,15.328,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B023,E1,building,way/1580084574,23.05602718,113.40287766,842.7294,1321.9083,,23.05587997,113.40290003,e_main_steps,6.76,16.469,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B024,E2,building,way/1580084575,23.05613032,113.40363196,919.8592,1334.6041,,23.05598000,113.40362998,e_E2_s_access,8.2,16.654,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B025,E3,building,way/1580084576,23.05609972,113.40434184,992.6794,1332.4103,,23.05592999,113.40432996,e_E3_s_access,13.86,18.842,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B049,仁厚里,building,way/398813211,23.05374181,113.40351532,912.2526,1069.8356,,23.05355074,113.40331398,1470277540,75.70059236464614,29.566,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B050,体育馆,sports,way/308238838,23.05095306,113.39877648,431.5700,752.9545,,23.05095237,113.39958762,1492275856#4,1.1482923372221616,83.158,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B033,图书馆,building,way/266786066,23.04907816,113.39987215,547.2907,547.1179,,23.04927548,113.39946550,-1492275856#6,87.13448383174061,47.074,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B051,大学城第二冷站,building,way/308238902,23.05585215,113.39866480,411.2211,1295.4301,,23.05565044,113.39787238,-1470277558#0,65.49855464807162,84.253,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B052,大学物理实验中心,building,way/307100067,23.04888618,113.40289004,856.9959,530.9316,,23.04915166,113.40290022,1470277542,151.44120893168045,29.429,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B053,学术大讲堂,building,way/307102534,23.04940095,113.40142570,705.9539,585.4866,,23.04939055,113.40184424,308238862#0,100.06809038973503,42.925,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B054,室外游泳池,sports,way/266786065,23.05195318,113.39886646,438.9769,863.8867,,23.05195239,113.39958853,1492275856#2,20.646146616389093,74.026,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B055,教学区田径场,sports,relation/4097366,23.04789724,113.39852345,411.1847,414.0415,,23.04807857,113.39902463,1492275856#7,49.07355812304729,55.169,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B056,教学区篮球场,sports,way/307102525,23.04912255,113.39825808,381.7562,549.3203,,23.04921093,113.39872347,307102514,63.67778365765083,48.706,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B057,未命名建筑 307100063,building,way/307100063,23.04715558,113.40086624,652.6880,335.8292,,23.04704147,113.40115777,308238867,110.82052251766673,32.452,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B058,未命名建筑 307100064,building,way/307100064,23.04677458,113.40150634,718.9968,294.7036,,23.04676459,113.40115406,255393075#1,36.7116644118262,36.134,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B059,未命名建筑 307100065,building,way/307100065,23.04639698,113.40218784,789.5436,254.0247,,23.04636941,113.40183445,255393076#1,2.275366803770042,36.359,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B060,未命名建筑 307102535,building,way/307102535,23.04840731,113.40218757,785.8588,476.7055,,23.04823308,113.40206792,307102520#2,15.096483327952797,22.87,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B061,未命名建筑 307102536,building,way/307102536,23.04759511,113.40164157,731.3668,385.8203,,23.04751977,113.40177487,308238867,18.971457897396316,16.014,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B062,未命名建筑 307102537,building,way/307102537,23.04723221,113.40235247,804.9003,346.8193,,23.04716802,113.40246774,308238865,17.022951816486383,13.793,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B063,未命名建筑 307102538,building,way/307102538,23.04804431,113.40287527,857.0140,437.6546,,23.04796138,113.40302500,1470277541#0,24.734852358034306,17.89,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B064,未命名建筑 308238888,building,way/308238888,23.05172813,113.40230831,792.1937,844.7498,,23.05187722,113.40236827,398813244#1,29.622263621971527,17.624,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B065,未命名建筑 308238892,building,way/308238892,23.05113462,113.40149973,710.3895,777.6465,,23.05110075,113.40131876,398813239#2,34.39963524573949,18.929,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B066,未命名建筑 398815419,building,way/398815419,23.05404293,113.40410700,972.3534,1104.1869,,23.05392580,113.40395913,255393065#1,148.66486042754946,19.954,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B067,校医院,building,way/308238882,23.05501419,113.39837620,383.1620,1202.1254,,23.05511388,113.39791890,-1470277558#0,5.802355880837721,48.164,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B068,游泳馆,building,way/398813212,23.05207164,113.39933065,486.3433,877.7890,,23.05207135,113.39958869,1492275856#2,7.468249979765727,26.453,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B069,生活区北侧篮球场,sports,way/459139012,23.05483489,113.39601718,141.6816,1178.3002,,23.05459887,113.39611774,308238866#0,47.165876383755354,28.105,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B070,生活区田径场,sports,relation/4097377,23.05235466,113.39720858,268.3073,905.5713,,23.05235910,113.39655047,-1470277558#7,15.503796372926422,67.471,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B071,生活区篮球场,sports,way/308238846,23.05339810,113.39756430,302.8748,1021.7494,,23.05354702,113.39774006,1044419957,31.68389142585558,24.43,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B031,第一饭堂,building,way/308238885,23.05118064,113.39730139,279.9522,775.6833,,23.05100742,113.39681691,-1470277558#8,3.6695035945960357,53.246,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B032,第二饭堂,building,way/308238905,23.05418307,113.39800070,346.1812,1109.4330,,23.05432815,113.39763617,-1470277558#2,3.903173472472024,40.679,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B072,网球场,sports,way/308238851,23.05266561,113.39904964,456.4588,943.1098,,23.05313813,113.39906860,1044419956,76.53117756358078,52.384,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B073,西亚兴安,building,way/334895531,23.05115921,113.39651089,198.9603,771.9815,,23.05120422,113.39665471,1470277558#8,109.62458997577012,15.565,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B074,计算中心,building,way/307100066,23.04927728,113.40227414,793.1500,573.2160,,23.04955230,113.40228261,1470277542,42.47034634043707,30.48,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+B075,音乐厅,facility,node/4015482164,23.04870720,113.39951870,511.7338,505.4326,,23.04844838,113.39957612,1470277549,55.474779445976246,29.27,actual_trip_arrival_departure_events,osm_not_surveyed,,EPSG:4326
+I001,路口 13484043156,intersection,sumo-junction/13484043156,23.05257820,113.40129220,686.4900,937.2000,13484043156,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I121,路口 13484043157,intersection,sumo-junction/13484043157,23.05411069,113.40284109,842.4700,1109.5600,13484043157,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I002,路口 13484043162,intersection,sumo-junction/13484043162,23.05289953,113.40314913,876.2500,975.9200,13484043162,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I003,路口 13484043163,intersection,sumo-junction/13484043163,23.04775021,113.40288845,858.9000,405.1000,13484043163,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I004,路口 13484043164,intersection,sumo-junction/13484043164,23.04819444,113.40317573,887.5400,454.7900,13484043164,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I005,路口 13484043165,intersection,sumo-junction/13484043165,23.04808897,113.40337316,907.9700,443.4400,13484043165,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I006,路口 13484043166,intersection,sumo-junction/13484043166,23.04960163,113.40185037,749.1200,608.4300,13484043166,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I007,路口 13484043174,intersection,sumo-junction/13484043174,23.04831848,113.40192281,758.8800,466.4200,13484043174,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I008,路口 13484043175,intersection,sumo-junction/13484043175,23.04783090,113.40161281,727.9900,411.8900,13484043175,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I009,路口 13484043176,intersection,sumo-junction/13484043176,23.04817085,113.40217363,784.8600,450.4900,13484043176,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I010,路口 13484043177,intersection,sumo-junction/13484043177,23.04793612,113.40257255,826.1800,425.1600,13484043177,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I011,路口 13484043178,intersection,sumo-junction/13484043178,23.04747376,113.40227813,796.8400,373.4500,13484043178,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I012,路口 13484043180,intersection,sumo-junction/13484043180,23.04859651,113.40035576,597.7400,494.5800,13484043180,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I122,路口 13484043192,intersection,sumo-junction/13484043192,23.05432687,113.39631577,173.2100,1122.5300,13484043192,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I013,路口 13484043193,intersection,sumo-junction/13484043193,23.05480024,113.39683731,225.8100,1175.8400,13484043193,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I014,路口 13484043195,intersection,sumo-junction/13484043195,23.05432828,113.39705616,249.1000,1123.9300,13484043195,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I015,路口 13484043196,intersection,sumo-junction/13484043196,23.05377956,113.39704469,248.9200,1063.1300,13484043196,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I016,路口 13484043197,intersection,sumo-junction/13484043197,23.05044568,113.39656693,206.0000,693.0400,13484043197,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I123,路口 13484043198,intersection,sumo-junction/13484043198,23.05056435,113.39701105,251.3100,706.9300,13484043198,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I124,路口 13484045401,intersection,sumo-junction/13484045401,23.05088695,113.39673493,222.4200,742.2000,13484045401,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I125,路口 13484045404,intersection,sumo-junction/13484045404,23.05505458,113.39754385,297.7700,1205.2000,13484045404,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I017,路口 13676756600,intersection,sumo-junction/13676756600,23.04983142,113.40279263,845.2900,635.4700,13676756600,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I018,路口 13676773119,intersection,sumo-junction/13676773119,23.05238082,113.39962994,516.4600,912.5400,13676773119,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I019,路口 13676773122,intersection,sumo-junction/13676773122,23.04982881,113.39961288,519.3500,629.8300,13676773122,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I020,路口 13676773139,intersection,sumo-junction/13676773139,23.04571472,113.40230573,802.8700,178.6500,13676773139,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I021,路口 13676773140,intersection,sumo-junction/13676773140,23.04435991,113.40230520,805.2800,28.5800,13676773140,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I022,路口 14382964337,intersection,sumo-junction/14382964337,23.05299656,113.40256210,815.9000,985.6800,14382964337,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I023,路口 14382964338,intersection,sumo-junction/14382964338,23.05177398,113.39962933,517.5000,845.3200,14382964338,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I024,路口 14382964341,intersection,sumo-junction/14382964341,23.05098459,113.39962860,518.8600,757.8800,14382964341,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I025,路口 14382964347,intersection,sumo-junction/14382964347,23.05180778,113.40060763,617.7200,850.7100,14382964347,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I026,路口 14382964350,intersection,sumo-junction/14382964350,23.04983011,113.40114412,676.3100,632.5500,14382964350,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I027,路口 14382964351,intersection,sumo-junction/14382964351,23.04982962,113.40061157,621.7200,631.6000,14382964351,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I110,路口 2540493307,intersection,sumo-junction/2540493307,23.05666318,113.40166839,717.6200,1390.3200,2540493307,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I028,路口 2610862565,intersection,sumo-junction/2610862565,23.05317694,113.40060158,614.6100,1002.3600,2610862565,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I029,路口 2610862567,intersection,sumo-junction/2610862567,23.05389670,113.40159607,715.2400,1083.7600,2610862567,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I030,路口 2610862573,intersection,sumo-junction/2610862573,23.04741896,113.39965142,527.6800,362.9600,2610862573,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I031,路口 2610862598,intersection,sumo-junction/2610862598,23.04615076,113.40093311,661.3700,224.6400,2610862598,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I032,路口 2610862599,intersection,sumo-junction/2610862599,23.04641102,113.40116581,684.7500,253.8600,2610862599,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I033,路口 2610862600,intersection,sumo-junction/2610862600,23.04680628,113.40115272,682.6900,297.6200,2610862600,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I034,路口 2610862601,intersection,sumo-junction/2610862601,23.04682702,113.40050076,615.8200,298.8200,2610862601,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I035,路口 2610862604,intersection,sumo-junction/2610862604,23.04641166,113.40183063,752.9000,255.0500,2610862604,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I036,路口 2610862613,intersection,sumo-junction/2610862613,23.04886222,113.40323002,891.8900,528.8500,2610862613,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I037,路口 2618115703,intersection,sumo-junction/2618115703,23.05089716,113.39550142,95.9600,741.2600,2618115703,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I038,路口 2618115707,intersection,sumo-junction/2618115707,23.05090252,113.39638069,186.0800,743.3300,2618115707,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I039,路口 2618115719,intersection,sumo-junction/2618115719,23.05473340,113.39777991,322.5500,1170.0200,2618115719,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I040,路口 2618115722,intersection,sumo-junction/2618115722,23.05378211,113.39720375,265.2200,1063.6800,2618115722,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I126,路口 2618115726,intersection,sumo-junction/2618115726,23.05088387,113.39682453,231.6100,742.0100,2618115726,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I041,路口 2618115727,intersection,sumo-junction/2618115727,23.05377391,113.39538133,78.4300,1059.7100,2618115727,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I042,路口 2618115729,intersection,sumo-junction/2618115729,23.05432175,113.39538546,77.8600,1120.4000,2618115729,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I127,路口 2618115731,intersection,sumo-junction/2618115731,23.05443552,113.39567010,106.8300,1133.4800,2618115731,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I043,路口 2618115738,intersection,sumo-junction/2618115738,23.05375786,113.39565372,106.3800,1058.3900,2618115738,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I044,路口 2618115740,intersection,sumo-junction/2618115740,23.05247296,113.39556834,99.9600,915.9200,2618115740,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I045,路口 2618115742,intersection,sumo-junction/2618115742,23.05247059,113.39651040,196.5300,917.2400,2618115742,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I046,路口 2722981805,intersection,sumo-junction/2722981805,23.05406320,113.40204564,761.0200,1102.9600,2722981805,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I047,路口 3121645735,intersection,sumo-junction/3121645735,23.05436232,113.40166355,721.3100,1135.4500,3121645735,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I048,路口 3121653630,intersection,sumo-junction/3121653630,23.05300188,113.39988904,541.8900,981.7700,3121653630,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I049,路口 3121668530,intersection,sumo-junction/3121668530,23.04980051,113.39859274,414.8300,624.9800,3121668530,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I050,路口 3121668630,intersection,sumo-junction/3121668630,23.04982745,113.39891183,447.4900,628.5000,3121668630,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I051,路口 3121668631,intersection,sumo-junction/3121668631,23.04854759,113.39899977,458.8300,486.8800,3121668631,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I052,路口 3121668833,intersection,sumo-junction/3121668833,23.04849926,113.40043462,606.0000,483.9400,3121668833,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I053,路口 3121668838,intersection,sumo-junction/3121668838,23.04857491,113.40089856,653.4200,493.1000,3121668838,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I054,路口 3121668929,intersection,sumo-junction/3121668929,23.04991412,113.39854881,410.1200,637.4900,3121668929,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I055,路口 3121669029,intersection,sumo-junction/3121669029,23.04996901,113.39875113,430.7600,643.9100,3121669029,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I056,路口 3121669230,intersection,sumo-junction/3121669230,23.05022067,113.39962783,520.1700,673.2600,3121669230,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I057,路口 3121669238,intersection,sumo-junction/3121669238,23.04696286,113.40375732,949.4000,319.3500,3121669238,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I058,路口 3121669431,intersection,sumo-junction/3121669431,23.04901534,113.40060951,622.9900,541.4000,3121669431,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I059,路口 3121669531,intersection,sumo-junction/3121669531,23.04803028,113.40124145,689.5600,433.3500,3121669531,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I060,路口 3121671029,intersection,sumo-junction/3121671029,23.04828008,113.40140821,706.2000,461.3000,3121671029,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I061,路口 3121671030,intersection,sumo-junction/3121671030,23.04852885,113.40156530,721.8500,489.1200,3121671030,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I062,路口 3121671031,intersection,sumo-junction/3121671031,23.04698209,113.40319391,891.6100,320.5300,3121671031,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I063,路口 3135283423,intersection,sumo-junction/3135283423,23.04672352,113.40035435,601.0000,287.1100,3135283423,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I064,路口 3135284842,intersection,sumo-junction/3135284842,23.04731916,113.40256599,826.6300,356.8100,3135284842,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I065,路口 3135284853,intersection,sumo-junction/3135284853,23.04768531,113.40188416,756.0700,396.2200,3135284853,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I128,路口 3135285034,intersection,sumo-junction/3135285034,23.04971982,113.39678860,230.0400,613.0100,3135285034,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I066,路口 3135285359,intersection,sumo-junction/3135285359,23.05106079,113.40060902,619.2200,767.9700,3135285359,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I067,路口 3135285456,intersection,sumo-junction/3135285456,23.05216090,113.39962975,516.8400,888.1800,3135285456,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I068,路口 3135285457,intersection,sumo-junction/3135285457,23.05216692,113.40060688,616.9900,890.4900,3135285457,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I069,路口 3135285458,intersection,sumo-junction/3135285458,23.05217965,113.39555593,99.2200,883.4100,3135285458,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I070,路口 3135285462,intersection,sumo-junction/3135285462,23.05219645,113.39650818,196.8000,886.8700,3135285462,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I071,路口 3135285469,intersection,sumo-junction/3135285469,23.05237987,113.39486643,28.1800,904.4300,3135285469,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I072,路口 3135285477,intersection,sumo-junction/3135285477,23.05253462,113.39556836,99.8500,922.7500,3135285477,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I073,路口 3135285548,intersection,sumo-junction/3135285548,23.05365986,113.39558555,99.5700,1047.4200,3135285548,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I074,路口 3135285619,intersection,sumo-junction/3135285619,23.05506075,113.39786327,330.5000,1206.4200,3135285619,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I075,路口 3599307465,intersection,sumo-junction/3599307465,23.05399416,113.39737180,282.0600,1087.4500,3599307465,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I076,路口 4015460646,intersection,sumo-junction/4015460646,23.05046748,113.39654634,203.8500,695.4200,4015460646,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I129,路口 4015460647,intersection,sumo-junction/4015460647,23.05038136,113.39594466,142.3300,684.8700,4015460647,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I077,路口 4015460648,intersection,sumo-junction/4015460648,23.04983624,113.39591579,140.3600,624.4400,4015460648,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I130,路口 4015460649,intersection,sumo-junction/4015460649,23.04977651,113.39608643,157.9600,618.1100,4015460649,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I131,路口 4015460654,intersection,sumo-junction/4015460654,23.04902462,113.39655396,207.2500,535.6100,4015460654,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I078,路口 4015460657,intersection,sumo-junction/4015460657,23.04969787,113.39593197,142.2700,609.1400,4015460657,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I079,路口 4015460659,intersection,sumo-junction/4015460659,23.05221168,113.39555737,99.3100,886.9600,4015460659,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I080,路口 4015460660,intersection,sumo-junction/4015460660,23.05432551,113.39566747,106.7600,1121.2900,4015460660,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I132,路口 4015460662,intersection,sumo-junction/4015460662,23.05429789,113.39757756,302.6000,1121.4400,4015460662,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I081,路口 4015460663,intersection,sumo-junction/4015460663,23.05432785,113.39683460,226.3900,1123.5100,4015460663,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I133,路口 4015460664,intersection,sumo-junction/4015460664,23.05489132,113.39683785,225.7000,1185.9300,4015460664,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I082,路口 4015460665,intersection,sumo-junction/4015460665,23.05432666,113.39622875,164.2900,1122.3600,4015460665,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I083,路口 4015460666,intersection,sumo-junction/4015460666,23.05464068,113.39623236,164.0900,1157.1500,4015460666,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I084,路口 4015460667,intersection,sumo-junction/4015460667,23.05414591,113.39538421,78.0500,1100.9200,4015460667,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I085,路口 4015460668,intersection,sumo-junction/4015460668,23.05414565,113.39566302,106.6300,1101.3600,4015460668,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I086,路口 4015460671,intersection,sumo-junction/4015460671,23.05311710,113.39557428,99.4000,987.2800,4015460671,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I087,路口 4015460672,intersection,sumo-junction/4015460672,23.05282155,113.39557275,99.7800,954.5400,4015460672,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I134,路口 4015460675,intersection,sumo-junction/4015460675,23.05328547,113.39557989,99.6700,1005.9400,4015460675,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I088,路口 4015460677,intersection,sumo-junction/4015460677,23.05301281,113.39544414,86.2500,975.5100,4015460677,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I089,路口 4015460678,intersection,sumo-junction/4015460678,23.05302345,113.39568345,110.7600,977.0900,4015460678,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I090,路口 4015460679,intersection,sumo-junction/4015460679,23.05300898,113.39671505,216.5300,977.2200,4015460679,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I091,路口 4015460681,intersection,sumo-junction/4015460681,23.05022542,113.40061078,620.9200,675.4400,4015460681,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I092,路口 4015460683,intersection,sumo-junction/4015460683,23.05101836,113.40060914,619.3100,763.2700,4015460683,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I093,路口 4015460686,intersection,sumo-junction/4015460686,23.05216678,113.40056259,612.4500,890.4000,4015460686,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I094,路口 4015460687,intersection,sumo-junction/4015460687,23.05236910,113.40066910,623.0000,912.9900,4015460687,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I095,路口 4015460690,intersection,sumo-junction/4015460690,23.05221925,113.40151791,710.2800,897.8200,4015460690,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I096,路口 4015460692,intersection,sumo-junction/4015460692,23.05217859,113.40075352,632.0000,892.0300,4015460692,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I097,路口 4015460697,intersection,sumo-junction/4015460697,23.05258961,113.40156263,714.1900,938.9200,4015460697,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I098,路口 4015460704,intersection,sumo-junction/4015460704,23.05166188,113.40132686,691.7100,835.7600,4015460704,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I099,路口 4015460708,intersection,sumo-junction/4015460708,23.05092867,113.40131873,692.2100,754.5300,4015460708,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I100,路口 4015460710,intersection,sumo-junction/4015460710,23.05043858,113.40116829,677.6800,699.9900,4015460710,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I101,路口 4015460715,intersection,sumo-junction/4015460715,23.05141899,113.40123456,682.6900,808.7000,4015460715,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I102,路口 4015460718,intersection,sumo-junction/4015460718,23.05277018,113.40343824,906.1200,962.0800,4015460718,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I103,路口 4015460731,intersection,sumo-junction/4015460731,23.05221009,113.40175237,734.3300,897.2000,4015460731,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I104,路口 4015460732,intersection,sumo-junction/4015460732,23.05209449,113.40173725,732.9900,884.3700,4015460732,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I105,路口 4015482135,intersection,sumo-junction/4015482135,23.05237638,113.40171698,730.4000,915.5600,4015482135,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I106,路口 4015482136,intersection,sumo-junction/4015482136,23.05237514,113.40195295,754.5900,915.8200,4015482136,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I107,路口 4015482140,intersection,sumo-junction/4015482140,23.05197747,113.40207711,768.0400,871.9800,4015482140,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I108,路口 4015482151,intersection,sumo-junction/4015482151,23.05378124,113.40167256,723.2900,1071.1000,4015482151,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I109,路口 9610342955,intersection,sumo-junction/9610342955,23.05292976,113.39984669,537.6800,973.7100,9610342955,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I111,路口 e_n_e1,intersection,sumo-junction/e_n_e1,23.05638996,113.40290001,844.3600,1362.1300,e_n_e1,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I112,路口 e_n_e2,intersection,sumo-junction/e_n_e2,23.05642002,113.40362999,919.1300,1366.6900,e_n_e2,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I113,路口 e_n_stairs,intersection,sumo-junction/e_n_stairs,23.05641001,113.40321997,877.1200,1364.8900,e_n_stairs,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I114,路口 e_n_west,intersection,sumo-junction/e_n_west,23.05636997,113.40235001,788.0200,1358.9900,e_n_west,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I115,路口 e_road_south,intersection,sumo-junction/e_road_south,23.05565999,113.40166346,718.9400,1279.1900,e_road_south,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I116,路口 e_road_west,intersection,sumo-junction/e_road_west,23.05611995,113.40166353,718.1100,1330.1400,e_road_west,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I117,路口 e_s_e1,intersection,sumo-junction/e_s_e1,23.05578997,113.40289999,845.4500,1295.6700,e_s_e1,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I118,路口 e_s_e2,intersection,sumo-junction/e_s_e2,23.05587997,113.40362996,920.1100,1306.8700,e_s_e2,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I119,路口 e_s_west,intersection,sumo-junction/e_s_west,23.05570002,113.40235001,789.2400,1284.7800,e_s_west,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+I120,路口 e_w_mid,intersection,sumo-junction/e_w_mid,23.05611999,113.40234996,788.4700,1331.3000,e_w_mid,,,,,,junction_traversal_1s_fcd,network_geometry_not_surveyed,,EPSG:4326
+G001,教学区北门,gate,sumo-junction/2540493307,23.05666318,113.40166839,717.6200,1390.3200,,23.05661393,113.40170723,255393896#1.e_road_west,51.58,6.754,actual_trip_arrival_departure_events,gate_proxy_not_surveyed,,EPSG:4326
+G002,生活区北一门,gate,sumo-junction/2540493453,23.05587214,113.39776399,318.8500,1296.1300,,23.05586209,113.39772450,1470277558#0,0.2,4.199,actual_trip_arrival_departure_events,gate_proxy_not_surveyed,,EPSG:4326
+G003,生活区东一门,gate,sumo-junction/3121668829,23.05040798,113.39724934,276.0200,690.0100,,23.05040798,113.39724934,307102512,131.61,0.0,actual_trip_arrival_departure_events,gate_proxy_not_surveyed,,EPSG:4326
+G004,生活区东二门,gate,sumo-junction/9610342950,23.05342541,113.39801974,349.5100,1025.5400,,23.05342541,113.39801974,1044419957,0.2,0.0,actual_trip_arrival_departure_events,gate_proxy_not_surveyed,,EPSG:4326
+G005,生活区西一门,gate,sumo-junction/13484043199,23.04873367,113.39624932,176.5500,502.8700,,23.04873367,113.39624932,1470277556,42.33,0.0,actual_trip_arrival_departure_events,gate_proxy_not_surveyed,,EPSG:4326
+G006,生活区西二门,gate,sumo-junction/2618115701,23.05088791,113.39492070,36.4500,739.2600,,23.05084998,113.39492141,256116012#0,0.2,4.202,actual_trip_arrival_departure_events,gate_proxy_not_surveyed,,EPSG:4326
+G007,生活区西三门,gate,sumo-junction/3135285469,23.05237987,113.39486643,28.1800,904.4300,,23.05239955,113.39487204,256116019#1,0.2,2.256,actual_trip_arrival_departure_events,gate_proxy_not_surveyed,,EPSG:4326
+G008,生活区西四门,gate,sumo-junction/2540493356,23.05376141,113.39461596,0.0000,1057.0400,,23.05372348,113.39461668,256116015#0,0.2,4.202,actual_trip_arrival_departure_events,gate_proxy_not_surveyed,,EPSG:4326
+G009,教学区东门,gate,node/13676756579,23.04989360,113.40297440,863.8100,642.6641,,23.04992916,113.40296019,-1492474981#3,0.2,4.201,actual_trip_arrival_departure_events,osm_gate_not_surveyed,,EPSG:4326
+G010,教学区南门,gate,node/3121668840,23.04683460,113.40397370,971.8143,305.5068,,23.04717686,113.40337115,1492275856#12,25.43301933675705,72.483,actual_trip_arrival_departure_events,osm_gate_not_surveyed,,EPSG:4326
+G011,教学区西门,gate,node/13675081769,23.04640420,113.39890330,452.8346,249.2988,,23.04638285,113.39893712,1492468463,0.2,4.197,actual_trip_arrival_departure_events,osm_gate_not_surveyed,,EPSG:4326
+S001,麦当劳,shop,user-calibration/ut-mcdonalds,23.05352050,113.39678745,223.0226,1034.0017,,23.05344756,113.39689967,1470277558#5,36.406164604780884,14.059,actual_trip_arrival_departure_events,user_calibrated_crs_inferred_not_surveyed,,EPSG:4326

@@ -1,0 +1,173 @@
+#!/usr/bin/env python3
+"""Audit actual simulated stages and produce point counts and replay samples."""
+import argparse
+from collections import Counter,defaultdict
+import csv
+import gzip
+import json
+from pathlib import Path
+import xml.etree.ElementTree as ET
+
+
+def main():
+    ap=argparse.ArgumentParser();ap.add_argument('study',type=Path);ap.add_argument('--replicate',type=int,required=True)
+    args=ap.parse_args();study=args.study.resolve();out=study/'output';run=out/f'run_{args.replicate:02d}'
+    registry=json.loads((out/'campus_registry.json').read_text());point_map={p['id']:p for p in registry['points']}
+    activity=json.loads((out/'activity_plan.json').read_text());plans={p['id']:p for p in activity['plans']}
+    agents={a['id']:a for a in activity['agents']};by_agent=defaultdict(list);walks=[];events=[];trip_samples=defaultdict(list)
+    pickup=[];meal_hours=[];ride_periods={}
+    with gzip.open(run/'tripinfo.xml.gz','rb') as file:trips=ET.parse(file).getroot().findall('personinfo')
+    for person in trips:
+        plan=plans[person.get('id')];stages=person.findall('walk')
+        ride_periods[plan['id']]=[[float(s.get('depart')),float(s.get('arrival'))] for s in person.findall('ride')]
+        if plan.get('cycling'):
+            transport=[s for s in person if s.tag in ('walk','ride')]
+            first,last=transport[0],transport[-1]
+            stage=ET.Element('walk',depart=first.get('depart'),arrival=last.get('arrival'),routeLength=str(sum(float(s.get('routeLength','0')) for s in transport)))
+            stages=[stage]
+        for i,(stage,pair) in enumerate(zip(stages,plan['walks'])):
+            start=float(stage.get('depart'));end=float(stage.get('arrival'));a,b=pair
+            walk={'trip':plan['id'],'index':i,'agent':plan['agent'],'group':plan['group'],'from':a,'to':b,
+                  'depart':start,'arrival':end,'length':float(stage.get('routeLength')),'kind':plan['kind'],
+                  'mode':'bicycle' if plan.get('cycling') else 'walk'}
+            walks.append(walk);by_agent[plan['agent']].append(walk)
+            events.extend([(start,a,'departure',plan['agent'],plan['id']),(end,b,'arrival',plan['agent'],plan['id'])])
+            if 'canteen' in plan['kind'] and i==0:
+                clock=end%86400;valid=True
+                if 'lunch' in plan['kind']:valid=11.5*3600<=clock<=13*3600
+                elif 'dinner' in plan['kind']:valid=17*3600<=clock<=19*3600
+                elif plan['kind']=='breakfast':valid=clock<=9*3600
+                if not valid:meal_hours.append({'trip':plan['id'],'arrival':end,'kind':plan['kind']})
+        if plan['pickup_wait']:
+            pickup.append({'agent':plan['agent'],'trip':plan['id'],'gate':plan['pickup_gate'],
+                           'start':float(stages[0].get('arrival')),'end':float(stages[1].get('depart')),
+                           'seconds':float(stages[1].get('depart'))-float(stages[0].get('arrival'))})
+
+    stays=defaultdict(list);overlaps=[]
+    for aid,agent in agents.items():
+        ordered=sorted(by_agent[aid],key=lambda w:w['depart']);time=0;place=agent['home']
+        for walk in ordered:
+            if walk['depart']<time-1e-6:overlaps.append({'agent':aid,'trip':walk['trip'],'overlap_seconds':time-walk['depart']})
+            if walk['depart']>time:stays[aid].append({'from':time,'until':walk['depart'],'venue':place})
+            if walk['from']!=place:raise ValueError('Unconnected activity chain '+aid)
+            time=walk['arrival'];place=walk['to']
+        stays[aid].append({'from':time,'until':7*86400,'venue':place})
+    late=[];early_leave=[];approved_late=[];approved_early=[];late_over_limit=[]
+    for lesson in activity['lessons']:
+        matching=[s for s in stays[lesson['agent']] if s['venue']==lesson['venue'] and s['from']<lesson['end'] and s['until']>lesson['start']]
+        required_start=lesson['start']+(180 if lesson.get('approved_late') else 0)
+        required_end=lesson.get('required_end',lesson['end'])
+        if matching:
+            actual_start=min(s['from'] for s in matching);actual_end=max(s['until'] for s in matching)
+            if actual_start>lesson['start']+1 and lesson.get('approved_late'):
+                approved_late.append({**lesson,'late_seconds':actual_start-lesson['start']})
+                if actual_start>lesson['start']+180:late_over_limit.append(approved_late[-1])
+            if actual_end<lesson['end']-1 and lesson.get('approved_early'):approved_early.append({**lesson,'early_seconds':lesson['end']-actual_end})
+        valid=any(s['from']<=required_start+1 and s['until']>=required_end-1 for s in matching)
+        if not valid:
+            arrival=min((s['from'] for s in matching),default=lesson['end'])
+            if arrival>required_start+1:late.append({**lesson,'late_seconds':arrival-lesson['start']})
+            else:early_leave.append(lesson)
+    # Building/gate occupancy comes from actual arrivals and next departures;
+    # never equate a map reference coordinate with an installed sensor.
+    occupancy=[[0]*672 for _ in registry['points']];point_index={p['id']:i for i,p in enumerate(registry['points'])}
+    for aid,items in stays.items():
+        for stay in items:
+            if agents[aid]['group']=='commuter_staff' and stay['venue']==agents[aid]['home']:continue
+            begin=max(0,int(stay['from']//900));end=min(671,int(stay['until']//900))
+            for b in range(begin,end+1):
+                instant=b*900+899
+                if stay['from']<=instant<stay['until']:occupancy[point_index[stay['venue']]][b]+=1
+
+    network=ET.parse(study/'scut_campus_ped.net.xml').getroot();net_edges={e.get('id'):e for e in network.findall('edge')}
+    junction_to_point={p['node_id']:p['id'] for p in registry['points'] if p['category']=='intersection'}
+    node_order=sorted(junction_to_point,key=len,reverse=True);internal={}
+    for eid,edge in net_edges.items():
+        if edge.get('function') is not None:
+            for nid in node_order:
+                if eid.startswith(':'+nid+'_'):internal[eid]=nid;break
+    state={};positions=0;fcd_times=0
+    with gzip.open(run/'trajectories.xml.gz','rb') as file:
+        iterator=ET.iterparse(file,events=('start','end'));_,xml_root=next(iterator)
+        for event,element in iterator:
+            if event!='end' or element.tag!='timestep':continue
+            t=float(element.get('time'));fcd_times+=1
+            for person in element.iter('person'):
+                tid=person.get('id');plan=plans.get(tid)
+                if plan is None:raise ValueError('Unexpected trajectory id '+str(tid))
+                positions+=1;edge_id=person.get('edge');x=float(person.get('x'));y=float(person.get('y'))
+                samples=trip_samples[tid]
+                previous=state.get(tid,{})
+                if not samples or t-samples[-1][0]>=10 or edge_id!=previous.get('edge'):
+                    samples.append([int(t),round(x*10),round(y*10)])
+                else:previous['last_sample']=[int(t),round(x*10),round(y*10)]
+                node=internal.get(edge_id)
+                before=previous.get('normal_edge')
+                if node is None and edge_id in net_edges and net_edges[edge_id].get('function') is None:
+                    if before and before!=edge_id:
+                        a,b=net_edges[before],net_edges[edge_id]
+                        common=set([a.get('from'),a.get('to')])&set([b.get('from'),b.get('to')])
+                        node=next((v for v in common if v in junction_to_point),None)
+                    previous['normal_edge']=edge_id
+                if node and node!=previous.get('last_counted_node'):
+                    events.append((t,junction_to_point[node],'pass',plan['agent'],tid));previous['last_counted_node']=node
+                # A new normal road away from the last junction permits a
+                # genuine later revisit, without repeated counts while waiting.
+                if edge_id in net_edges and net_edges[edge_id].get('function') is None:
+                    edge=net_edges[edge_id]
+                    if previous.get('last_counted_node') not in [edge.get('from'),edge.get('to')]:previous['last_counted_node']=None
+                previous.update(edge=edge_id,last_sample=[int(t),round(x*10),round(y*10)])
+                state[tid]=previous
+            element.clear();xml_root.clear()
+    for tid,previous in state.items():
+        last=previous.get('last_sample')
+        if last and last!=trip_samples[tid][-1]:trip_samples[tid].append(last)
+    assert set(trip_samples)==set(plans),'Missing FCD trips'
+    counts=defaultdict(lambda:[0,0,0]);totals=defaultdict(Counter)
+    for t,pid,kind,agent,tid in events:
+        b=int(t//900)
+        if not 0<=b<672:continue
+        idx={'arrival':0,'departure':1,'pass':2}[kind]
+        counts[(pid,b)][idx]+=1;totals[pid][kind]+=1
+    with gzip.open(run/'point_events.csv.gz','wt',newline='',encoding='utf-8') as file:
+        writer=csv.writer(file);writer.writerow(['time_s','point_id','event','agent','trip'])
+        writer.writerows((f'{t:.3f}',pid,kind,aid,tid) for t,pid,kind,aid,tid in sorted(events))
+    with gzip.open(run/'point_counts_15min.csv.gz','wt',newline='',encoding='utf-8-sig') as file:
+        writer=csv.writer(file);writer.writerow(['bin_start_s','day','clock','point_id','label','latitude','longitude','arrivals','departures','passes','occupancy_at_bin_end'])
+        for p in registry['points']:
+            for b in range(672):
+                t=b*900;v=counts[(p['id'],b)]
+                writer.writerow([t,t//86400+1,f'{int(t%86400//3600):02d}:{int(t%3600//60):02d}',p['id'],p['label'],p['lat'],p['lon'],*v,occupancy[point_index[p['id']]][b]])
+    tracks=[]
+    for plan in activity['plans']:
+        actual=[w for w in walks if w['trip']==plan['id']]
+        tracks.append({'id':plan['id'],'agent':plan['agent'],'group':plan['group'],'kind':plan['kind'],'mode':'bicycle' if plan.get('cycling') else 'walk',
+                       'origin':plan['origin'],'destination':plan['destination'],
+                       'depart':actual[0]['depart'],'arrival':actual[-1]['arrival'],
+                       'ride_periods':ride_periods[plan['id']],'samples':trip_samples[plan['id']]})
+    report=json.loads((run/'run_report.json').read_text())
+    report.update({'route_and_schedule_validation_pending':False,'overlapping_agent_trips':len(overlaps),
+                   'class_late_arrivals':len(late)+len(approved_late),'unapproved_or_excess_late_arrivals':len(late),
+                   'approved_late_arrivals':len(approved_late),'max_approved_late_seconds':max([x['late_seconds'] for x in approved_late]+[0]),
+                   'approved_noon_early_exits':len(approved_early),'max_noon_early_seconds':max([x['early_seconds'] for x in approved_early]+[0]),
+                   'class_early_leaves':len(early_leave),'meal_window_violations':len(meal_hours),
+                   'coordinate_points':len(registry['points']),'fcd_position_records':positions,'fcd_timesteps':fcd_times,
+                   'junction_pass_events':sum(1 for e in events if e[2]=='pass'),
+                   'ready_for_user_review':not overlaps and not late and not early_leave and not late_over_limit and not meal_hours and not report['warnings']})
+    report['total_student_courses']=len(activity['lessons'])
+    report['actual_late_share']=len(approved_late)/len(activity['lessons'])
+    report['noon_course_attendances']=sum(l['block']==1 for l in activity['lessons'])
+    report['actual_noon_early_share']=len(approved_early)/max(1,report['noon_course_attendances'])
+    report['actual_bicycle_riders']=len({p['agent'] for p in activity['plans'] if p.get('cycling')})
+    (run/'validation_details.json').write_text(json.dumps({'overlaps':overlaps,'late_classes':late,'early_leaves':early_leave,'meal_window_violations':meal_hours,'approved_late':approved_late,'approved_early':approved_early},ensure_ascii=False,indent=2)+'\n')
+    (run/'run_report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+    data={'report':report,'agents':activity['agents'],'tracks':tracks,'stays':stays,'pickup':pickup,
+          'lessons':activity['lessons'],'meal_choices':activity['meal_choices'],'point_totals':totals,
+          'point_bins':{p['id']:[[*(counts[(p['id'],b)]),occupancy[point_index[p['id']]][b]] for b in range(672)] for p in registry['points']},
+          'assumptions':activity['assumptions']}
+    with gzip.open(run/'replay_data.json.gz','wt',encoding='utf-8') as file:json.dump(data,file,ensure_ascii=False,separators=(',',':'))
+    print(json.dumps(report,ensure_ascii=False,indent=2),flush=True)
+    if not report['ready_for_user_review']:raise SystemExit('Actual-stage validation failed; inspect validation_details.json')
+
+
+if __name__=='__main__':main()
