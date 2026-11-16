@@ -4,7 +4,7 @@
   if(!data){document.getElementById('run-status').textContent='缺少回放数据，请先运行 build_gui.py';return;}
   const $=id=>document.getElementById(id), registry=data.registry, points=registry.points;
   const pointMap=Object.fromEntries(points.map(p=>[p.id,p]));
-  const runs=data.runs, colors={C_student:'#2567d7',E_student:'#1499a9',D_staff:'#8b67bd',commuter_staff:'#c47b31'};
+  const runs=data.runs, days=runs[0].report.days||7, maxTime=days*86400-1, colors={C_student:'#2567d7',E_student:'#1499a9',D_staff:'#8b67bd',commuter_staff:'#c47b31'};
   const groupNames={C_student:'C区学生',E_student:'E区学生',D_staff:'D区教职工',commuter_staff:'通勤教职工'};
   const state={run:0,day:0,clock:44100,point:'B031',playing:false,speed:600,zoom:1,panX:0,panY:0};
   let lastFrame=0,lastTextUpdate=0,lastChartKey='',lastActors=[],currentOccupancy={};
@@ -19,9 +19,9 @@
     run.byAgent={};run.agentMap=Object.fromEntries(run.agents.map(a=>[a.id,a]));run.pickupMap=Object.fromEntries(run.pickup.map(p=>[p.trip,p]));
     for(const track of run.tracks)(run.byAgent[track.agent]||=[]).push(track);
     for(const tracks of Object.values(run.byAgent))tracks.sort((a,b)=>a.depart-b.depart);
-    run.dailyTrips=Array(7).fill(0);for(const track of run.tracks)run.dailyTrips[Math.min(6,Math.floor(track.depart/86400))]++;
+    run.dailyTrips=run.report.daily_trip_counts||Array(days).fill(0);if(days===1)run.dailyTrips=[run.report.sumo_person_trips];else if(!run.report.daily_trip_counts)for(const track of run.tracks)run.dailyTrips[Math.min(days-1,Math.floor(track.depart/86400))]++;
   }
-  for(let d=0;d<7;d++){const option=document.createElement('option');option.value=d;option.textContent=`11/${16+d} · 周${['一','二','三','四','五','六','日'][d]}`;$('day-select').append(option);}
+  for(let d=0;d<days;d++){const option=document.createElement('option');option.value=d;const date=new Date((runs[0].assumptions.start_date||'2026-11-16')+'T00:00:00');date.setDate(date.getDate()+d);option.textContent=`${date.getMonth()+1}/${date.getDate()} · 周${['日','一','二','三','四','五','六'][date.getDay()]}`;$('day-select').append(option);}
   const cats={building:'建筑',sports:'运动场地',facility:'其他设施',shop:'店铺',gate:'校门',intersection:'路口'};
   const groups={};
   for(const p of points)(groups[p.category]||=[]).push(p);
@@ -32,6 +32,9 @@
   }
   $('point-select').value=state.point;
   $('point-total').textContent=points.length;
+  $('population-total').textContent=runs[0].report.agents.toLocaleString('zh-CN');$('day-total').textContent=days;
+  const groupsCount=runs[0].report.sample_groups;$('population-rule').textContent=`C 区 ${groupsCount.C_student} 人、E 区 ${groupsCount.E_student} 人、D 区 ${groupsCount.D_staff} 人、通勤 ${groupsCount.commuter_staff} 人；C15 按普通宿舍参与。`;
+  $('model-scope').textContent=runs[0].report.pedestrian_model==='nonInteracting'?'活动流模式：未模拟人与人之间的物理推挤。':'基线行人模式：striping。';
   $('run-status').textContent=runs.every(r=>r.report.ready_for_user_review)?'两组均已通过规则校验':'结果仍有待核对项目';$('run-status').className='ok';
   function screen(x,y){return [width/2+(x-cx)*scale+state.panX,height/2-(y-cy)*scale+state.panY];}
   function world(x,y){return [cx+(x-width/2-state.panX)/scale,cy-(y-height/2-state.panY)/scale];}
@@ -51,11 +54,12 @@
         actors.push({agent,track,pos,mode:waiting?'pickup':riding?'bicycle':'walk'});
         if(waiting)occupancy[pick.gate]=(occupancy[pick.gate]||0)+1;
       }else{const stays=run.stays[agent.id]||[],j=lastBefore(stays,t,v=>v.from),stay=stays[j];
-        if(stay&&t<stay.until){if(agent.group==='commuter_staff'&&stay.venue===agent.home){outside++;continue;}occupancy[stay.venue]=(occupancy[stay.venue]||0)+1;}
+        if(stay&&t<stay.until){if(stay.outside||(agent.group==='commuter_staff'&&stay.venue===agent.home)){outside++;continue;}occupancy[stay.venue]=(occupancy[stay.venue]||0)+1;}
       }
     }
     // Pickup waits are both a continuous SUMO person stage and a venue stay;
     // the active-trip branch above handles them once.
+    if(run.sampled_trajectories){const b=Math.max(0,Math.min(days*96-1,Math.floor(t/900)-1));for(const p of points)occupancy[p.id]=run.point_bins[p.id]?.[b]?.[3]||0;}
     return {actors,occupancy,outside};
   }
   function drawMap(shot){resizeMap();ctx.clearRect(0,0,width,height);
@@ -66,7 +70,7 @@
       for(const poly of p.polygons){poly.xy.forEach((v,i)=>{const q=screen(...v);i?ctx.lineTo(...q):ctx.moveTo(...q);});ctx.closePath();}
       ctx.fillStyle=p.category==='sports'?'#e1ecd8':'#dfe7ee';ctx.fill('evenodd');ctx.strokeStyle='#c3ced6';ctx.lineWidth=.65;ctx.stroke();
     }
-    const show=$('show-points').checked,bin=Math.min(671,Math.floor(totalTime()/900));
+    const show=$('show-points').checked,bin=Math.min(days*96-1,Math.floor(totalTime()/900));
     for(const p of points){const [x,y]=screen(...p.xy);if(x<-20||y<-20||x>width+20||y>height+20)continue;
       const n=shot.occupancy[p.id]||0,traffic=(runs[state.run].point_bins[p.id]?.[bin]||[])[2]||0;
       if(show||p.id===state.point||n){
@@ -77,7 +81,7 @@
       const code=p.label.match(/^[ABCDE]\d+/)?.[0];
       const short={'第一饭堂':'一饭','第二饭堂':'二饭','图书馆':'图书馆','校医院':'校医院','生活区田径场':'生活田径场','教学区田径场':'教学田径场','体育馆':'体育馆','麦当劳':'麦当劳'}[p.label];
       if(code||short){ctx.font=`${code?11:10}px -apple-system, sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#3e5266';ctx.fillText(code||short,x,y);}
-      if(n){ctx.beginPath();ctx.arc(x+11,y-10,8,0,Math.PI*2);ctx.fillStyle=p.category==='gate'?'#c88c2d':'#2f6cba';ctx.fill();ctx.font='10px -apple-system,sans-serif';ctx.fillStyle='#fff';ctx.textAlign='center';ctx.fillText(n,x+11,y-10);}
+      if(n){ctx.beginPath();ctx.arc(x+11,y-10,Math.max(8,String(n).length*3+2),0,Math.PI*2);ctx.fillStyle=p.category==='gate'?'#c88c2d':'#2f6cba';ctx.fill();ctx.font='10px -apple-system,sans-serif';ctx.fillStyle='#fff';ctx.textAlign='center';ctx.fillText(n,x+11,y-10);}
       if(p.id===state.point){ctx.beginPath();ctx.arc(x,y,9,0,Math.PI*2);ctx.strokeStyle='#1b5dcc';ctx.lineWidth=2;ctx.stroke();}
     }
     for(const a of shot.actors){const [x,y]=screen(...a.pos);ctx.fillStyle=a.mode==='pickup'?'#c98a24':a.mode==='bicycle'?'#21876b':colors[a.agent.group];ctx.beginPath();
@@ -99,9 +103,9 @@
   }
   function dailyChart(){const {c,w,h}=configureChart('daily-chart'),max=Math.max(...runs.flatMap(r=>r.dailyTrips)),left=25,bottom=22,available=w-left-8;
     c.font='10px -apple-system,sans-serif';c.fillStyle='#7d8998';c.textAlign='right';c.fillText(max,left-4,12);c.fillText('0',left-4,h-bottom);
-    for(let day=0;day<7;day++){const group=available/7,x=left+(day+.5)*group,bw=Math.min(12,group*.27);
+    for(let day=0;day<days;day++){const group=available/days,x=left+(day+.5)*group,bw=Math.min(12,group*.27);
       for(let r=0;r<2;r++){const value=runs[r].dailyTrips[day],bar=value/max*(h-bottom-14);c.fillStyle=r===0?'#2468d7':'#d99431';c.fillRect(x+(r?1:-bw-1),h-bottom-bar,bw,bar);}
-      c.fillStyle='#7d8998';c.textAlign='center';c.fillText(['一','二','三','四','五','六','日'][day],x,h-5);
+      c.fillStyle='#7d8998';c.textAlign='center';c.fillText(String(day+1),x,h-5);
     }
   }
   function comparison(){const rows=[['出行次数','sumo_person_trips'],['骑行阶段','bicycle_ride_stages'],['实际骑行人数','actual_bicycle_riders'],['取餐事件','pickup_events'],['允许范围内的迟到','approved_late_arrivals'],['午间提前离场','approved_noon_early_exits'],['超限迟到 / 行程重叠',null]];
@@ -119,9 +123,10 @@
   }
   function updateText(shot){const counts={walk:0,bicycle:0,pickup:0};for(const actor of shot.actors)counts[actor.mode]++;
     $('clock').textContent=formatTime(state.clock);$('time').value=Math.floor(state.clock);$('day-select').value=state.day;
-    $('live-status').textContent=`步行 ${counts.walk} · 骑行 ${counts.bicycle} · 取餐停留 ${counts.pickup} · 校外 ${shot.outside}`;
+    $('occupancy-label').textContent=runs[state.run].sampled_trajectories?'最近15分钟末在场':'当前在场';
+    $('live-status').textContent=(runs[state.run].sampled_trajectories?'300 人抽样 · ':'')+`步行 ${counts.walk} · 骑行 ${counts.bicycle} · 取餐停留 ${counts.pickup} · 校外 ${shot.outside}`;
     $('trip-total').textContent=runs[state.run].report.sumo_person_trips.toLocaleString('zh-CN');$('occupancy').textContent=shot.occupancy[state.point]||0;
-    $('moving-total').textContent=`${shot.actors.length} 人在出行 / 取餐阶段`;
+    $('moving-total').textContent=`${shot.actors.length} 人在出行 / 取餐阶段${runs[state.run].sampled_trajectories?'（抽样）':''}`;
     const body=$('activity-table'),fragment=document.createDocumentFragment();
     for(const actor of shot.actors.slice(0,12)){const tr=document.createElement('tr');for(const text of [actor.agent.id.replace('agent','人员 '),actor.mode==='bicycle'?'骑行':actor.mode==='pickup'?'取餐等待':'步行',pointName(actor.track.origin),pointName(actor.track.destination)]){const td=document.createElement('td');td.textContent=text;tr.append(td);}fragment.append(tr);}
     if(!shot.actors.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=4;td.textContent='此时没有在途人员，可切换到上课、换课或用餐时段。';tr.append(td);fragment.append(tr);}body.replaceChildren(fragment);
@@ -130,7 +135,7 @@
     const now=performance.now();if(force||now-lastTextUpdate>300){updateText(shot);lastTextUpdate=now;}
     const key=[state.run,state.day,state.point,Math.floor(state.clock/900),width].join(':');if(force||key!==lastChartKey){selectedPoint();pointChart();lastChartKey=key;}
   }
-  function animate(now){if(!state.playing)return;if(lastFrame){let t=Math.min(604799,totalTime()+(now-lastFrame)/1000*state.speed);state.day=Math.floor(t/86400);state.clock=t%86400;if(t>=604799){state.playing=false;$('play').textContent='▶ 播放';}}
+  function animate(now){if(!state.playing)return;if(lastFrame){let t=Math.min(maxTime,totalTime()+(now-lastFrame)/1000*state.speed);state.day=Math.floor(t/86400);state.clock=t%86400;if(t>=maxTime){state.playing=false;$('play').textContent='▶ 播放';}}
     lastFrame=now;render();if(state.playing)requestAnimationFrame(animate);}
   $('play').addEventListener('click',()=>{state.playing=!state.playing;$('play').textContent=state.playing?'Ⅱ 暂停':'▶ 播放';lastFrame=0;if(state.playing)requestAnimationFrame(animate);else render(true);});
   $('run-select').addEventListener('change',event=>{state.run=Number(event.target.value);lastChartKey='';render(true);});

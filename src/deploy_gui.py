@@ -45,7 +45,7 @@ def main():
             rollback=base/('rollback-'+stamp);rollback.symlink_to(previous);os.replace(rollback,current)
         raise
     report={'url':'https://huayuan.zheming.cloud/twin/','release':str(release),'config_backup':str(backup),
-            'data_sha256':hashlib.sha256((release/'data.js').read_bytes()).hexdigest(),'scope':'100 people / 7 days / 2 simulated runs'}
+            'data_sha256':hashlib.sha256((release/'data.js').read_bytes()).hexdigest(),'scope':'Synthetic campus replay; see in-page population, dates, sampling and model labels'}
     (release/'deployment.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))
 
 if __name__=='__main__':main()
