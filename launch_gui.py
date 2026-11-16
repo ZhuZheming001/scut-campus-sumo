@@ -9,8 +9,8 @@ import sys
 
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--port',type=int,default=8878);args=ap.parse_args()
-    base=Path(__file__).resolve().parent
+    ap=argparse.ArgumentParser();ap.add_argument('--port',type=int,default=8878);ap.add_argument('--study',type=Path,default=Path(__file__).resolve().parent);args=ap.parse_args()
+    base=args.study.resolve()
     if not (base/'gui/data.js').exists():
         subprocess.run([sys.executable,str(base/'src/build_gui.py'),str(base)],check=True)
     handler=partial(SimpleHTTPRequestHandler,directory=str(base/'gui'))

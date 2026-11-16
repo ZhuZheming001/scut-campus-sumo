@@ -13,8 +13,12 @@ def main():
         folder=args.backups/f'rep{rep:02d}';audit=json.loads((folder/'input_quality_audit.json').read_text())
         for day in range(1,15):
             receipt=json.loads((folder/f'day_{day:02d}.json').read_text());assert receipt['ready']
-            with tarfile.open(folder/f'day_{day:02d}.tar.gz') as tar:
-                with gzip.open(tar.extractfile('output/run_01/replay_data.json.gz'),'rt',encoding='utf-8') as f:data=json.load(f)
+            with tarfile.open(folder/f'day_{day:02d}.tar.gz','r|gz') as tar:
+                for member in tar:
+                    if member.name=='output/run_01/replay_data.json.gz':
+                        data=json.loads(gzip.decompress(tar.extractfile(member).read()).decode('utf-8'))
+                        break
+                else:raise RuntimeError('Missing daily replay')
             assert data['report']['ready_for_user_review'];reports.append(data['report'])
             if run is None:
                 run={k:data[k] for k in ['report','agents','assumptions','total_population','trajectory_sample_size','sampled_trajectories']}
