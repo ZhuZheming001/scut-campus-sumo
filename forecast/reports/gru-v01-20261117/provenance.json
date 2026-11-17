@@ -1,0 +1,83 @@
+{
+  "train": "A days1–10",
+  "validation": "A days11–12",
+  "test": "A days13–14",
+  "independent_seed_test": "B days8–14",
+  "history_bins": 24,
+  "bin_minutes": 5,
+  "horizon_minutes": [
+    5,
+    15,
+    30
+  ],
+  "targets": {
+    "venue": "occupancy_at_bin_end(t+h)",
+    "intersection": "sum(passes over next h minutes)"
+  },
+  "normalization_fit": "A first10 days only",
+  "active_training_points": 186,
+  "occupancy_points": 59,
+  "flow_points": 127,
+  "inactive_point_ids": [
+    "B034",
+    "B042",
+    "B049",
+    "B050",
+    "B051",
+    "B052",
+    "B053",
+    "B054",
+    "B057",
+    "B058",
+    "B059",
+    "B060",
+    "B061",
+    "B062",
+    "B063",
+    "B064",
+    "B065",
+    "B066",
+    "B067",
+    "B068",
+    "B069",
+    "B072",
+    "B073",
+    "B074",
+    "B075",
+    "I006",
+    "I036",
+    "I057",
+    "I108",
+    "I111",
+    "I112",
+    "I113",
+    "G009",
+    "G010",
+    "G011"
+  ],
+  "source_sha256": [
+    "9a75c8a5f50f8cedb28780a780c1b6fa4c39e58ff981c4f200ded82fa3674002",
+    "23fce6d1581d071fd9134adc9d74eeb0fa4179ac777aa9185d39939cafb9d9cd"
+  ],
+  "synthetic": true,
+  "architecture": "seasonal_residual_joint_GRU",
+  "model_config": {
+    "points": 221,
+    "features": 21,
+    "hidden": 64,
+    "layers": 2,
+    "embedding": 16,
+    "horizon_minutes": [
+      5,
+      15,
+      30
+    ]
+  },
+  "parameters": 62486,
+  "torch_version": "2.5.1+cu124",
+  "device": "Tesla T4",
+  "train_samples_per_epoch": 530286,
+  "epochs_max": 40,
+  "early_stop_patience": 6,
+  "all_training_windows_used": true
+}

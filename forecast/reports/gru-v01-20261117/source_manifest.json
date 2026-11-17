@@ -1,0 +1,12 @@
+{
+  "source_commit": "c0c79acebc0651c43a5757cc585bef6c4836aeec",
+  "files": {
+    "forecast/data.py": "4ee96acfdcdadda024c219853b0d4c4b4f4243807a4d1fff9b15712e1f508ee0",
+    "forecast/model.py": "231a03be55162b84140eb1e1dba6a57a041b238d3e4e5bd495f8b8cf092acfd3",
+    "forecast/train.py": "9b6fb2713994c96e34c577acd451d9e1928cf5ea3a6c7e8f9cab17c77c328ca7",
+    "forecast/infer.py": "71dacfe8d099006f9e8c8ea28540be073f334bd00d50e05cd80253c8a002e479",
+    "forecast/test_forecast.py": "2bda872c634ff8393a807a8860810279476d66e7f366598800501be1b961bd1d",
+    "forecast/requirements.txt": "f80de3b874280b6b951be57a19aff2e1219f226c05695e6d4c81bbe30e9a4bba",
+    "forecast/README.md": "71ca17856f7e8689110d6bc4c96f195bd6854fcc7d8216c6f32c30f4ac693483"
+  }
+}

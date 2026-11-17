@@ -1,0 +1,64 @@
+{
+  "files": {
+    "A_test_days13_14_predictions.csv.gz": {
+      "sha256": "1921fec35b05760bc2adcdb6b84bd4a510f56206eef98293e5e0556dd5573f45",
+      "bytes": 2950683
+    },
+    "best_validation.json": {
+      "sha256": "8d7aadca1a2703a5239b404c37423f0c38ed1ef22a95fcdac34fb9b32646c65d",
+      "bytes": 2643
+    },
+    "validation_baselines.json": {
+      "sha256": "52fde4b95e1f300acded23725040ed0d7a637fe726a0b93a5bb02dae5c1bf801",
+      "bytes": 8519
+    },
+    "best_gru.pt": {
+      "sha256": "34cd6389fd1f06d01f5762c04d3eb0f626ee54f801c379e9805705fe97e70aa4",
+      "bytes": 255544
+    },
+    "source_manifest.json": {
+      "sha256": "01396b2a4c2924455eba47d1471bb2bac8384c5308514941b651ef4504ee320b",
+      "bytes": 750
+    },
+    "preprocessor.npz": {
+      "sha256": "6cd0cbaa52fe9b128d326162250035e8572f485252ffa3d66a4109bc7c44394c",
+      "bytes": 435579
+    },
+    "provenance.json": {
+      "sha256": "5a0e2b765833acd7fb117615ced0c686dbff8237c0cb938fce7100f940dea1e7",
+      "bytes": 1539
+    },
+    "data_metadata.json": {
+      "sha256": "89dfd0647cf07e67aaf2635d82d3cd20cc92b104b81f0a743ee68a26b91a5b59",
+      "bytes": 48279
+    },
+    "gpu.txt": {
+      "sha256": "6af78ce92f499aa0ba60d283ddd9cc7961606649889a5573df9c275fe1e40dd4",
+      "bytes": 1689
+    },
+    "B_independent_days8_14_predictions.csv.gz": {
+      "sha256": "00f94538cbcc2cd6435f29b82e81d0f77efa908ef1f494c36e3f329424e2689b",
+      "bytes": 10682672
+    },
+    "report.json": {
+      "sha256": "1a2f0f693813885a443377f3505ebe50bbf81d35b36bf6b5e39150f9a5b78d75",
+      "bytes": 26290
+    },
+    "history.json": {
+      "sha256": "d815f3ed9dbfe4afdef792042e5985707499c0e1f150fcdf25dcc319966f6210",
+      "bytes": 4589
+    },
+    "complete": {
+      "sha256": "ae078a4db345c5ccba25468d447fcba1265c2adb7b3ad7d5ef816c0952a86bcc",
+      "bytes": 33
+    },
+    "train.log": {
+      "sha256": "0f8229b616210816d9e8721872cfc3bea64875889e654c13ebd549049e9333df",
+      "bytes": 21247
+    },
+    "environment.txt": {
+      "sha256": "aefea079c7ba56e6aca8ae317a41e976886f7d4b99ece5ebffce0dacb943755d",
+      "bytes": 541
+    }
+  }
+}
