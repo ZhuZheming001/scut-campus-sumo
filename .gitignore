@@ -18,3 +18,8 @@ output/run_*/*
 
 
 gui/days/
+
+# Neural forecasting outputs (source and compact reports remain versioned)
+forecast/data_cache/
+forecast/runs/
+*.pt
