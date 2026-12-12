@@ -1,0 +1,28 @@
+Loading done.
+Simulation version 1.28.0 started with time: 41400.00.
+Simulation ended at time: 45529.00.
+Reason: All vehicles have left the simulation.
+Performance:
+ Duration: 0.87s
+ Real time factor: 4762.4
+ UPS: 0.000000
+ UPS-Persons: 6830369.088812
+Vehicles:
+ Inserted: 0
+ Running: 0
+ Waiting: 0
+Persons:
+ Inserted: 12367
+ Running: 0
+Statistics (avg of 0):
+ RouteLength: 0.00
+ Speed: 0.00
+ Duration: 0.00
+ WaitingTime: 0.00
+ TimeLoss: 0.00
+ DepartDelay: 0.00
+ DepartDelayWaiting: 0.00
+Pedestrian Statistics (avg of 12367 walks):
+ RouteLength: 599.64
+ Duration: 478.85
+ TimeLoss: 12.67
