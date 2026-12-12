@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<nodes>
+  <node id="rampMid" x="470.21" y="995.22" type="priority" />
+  <node id="forecourt" x="518.00" y="1004.00" type="priority" />
+  <node id="f1" x="489.00" y="1040.00" type="priority" />
+  <node id="f2" x="476.00" y="1018.00" type="priority" />
+  <node id="hall" x="482.00" y="1032.00" type="priority" />
+  <node id="food" x="479.00" y="1035.00" type="priority" />
+  <node id="east" x="545.00" y="1050.00" type="priority" />
+  <node id="west1" x="445.00" y="1052.00" type="priority" />
+  <node id="dNW" x="749.00" y="1222.00" type="priority" />
+  <node id="dSW" x="747.00" y="1175.00" type="priority" />
+  <node id="dA" x="794.00" y="1222.00" type="priority" />
+  <node id="dB" x="842.00" y="1237.00" type="priority" />
+  <node id="dC" x="827.00" y="1171.00" type="priority" />
+  <node id="dD" x="897.00" y="1172.00" type="priority" />
+  <node id="dE" x="964.00" y="1158.00" type="priority" />
+  <node id="dLink" x="828.00" y="1147.00" type="priority" />
+  <node id="D1" x="870.34" y="1266.44" type="priority" />
+  <node id="D2" x="802.46" y="1252.70" type="priority" />
+  <node id="D3" x="793.31" y="1178.34" type="priority" />
+  <node id="D4" x="854.65" y="1194.08" type="priority" />
+  <node id="D5" x="943.10" y="1180.61" type="priority" />
+  <node id="D6" x="986.83" y="1147.46" type="priority" />
+</nodes>

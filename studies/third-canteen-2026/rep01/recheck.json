@@ -1,0 +1,16 @@
+{
+  "n": 12367,
+  "completed": 12367,
+  "mean_s": 478.84935716018435,
+  "mean_abs_delta_s": 0.0,
+  "max_abs_delta_s": 0.0,
+  "exact": 12367,
+  "wall_s": 1.1854765838943422,
+  "child_maxrss": 64782336,
+  "os": "darwin",
+  "via_I109": 5384,
+  "via_north": 5320,
+  "both": 5320,
+  "via_north_to_2": 4406,
+  "n_warn": 0
+}

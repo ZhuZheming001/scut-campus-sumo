@@ -1,0 +1,7 @@
+runs/
+pipeline/output/
+pipeline/model/
+pipeline/inputs/
+pipeline/second/
+pipeline/maps/
+pipeline/build/

@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<edges>
+  <edge id="1044419956" from="9610342955" to="rampMid" priority="1" numLanes="1" allow="pedestrian" speed="2.78" width="2" spreadType="center" shape="537.68,973.71 470.21,995.22" />
+  <edge id="rampHigh" from="rampMid" to="3599307462" priority="1" numLanes="1" allow="pedestrian" speed="2.78" width="2" spreadType="center" shape="470.21,995.22 438.20,995.88" />
+  <edge id="walkBase" from="3121653630" to="forecourt" priority="1" numLanes="1" allow="pedestrian" speed="2.78" width="2" spreadType="center" shape="541.89,981.77 524.00,995.00 518.00,1004.00" />
+  <edge id="walkPlaza" from="forecourt" to="f1" priority="1" numLanes="1" allow="pedestrian" speed="2.78" width="2" spreadType="center" shape="518.00,1004.00 505.00,1021.00 489.00,1040.00" />
+  <edge id="access1" from="f1" to="hall" priority="1" numLanes="1" allow="pedestrian" speed="2.78" width="2" spreadType="center" shape="489.00,1040.00 482.00,1032.00" />
+  <edge id="sideOpen" from="rampMid" to="f2" priority="1" numLanes="1" allow="pedestrian" speed="2.78" width="2" spreadType="center" shape="470.21,995.22 476.00,1018.00" />
+  <edge id="access2" from="f2" to="hall" priority="1" numLanes="1" allow="pedestrian" speed="2.78" width="2" spreadType="center" shape="476.00,1018.00 482.00,1032.00" />
+  <edge id="finalFood" from="hall" to="food" priority="1" numLanes="1" allow="pedestrian" speed="2.78" width="2" spreadType="center" shape="482.00,1032.00 479.00,1035.00" />
+  <edge id="eastWalk" from="2610862565" to="forecourt" priority="1" numLanes="1" allow="pedestrian" speed="2.78" width="2" spreadType="center" shape="614.61,1002.36 594.00,1011.00 565.00,1014.00 543.00,1009.00 518.00,1004.00" />
+  <edge id="eastDoor" from="forecourt" to="east" priority="1" numLanes="1" allow="pedestrian" speed="2.78" width="2" spreadType="center" shape="518.00,1004.00 527.00,1026.00 545.00,1050.00" />
+  <edge id="westDoor" from="9610342954" to="west1" priority="1" numLanes="1" allow="pedestrian" speed="2.78" width="2" spreadType="center" shape="422.78,1024.15 430.00,1043.00 445.00,1052.00" />
+  <edge id="westFoyer" from="west1" to="hall" priority="1" numLanes="1" allow="pedestrian" speed="2.78" width="2" spreadType="center" shape="445.00,1052.00 456.00,1047.00 482.00,1032.00" />
+  <edge id="dormNorth" from="e_road_south" to="dNW" priority="1" numLanes="1" allow="pedestrian" speed="2.78" width="2" spreadType="center" shape="718.94,1279.19 746.00,1263.00 749.00,1222.00" />
+  <edge id="dormWest" from="dNW" to="dSW" priority="1" numLanes="1" allow="pedestrian" speed="2.78" width="2" spreadType="center" shape="749.00,1222.00 747.00,1175.00" />
+  <edge id="dormSouth" from="dSW" to="3121645735" priority="1" numLanes="1" allow="pedestrian" speed="2.78" width="2" spreadType="center" shape="747.00,1175.00 738.00,1154.00 721.31,1135.45" />
+  <edge id="dormWalk1" from="dNW" to="dA" priority="1" numLanes="1" allow="pedestrian" speed="2.78" width="2" spreadType="center" shape="749.00,1222.00 794.00,1222.00" />
+  <edge id="dormWalk2" from="dA" to="dB" priority="1" numLanes="1" allow="pedestrian" speed="2.78" width="2" spreadType="center" shape="794.00,1222.00 835.00,1222.00 842.00,1237.00" />
+  <edge id="dormWalk3" from="dSW" to="dC" priority="1" numLanes="1" allow="pedestrian" speed="2.78" width="2" spreadType="center" shape="747.00,1175.00 755.00,1154.00 824.00,1154.00 827.00,1171.00" />
+  <edge id="dormWalk4" from="dC" to="dD" priority="1" numLanes="1" allow="pedestrian" speed="2.78" width="2" spreadType="center" shape="827.00,1171.00 843.00,1163.00 875.00,1163.00 897.00,1172.00" />
+  <edge id="dormWalk5" from="dD" to="dE" priority="1" numLanes="1" allow="pedestrian" speed="2.78" width="2" spreadType="center" shape="897.00,1172.00 937.00,1149.00 952.00,1149.00 964.00,1158.00" />
+  <edge id="dormWalk6" from="dC" to="dLink" priority="1" numLanes="1" allow="pedestrian" speed="2.78" width="2" spreadType="center" shape="827.00,1171.00 828.00,1147.00" />
+  <edge id="dormWalk7" from="dLink" to="13484043157" priority="1" numLanes="1" allow="pedestrian" speed="2.78" width="2" spreadType="center" shape="828.00,1147.00 836.00,1132.00 842.47,1109.56" />
+  <edge id="homeD1" from="dB" to="D1" priority="1" numLanes="1" allow="pedestrian" speed="2.78" width="2" spreadType="center" shape="842.00,1237.00 870.34,1266.44" />
+  <edge id="homeD2" from="dA" to="D2" priority="1" numLanes="1" allow="pedestrian" speed="2.78" width="2" spreadType="center" shape="794.00,1222.00 802.46,1252.70" />
+  <edge id="homeD3" from="dSW" to="D3" priority="1" numLanes="1" allow="pedestrian" speed="2.78" width="2" spreadType="center" shape="747.00,1175.00 793.31,1178.34" />
+  <edge id="homeD4" from="dC" to="D4" priority="1" numLanes="1" allow="pedestrian" speed="2.78" width="2" spreadType="center" shape="827.00,1171.00 854.65,1194.08" />
+  <edge id="homeD5" from="dD" to="D5" priority="1" numLanes="1" allow="pedestrian" speed="2.78" width="2" spreadType="center" shape="897.00,1172.00 943.10,1180.61" />
+  <edge id="homeD6" from="dE" to="D6" priority="1" numLanes="1" allow="pedestrian" speed="2.78" width="2" spreadType="center" shape="964.00,1158.00 986.83,1147.46" />
+</edges>
