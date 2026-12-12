@@ -1,0 +1,5 @@
+﻿rep,group,n,original_s,ground_s,side_s,ground_minus_side_s,side_minus_original_s,side_slower_than_original,max_ground_gain_s,rank_min_gain_s,rank_selected
+rep01,side,546,175.192,396.993,319.103,77.89,143.91,462,89.0,200.0,0
+rep01,C_dorm,205,199.473,517.302,448.693,68.61,249.22,192,-8.0,200.0,0
+rep02,side,561,194.825,406.677,329.49,77.187,134.665,462,89.0,201.0,0
+rep02,C_dorm,219,242.114,520.082,453.046,67.037,210.932,195,-9.0,201.0,0

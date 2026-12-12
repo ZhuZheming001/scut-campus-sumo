@@ -1,0 +1,7 @@
+﻿rep,scenario,trip,origin,meal,start,I109,I048,seconds,metres,door
+rep01,F10,agent5693_t003,B016,B032,11:36:45,,,85.0,115.014,old
+rep01,F10,agent2184_t002,B028,B032,12:13:00,12:14:28,,310.0,448.253,old
+rep01,B40,agent5693_t003,B016,NEW,11:36:45,11:42:06,11:42:10,381.0,514.477,walkPlaza
+rep01,B40,agent2184_t002,B028,NEW,12:13:00,12:14:27,12:14:31,144.0,201.11,walkPlaza
+rep01,C40,agent5693_t003,B016,NEW,11:36:45,,,304.0,411.307,sideOpen
+rep01,C40,agent2184_t002,B028,NEW,12:13:00,12:14:27,12:14:31,144.0,201.11,walkPlaza
